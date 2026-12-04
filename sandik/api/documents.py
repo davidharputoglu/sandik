@@ -7,7 +7,9 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from urllib.parse import quote
+
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
@@ -15,6 +17,7 @@ from ..db import get_db
 from ..models import Client, Document
 from ..schemas import ActionIn, DocumentIn, dump_document
 from ..services import documents as svc
+from ..services.settings_store import get_setting
 from .auth import require_user
 
 router = APIRouter(prefix="/api", tags=["documents"], dependencies=[Depends(require_user)])
@@ -94,6 +97,67 @@ def document_action(doc_id: int, action: str, request: Request, data: ActionIn |
     result = svc.run_action(db, request.app.state.edition, doc, action, params, request.app.state.modules)
     db.commit()
     return dump_document(_get(db, result.id))
+
+
+def _pdf_context(request: Request, db: Session) -> dict:
+    from .edition import _logo_path
+
+    ed = request.app.state.edition
+    settings = {k: get_setting(db, ed, k) for k in ("company", "documents", "appearance")}
+    accent = settings["appearance"].get("document_accent") or next(
+        (th.get("primary_strong") for th in ed.themes if th.get("mode") == "light" and th.get("primary_strong")), "#0b8079")
+    return {"settings": settings, "accent": accent, "logo": _logo_path(request)}
+
+
+def _facturx_wanted(doc: Document) -> bool:
+    return doc.type in {"invoice", "credit_note"} and doc.status != "draft"
+
+
+def _xml_for(db: Session, doc: Document, ctx: dict) -> bytes:
+    from ..services.facturx import build_xml
+
+    source = dump_document(_get(db, doc.source_id)) if doc.type == "credit_note" and doc.source_id else None
+    return build_xml(dump_document(doc), ctx["settings"]["company"], ctx["settings"], source)
+
+
+@router.get("/documents/{doc_id}/pdf")
+def document_pdf(doc_id: int, request: Request, lang: str = "fr", download: bool = False,
+                 db: Session = Depends(get_db)):
+    """PDF du document. Facture ou avoir émis : PDF/A-3 Factur-X (profil EN 16931)."""
+    from ..services.pdf import Labels, render_pdf
+
+    doc = _get(db, doc_id)
+    ctx = _pdf_context(request, db)
+    data = dump_document(doc)
+    labels = Labels(lang)
+    title = f"{labels('types.' + doc.type)} {doc.number or ''}".strip()
+    pdf = render_pdf(data, ctx["settings"]["company"], ctx["settings"], lang=labels.lang, accent=ctx["accent"],
+                     logo=ctx["logo"], title=title)
+    if _facturx_wanted(doc):
+        from ..services.facturx import make_facturx
+
+        try:
+            pdf = make_facturx(pdf, _xml_for(db, doc, ctx), title=title,
+                               author=(data.get("issuer") or {}).get("name") or "", lang=labels.lang)
+        except Exception as exc:  # XML refusé par le contrôle XSD : on le signale clairement
+            raise svc.BusinessError("facturx.invalid", f"Factur-X : {exc}") from exc
+    name = f"{title.replace(' ', '-') or 'document'}.pdf"
+    disposition = "attachment" if download else "inline"
+    return Response(pdf, media_type="application/pdf", headers={
+        "Content-Disposition": f"{disposition}; filename=\"{name.encode('ascii', 'replace').decode()}\"; "
+                               f"filename*=UTF-8''{quote(name)}",
+        "Cache-Control": "no-store",
+    })
+
+
+@router.get("/documents/{doc_id}/facturx.xml")
+def document_facturx_xml(doc_id: int, request: Request, db: Session = Depends(get_db)):
+    """Données Factur-X (XML CII EN 16931) d'une facture ou d'un avoir émis — pour contrôle."""
+    doc = _get(db, doc_id)
+    if not _facturx_wanted(doc):
+        raise HTTPException(status_code=409, detail={"code": "facturx.not_issued",
+                                                     "message": "Disponible pour les factures et avoirs émis."})
+    return Response(_xml_for(db, doc, _pdf_context(request, db)), media_type="application/xml")
 
 
 @router.get("/dashboard")

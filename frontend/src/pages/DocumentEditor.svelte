@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte'
   import { api } from '../lib/api.js'
-  import { t, errorText, errorDetails } from '../lib/i18n.svelte.js'
+  import { t, i18n, errorText, errorDetails } from '../lib/i18n.svelte.js'
   import { money, percent, date, today, toNumber } from '../lib/format.js'
   import { go, route } from '../lib/router.svelte.js'
   import { app, vatRates, units, vatExempt } from '../lib/session.svelte.js'
@@ -58,6 +58,7 @@
   })
 
   const ro = $derived(!doc?.editable)
+  const isFacturx = $derived(doc && doc.type !== 'quote' && doc.status !== 'draft')
   const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100
   const lineTotal = (l) => (l.kind !== 'item' ? 0 : r2((toNumber(l.quantity) * toNumber(l.unit_price) * (100 - toNumber(l.discount_percent))) / 100))
   const totals = $derived.by(() => {
@@ -151,6 +152,8 @@
     </div>
     {#if doc.id}
       <a class="btn" href={`#/documents/${doc.id}/print`}><Icon name="print" />{t('doc.print')}</a>
+      <a class="btn" href={`/api/documents/${doc.id}/pdf?lang=${i18n.lang}&download=1`} download
+        title={isFacturx ? t('doc.facturx_hint') : ''}><Icon name="download" />{isFacturx ? t('doc.download_facturx') : t('doc.download_pdf')}</a>
     {/if}
     {#each (doc.actions || []).filter((a) => ACTION_UI[a]) as a}
       <button class="btn" class:primary={ACTION_UI[a].primary} onclick={() => act(a)}><Icon name={ACTION_UI[a].icon} size={16} />{t(`actions.${a}`)}</button>
@@ -367,6 +370,6 @@
   .pick { display: grid; margin-top: 12px; max-height: 50vh; overflow-y: auto; }
   .pick-row { all: unset; display: flex; gap: 12px; align-items: center; padding: 10px 8px; border-radius: 8px; cursor: pointer; }
   .pick-row:hover { background: var(--surface-2); }
-  input[readonly]:not([type='date']), textarea[readonly] { background: var(--surface-2); }
+  input[readonly], textarea[readonly] { background: var(--surface-2); }
   .lines.ro input[readonly], .lines.ro textarea[readonly] { background: transparent; }
 </style>

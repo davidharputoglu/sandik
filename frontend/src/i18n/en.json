@@ -169,7 +169,7 @@
     "add_text": "Free text",
     "from_catalog": "From catalogue",
     "options": "Options",
-    "print": "Print / PDF",
+    "print": "Preview & print",
     "operation_nature": "Type of transactions",
     "nature": {
       "services": "Supply of services",
@@ -217,7 +217,10 @@
       "text_placeholder": "Free text",
       "up": "Move up",
       "down": "Move down"
-    }
+    },
+    "download_pdf": "Download PDF",
+    "download_facturx": "Factur-X PDF",
+    "facturx_hint": "Electronic invoice in Factur-X format (PDF/A-3 with XML data, EN 16931 profile)."
   },
   "actions": {
     "send": "Mark as sent",
@@ -279,7 +282,8 @@
     "draft": "DRAFT",
     "capital": "share capital {capital}",
     "vat_number": "VAT",
-    "hint": "Tip: choose “Save as PDF” in the print window."
+    "hint": "“Download PDF” produces the official file (Factur-X for issued invoices).",
+    "page": "Page"
   },
   "settings": {
     "title": "Settings",

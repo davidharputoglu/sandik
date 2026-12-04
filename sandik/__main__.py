@@ -62,6 +62,10 @@ def _desktop_window(app, host: str, port: int, title: str) -> bool:
             break
         time.sleep(0.05)
     try:
+        webview.settings["ALLOW_DOWNLOADS"] = True  # « Télécharger le PDF » dans la fenêtre de l'application
+    except Exception:
+        pass
+    try:
         webview.create_window(title, f"http://{host}:{port}/", width=1360, height=880, min_size=(980, 640))
         webview.start()
     except Exception:

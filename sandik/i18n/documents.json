@@ -1,0 +1,137 @@
+{
+ "en": {
+  "print": {
+   "title": {
+    "quote": "QUOTE",
+    "invoice": "INVOICE",
+    "credit_note": "CREDIT NOTE"
+   },
+   "number": "No.",
+   "date": "Date",
+   "valid_until": "Valid until",
+   "due_date": "Due date",
+   "client": "Client",
+   "delivery_address": "Work / delivery address",
+   "description": "Description",
+   "qty": "Qty",
+   "unit": "Unit",
+   "unit_price": "Unit price",
+   "discount": "Discount",
+   "vat": "VAT",
+   "total_ht": "Total excl. VAT",
+   "total_ttc": "Total incl. VAT",
+   "total_credit": "Credit note total incl. VAT",
+   "vat_line": "VAT {rate} on {base}",
+   "operation": "Type of transactions",
+   "vat_debits": "VAT payable on invoicing (option pour les débits)",
+   "insurance": "Professional insurance",
+   "bank": "Bank details",
+   "signature": "Approved — date, signature, “read and approved”",
+   "draft": "DRAFT",
+   "capital": "share capital {capital}",
+   "vat_number": "VAT",
+   "hint": "“Download PDF” produces the official file (Factur-X for issued invoices).",
+   "page": "Page"
+  },
+  "types": {
+   "quote": "Quote",
+   "invoice": "Invoice",
+   "credit_note": "Credit note"
+  },
+  "nature": {
+   "services": "Supply of services",
+   "goods": "Supply of goods",
+   "mixed": "Goods and services"
+  }
+ },
+ "fr": {
+  "print": {
+   "title": {
+    "quote": "DEVIS",
+    "invoice": "FACTURE",
+    "credit_note": "AVOIR"
+   },
+   "number": "N°",
+   "date": "Date",
+   "valid_until": "Valable jusqu'au",
+   "due_date": "Échéance",
+   "client": "Client",
+   "delivery_address": "Lieu d'intervention / livraison",
+   "description": "Désignation",
+   "qty": "Qté",
+   "unit": "Unité",
+   "unit_price": "PU HT",
+   "discount": "Remise",
+   "vat": "TVA",
+   "total_ht": "Total HT",
+   "total_ttc": "Total TTC",
+   "total_credit": "Total de l'avoir TTC",
+   "vat_line": "TVA {rate} sur {base}",
+   "operation": "Nature des opérations",
+   "vat_debits": "Option pour le paiement de la TVA d'après les débits",
+   "insurance": "Assurance professionnelle",
+   "bank": "Coordonnées bancaires",
+   "signature": "Bon pour accord — date, signature, « lu et approuvé »",
+   "draft": "BROUILLON",
+   "capital": "au capital de {capital}",
+   "vat_number": "TVA",
+   "hint": "Le bouton « Télécharger le PDF » produit le fichier officiel (Factur-X pour les factures émises).",
+   "page": "Page"
+  },
+  "types": {
+   "quote": "Devis",
+   "invoice": "Facture",
+   "credit_note": "Avoir"
+  },
+  "nature": {
+   "services": "Prestations de services",
+   "goods": "Livraisons de biens",
+   "mixed": "Biens et services"
+  }
+ },
+ "tr": {
+  "print": {
+   "title": {
+    "quote": "TEKLİF",
+    "invoice": "FATURA",
+    "credit_note": "İADE FATURASI"
+   },
+   "number": "No",
+   "date": "Tarih",
+   "valid_until": "Geçerlilik tarihi",
+   "due_date": "Vade tarihi",
+   "client": "Müşteri",
+   "delivery_address": "İş / teslimat adresi",
+   "description": "Tanım",
+   "qty": "Mik.",
+   "unit": "Birim",
+   "unit_price": "Birim fiyat",
+   "discount": "İndirim",
+   "vat": "KDV",
+   "total_ht": "KDV hariç toplam",
+   "total_ttc": "KDV dahil toplam",
+   "total_credit": "KDV dahil iade toplamı",
+   "vat_line": "{base} üzerinden KDV {rate}",
+   "operation": "İşlemlerin niteliği",
+   "vat_debits": "KDV'nin fatura üzerinden ödenmesi seçeneği (option pour les débits)",
+   "insurance": "Mesleki sigorta",
+   "bank": "Banka bilgileri",
+   "signature": "Onay — tarih, imza, “okudum, onaylıyorum”",
+   "draft": "TASLAK",
+   "capital": "sermaye {capital}",
+   "vat_number": "KDV",
+   "hint": "“PDF indir” resmi dosyayı oluşturur (düzenlenmiş faturalar için Factur-X).",
+   "page": "Sayfa"
+  },
+  "types": {
+   "quote": "Teklif",
+   "invoice": "Fatura",
+   "credit_note": "İade faturası"
+  },
+  "nature": {
+   "services": "Hizmet sunumu",
+   "goods": "Mal teslimi",
+   "mixed": "Mal ve hizmet"
+  }
+ }
+}

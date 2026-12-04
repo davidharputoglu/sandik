@@ -21,6 +21,8 @@ dependencies = [
   "sqlalchemy>=2.0",
   "pydantic>=2.6",
   "platformdirs>=4",
+  "reportlab>=4.0",           # PDF des devis et factures
+  "factur-x>=3.0",            # factures électroniques Factur-X (PDF/A-3 + XML EN 16931)
   "tomli>=2; python_version < '3.11'",
 ]
 
@@ -40,7 +42,7 @@ sandik = "sandik.editions:SANDIK_DIR"
 include = ["sandik*"]
 
 [tool.setuptools.package-data]
-sandik = ["editions/**/*", "static/**/*"]
+sandik = ["editions/**/*", "static/**/*", "fonts/*", "i18n/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

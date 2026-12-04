@@ -3,7 +3,7 @@
   // Aperçu imprimable (A4). « Imprimer » → « Enregistrer en PDF » dans la fenêtre d'impression.
   import { onMount } from 'svelte'
   import { api } from '../lib/api.js'
-  import { t } from '../lib/i18n.svelte.js'
+  import { t, i18n } from '../lib/i18n.svelte.js'
   import { money, number, percent, date } from '../lib/format.js'
   import { app } from '../lib/session.svelte.js'
   import { themes } from '../lib/theme.svelte.js'
@@ -32,6 +32,8 @@
   <div class="toolbar">
     <a class="btn" href={`#/documents/${doc.id}`}><Icon name="back" class="flip" />{t('common.back')}</a>
     <span class="grow muted small">{t('print.hint')}</span>
+    <a class="btn" href={`/api/documents/${doc.id}/pdf?lang=${i18n.lang}&download=1`} download>
+      <Icon name="download" />{doc.type !== 'quote' && doc.status !== 'draft' ? t('doc.download_facturx') : t('doc.download_pdf')}</a>
     <button class="btn primary" onclick={() => window.print()}><Icon name="print" />{t('doc.print')}</button>
   </div>
 

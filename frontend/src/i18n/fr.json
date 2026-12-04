@@ -169,7 +169,7 @@
     "add_text": "Texte libre",
     "from_catalog": "Depuis le catalogue",
     "options": "Options",
-    "print": "Imprimer / PDF",
+    "print": "Aperçu et impression",
     "operation_nature": "Nature des opérations",
     "nature": {
       "services": "Prestations de services",
@@ -217,7 +217,10 @@
       "text_placeholder": "Texte libre",
       "up": "Monter",
       "down": "Descendre"
-    }
+    },
+    "download_pdf": "Télécharger le PDF",
+    "download_facturx": "PDF Factur-X",
+    "facturx_hint": "Facture électronique au format Factur-X (PDF/A-3 avec données XML, profil EN 16931)."
   },
   "actions": {
     "send": "Marquer envoyé",
@@ -279,7 +282,8 @@
     "draft": "BROUILLON",
     "capital": "au capital de {capital}",
     "vat_number": "TVA",
-    "hint": "Astuce : choisissez « Enregistrer au format PDF » dans la fenêtre d'impression."
+    "hint": "Le bouton « Télécharger le PDF » produit le fichier officiel (Factur-X pour les factures émises).",
+    "page": "Page"
   },
   "settings": {
     "title": "Paramètres",

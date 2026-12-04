@@ -28,10 +28,14 @@ COPY pyproject.toml README.md LICENSE NOTICE.md THIRD_PARTY_NOTICES.md ./
 COPY licenses ./licenses
 COPY sandik ./sandik
 COPY --from=front /static ./sandik/static
-# PostgreSQL : pilote binaire sur amd64/arm64 ; sur ARM 32 bits, pilote pur Python + libpq du système
+# ARM 32 bits (Raspberry Pi 3) : pas de paquets binaires Pillow ni psycopg sur PyPI → Pillow compilé
+# sur place (outils retirés ensuite) et pilote PostgreSQL pur Python avec la libpq du système.
 RUN if [ "$TARGETARCH" = "arm" ]; then \
-        apt-get update && apt-get install -y --no-install-recommends libpq5 && rm -rf /var/lib/apt/lists/* \
-        && pip install . "psycopg>=3.1"; \
+        apt-get update && apt-get install -y --no-install-recommends libpq5 libjpeg62-turbo zlib1g \
+            gcc libc6-dev libjpeg62-turbo-dev zlib1g-dev \
+        && pip install . "psycopg>=3.1" \
+        && apt-get purge -y gcc libc6-dev libjpeg62-turbo-dev zlib1g-dev && apt-get autoremove -y \
+        && rm -rf /var/lib/apt/lists/*; \
     else pip install ".[postgres]"; fi \
     && useradd --system --uid 1000 --home /data sandik && mkdir -p /data && chown sandik:sandik /data
 USER sandik

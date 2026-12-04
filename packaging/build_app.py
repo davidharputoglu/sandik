@@ -58,6 +58,9 @@ def main() -> None:
         "--distpath", str(root / "dist"), "--workpath", str(build / "pyinstaller"), "--specpath", str(build),
         "--collect-data", "sandik", "--copy-metadata", "sandik", "--collect-submodules", "sandik",
         "--collect-submodules", "uvicorn", "--hidden-import", "platformdirs",
+        # PDF et Factur-X : polices de reportlab, schémas XSD de factur-x, tables de python-stdnum
+        "--collect-data", "reportlab", "--collect-data", "facturx", "--collect-data", "stdnum",
+        "--collect-data", "iso4217",
     ]
     legal = Path(args.legal_dir).resolve() if args.legal_dir else root
     for name in ("LICENSE", "LICENSE.md", "NOTICE.md", "DISCLAIMER.md", "THIRD_PARTY_NOTICES.md"):

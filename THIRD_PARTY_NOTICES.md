@@ -21,6 +21,15 @@ et dans les paquets eux-mêmes.
 | typing_extensions | PSF-2.0 | Python Software Foundation | https://github.com/python/typing_extensions |
 | annotated-types / annotated-doc | MIT | their authors | https://pypi.org/project/annotated-types/ |
 | psycopg (optionnel, PostgreSQL) | LGPL-3.0 | The Psycopg Team | https://www.psycopg.org |
+| ReportLab (PDF) | BSD | ReportLab Inc. | https://www.reportlab.com |
+| factur-x (Factur-X) | BSD | Alexis de Lattre (Akretion) | https://github.com/akretion/factur-x |
+| pypdf | BSD-3-Clause | pypdf contributors | https://github.com/py-pdf/pypdf |
+| lxml | BSD-3-Clause | lxml contributors | https://lxml.de |
+| Pillow | MIT-CMU (HPND) | Jeffrey A. Clark and contributors | https://python-pillow.org |
+| python-stdnum | LGPL-2.1-or-later | Arthur de Jong | https://arthurdejong.org/python-stdnum |
+| iso4217 | Public Domain | Hong Minhee | https://github.com/dahlia/iso4217 |
+| requests | Apache-2.0 | Kenneth Reitz, Python Software Foundation | https://requests.readthedocs.io |
+| charset-normalizer | MIT | Ahmed Tahri | https://github.com/jawah/charset_normalizer |
 | zeroconf (optionnel, nom .local) | LGPL-2.1-or-later | Paul Scott-Murphy, William McVey, J. Nick Koston et contributeurs | https://github.com/python-zeroconf/python-zeroconf |
 | ifaddr (avec zeroconf) | MIT | Stefan C. Mueller | https://github.com/ifaddr/ifaddr |
 | tomli (Python < 3.11) | MIT | Taneli Hukkinen | https://github.com/hukkin/tomli |
@@ -36,7 +45,8 @@ et dans les paquets eux-mêmes.
 | Noto Sans Arabic (police) | OFL-1.1 | Google LLC / The Noto Project Authors | https://notofonts.github.io |
 | Fontsource (empaquetage des polices) | MIT | Fontsource contributors | https://fontsource.org |
 
-Les polices sont distribuées sous la **SIL Open Font License 1.1** ([`licenses/OFL-1.1.txt`](licenses/OFL-1.1.txt)) :
+Les polices intégrées aux PDF (Inter, Montserrat — dossier `sandik/fonts/`, licences `OFL-Inter.txt` et
+`OFL-Montserrat.txt`) et celles de l'interface sont distribuées sous la **SIL Open Font License 1.1** ([`licenses/OFL-1.1.txt`](licenses/OFL-1.1.txt)) :
 elles peuvent être utilisées, intégrées et redistribuées avec le logiciel, mais pas vendues seules.
 
 ## Icônes et visuels

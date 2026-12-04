@@ -169,7 +169,7 @@
     "add_text": "Serbest metin",
     "from_catalog": "Katalogdan",
     "options": "Seçenekler",
-    "print": "Yazdır / PDF",
+    "print": "Önizle ve yazdır",
     "operation_nature": "İşlemlerin niteliği",
     "nature": {
       "services": "Hizmet sunumu",
@@ -217,7 +217,10 @@
       "text_placeholder": "Serbest metin",
       "up": "Yukarı taşı",
       "down": "Aşağı taşı"
-    }
+    },
+    "download_pdf": "PDF indir",
+    "download_facturx": "Factur-X PDF",
+    "facturx_hint": "Factur-X biçiminde e-fatura (XML verili PDF/A-3, EN 16931 profili)."
   },
   "actions": {
     "send": "Gönderildi olarak işaretle",
@@ -279,7 +282,8 @@
     "draft": "TASLAK",
     "capital": "sermaye {capital}",
     "vat_number": "KDV",
-    "hint": "İpucu: yazdırma penceresinde “PDF olarak kaydet” seçeneğini seçin."
+    "hint": "“PDF indir” resmi dosyayı oluşturur (düzenlenmiş faturalar için Factur-X).",
+    "page": "Sayfa"
   },
   "settings": {
     "title": "Ayarlar",
