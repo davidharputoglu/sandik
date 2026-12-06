@@ -18,6 +18,9 @@
   import Settings from './pages/Settings.svelte'
   import ModuleFrame from './pages/ModuleFrame.svelte'
   import Wizard from './pages/Wizard.svelte'
+  import SignPage from './pages/SignPage.svelte'
+  import { toast } from './lib/toast.svelte.js'
+  import { errorText } from './lib/i18n.svelte.js'
 
   let menuOpen = $state(false)
   let failed = $state(false)
@@ -29,7 +32,8 @@
       await initLang(app.edition)
       document.title = app.edition.name
       app.auth = await api.get('/api/auth/status')
-      if (!app.auth.auth_enabled || app.auth.user) await loadSettings()
+      if (!signing && (!app.auth.auth_enabled || app.auth.user)) await loadSettings()
+      if (app.auth.user?.role === 'viewer') document.documentElement.dataset.readonly = 'true'
       app.ready = true
     } catch {
       failed = true
@@ -42,6 +46,9 @@
   }
 
   setUnauthorizedHandler(() => { if (app.auth) app.auth.user = null })
+  // outils offerts aux pages des modules (/sdk/module.js)
+  window.sandikApp = { toast, errorText, go: (path) => (location.hash = path) }
+  const signing = match('/signer/:token')
   onMount(start)
 
   const LISTS = { '/devis': 'quote', '/factures': 'invoice', '/avoirs': 'credit_note' }
@@ -55,6 +62,8 @@
   <div class="center"><div class="alert danger">{t('errors.network')}</div></div>
 {:else if !app.ready}
   <div class="center"><div class="spinner" aria-label={t('common.loading')}></div></div>
+{:else if signing}
+  <SignPage token={signing.token} />
 {:else if needsLogin}
   <Auth onsignedin={signedIn} />
 {:else if needsSetup}

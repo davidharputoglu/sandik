@@ -1,5 +1,6 @@
 <script>
   import Icon from './Icon.svelte'
+  import AccountModal from './AccountModal.svelte'
   import { app } from '../lib/session.svelte.js'
   import { route, go } from '../lib/router.svelte.js'
   import { themeName, t, i18n, LANGS, setLang } from '../lib/i18n.svelte.js'
@@ -41,6 +42,7 @@
     await api.post('/api/auth/logout')
     location.reload()
   }
+  let account = $state(false)
 </script>
 
 <aside class="sidebar" class:open>
@@ -85,12 +87,15 @@
       <div class="user">
         <span class="avatar">{app.auth.user.name.slice(0, 1).toUpperCase()}</span>
         <span class="grow ellipsis">{app.auth.user.name}</span>
+        <button class="icon-btn" onclick={() => (account = true)} title={t('account.title')} aria-label={t('account.title')}><Icon name="key" size={17} /></button>
         <button class="icon-btn" onclick={logout} title={t('nav.logout')} aria-label={t('nav.logout')}><Icon name="logout" size={17} class="flip" /></button>
       </div>
     {/if}
   </div>
 </aside>
 {#if open}<button class="scrim" aria-label={t('common.close')} onclick={() => (open = false)}></button>{/if}
+
+{#if account}<AccountModal onclose={() => (account = false)} />{/if}
 
 <style>
   .sidebar {

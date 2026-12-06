@@ -54,7 +54,7 @@
         <tbody>
           {#each items as d (d.id)}
             <tr class="click" onclick={() => go(`/documents/${d.id}`)}>
-              <td><strong>{d.number || t('doc.draft_number')}</strong></td>
+              <td><strong>{d.number || t('doc.draft_number')}</strong>{#if d.kind === 'deposit'} <span class="badge info">{t('doc.deposit_badge')}</span>{/if}{#if d.signed} <span class="badge success">{t('doc.signed_badge')}</span>{/if}</td>
               <td>{d.client_name}</td>
               <td class="muted clip">{d.title}</td>
               <td>{date(d.issue_date)}</td>

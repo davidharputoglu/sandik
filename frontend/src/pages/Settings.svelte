@@ -8,17 +8,22 @@
   import { toast } from '../lib/toast.svelte.js'
   import { go } from '../lib/router.svelte.js'
   import Icon from '../components/Icon.svelte'
+  import UsersTab from '../components/settings/UsersTab.svelte'
+  import HttpsSection from '../components/settings/HttpsSection.svelte'
+  import ModuleCatalog from '../components/settings/ModuleCatalog.svelte'
 
   let { tab = 'company' } = $props()
-  const TABS = ['company', 'documents', 'numbering', 'vat', 'appearance', 'fields', 'email', 'modules', 'network', 'about']
+  const TABS = ['company', 'documents', 'numbering', 'vat', 'appearance', 'fields', 'email', 'signature', 'users', 'modules', 'network', 'about']
   const FORMS = {
     company: [['name', 'text', 2], ['legal_form'], ['capital'], ['siren'], ['siret'], ['vat_number'], ['rcs'], ['ape'],
       ['address_line1', 'text', 2], ['address_line2', 'text', 2], ['postal_code'], ['city'], ['country'], ['email'], ['phone'],
       ['website'], ['bank_name'], ['iban'], ['bic'], ['insurance', 'textarea', 2]],
-    documents: [['quote_validity_days', 'number'], ['payment_terms_days', 'number'],
+    documents: [['quote_validity_days', 'number'], ['payment_terms_days', 'number'], ['deposit_percent', 'number'],
       ['default_operation_nature', 'select', 1, ['services', 'goods', 'mixed'], (v) => t(`doc.nature.${v}`)],
       ['vat_on_debits', 'boolean'], ['payment_terms_text', 'textarea', 2], ['early_payment_text', 'textarea', 2],
       ['late_penalty_text', 'textarea', 2], ['quote_intro', 'textarea', 2], ['quote_footer', 'textarea', 2], ['invoice_footer', 'textarea', 2]],
+    signature: [['enabled', 'boolean'], ['ask_quality', 'boolean'], ['validity_days', 'number'], ['notify_email'],
+      ['consent_text', 'textarea', 2]],
     vat: [['regime', 'select', 1, ['normal', 'franchise'], (v) => t(`settings.vat.regime_${v}`)], ['default_rate'],
       ['rates', 'list', 2], ['franchise_text', 'text', 2]],
   }
@@ -114,6 +119,19 @@
   async function deleteModule(m) {
     if (!confirm(t('settings.modules.confirm_delete'))) return
     await api.del(`/api/modules-admin/${m.id}`); restart = true; loadModules()
+  }
+  let restarting = $state(false)
+  async function restartApp() {
+    restarting = true
+    try {
+      const res = await api.post('/api/system/restart')
+      if (!res.restarted) { toast(t('settings.modules.restart_manual'), 'error'); restarting = false; return }
+      for (let i = 0; i < 40; i++) {
+        await new Promise((r) => setTimeout(r, 500))
+        try { await api.get('/api/edition'); break } catch {}
+      }
+      location.reload()
+    } catch (err) { toast(errorText(err), 'error'); restarting = false }
   }
 
   // ---- réseau : adresses, nom local (.local), adresse publique (nom de domaine)
@@ -349,7 +367,10 @@
         </section>
 
       {:else if tab === 'modules'}
-        {#if restart}<div class="alert">{t('settings.modules.restart')}</div>{/if}
+        {#if restart}
+          <div class="alert row wrap"><span class="grow">{t('settings.modules.restart')}</span>
+            <button class="btn primary sm" disabled={restarting} onclick={restartApp}><Icon name="refresh" size={15} />{t('settings.modules.restart_now')}</button></div>
+        {/if}
         <section class="card card-body stack">
           <p class="muted">{t('settings.modules.intro')}</p>
           {#if isAdmin}
@@ -371,6 +392,7 @@
               {/each}</tbody></table>
           {:else}<div class="empty"><h3>{t('settings.modules.empty_title')}</h3>{t('settings.modules.empty_text')}</div>{/if}
         </section>
+        {#if isAdmin}<ModuleCatalog oninstalled={() => { restart = true; loadModules() }} />{/if}
 
       {:else if tab === 'email'}
         <section class="card card-body stack">
@@ -409,9 +431,9 @@
         <section class="card card-body stack">
           <h2>{t('settings.email.templates')}</h2>
           <p class="muted small">{t('settings.email.templates_hint')}</p>
-          {#each ['quote', 'invoice', 'credit_note'] as k}
+          {#each ['quote', 'invoice', 'credit_note', 'signature'] as k}
             <div class="grid-2">
-              <label class="field span-2"><span>{t(`doc.types.${k}`)} — {t('settings.email.subject')}</span>
+              <label class="field span-2"><span>{k === 'signature' ? t('settings.tabs.signature') : t(`doc.types.${k}`)} — {t('settings.email.subject')}</span>
                 <input class="input" bind:value={form.email.templates[k].subject} placeholder={t(`email_default.${k}.subject`)} /></label>
               <label class="field span-2"><span>{t('settings.email.body')}</span>
                 <textarea class="input" rows="5" bind:value={form.email.templates[k].body} placeholder={t(`email_default.${k}.body`)}></textarea></label>
@@ -419,6 +441,19 @@
           {/each}
           <div class="row"><span class="grow"></span><button class="btn primary" disabled={busy} onclick={() => save(['email'])}>{t('common.save')}</button></div>
         </section>
+
+      {:else if tab === 'signature'}
+        <section class="card card-body stack">
+          <h2>{t('settings.signature.title')}</h2>
+          <p class="muted">{t('settings.signature.intro')}</p>
+          {@render formGrid('signature', FORMS.signature)}
+          <div class="alert info small">{t('settings.signature.legal')}</div>
+          {#if !net?.public_url}<div class="alert small">{t('settings.signature.no_public_url')}</div>{/if}
+          <div class="row"><span class="grow"></span><button class="btn primary" disabled={busy} onclick={() => save(['signature'])}>{t('common.save')}</button></div>
+        </section>
+
+      {:else if tab === 'users'}
+        <UsersTab />
 
       {:else if tab === 'network'}
         {#if !net}
@@ -498,6 +533,7 @@
             {/if}
             <div class="row"><span class="grow"></span><button class="btn primary" disabled={busy} onclick={saveNetwork}>{t('common.save')}</button></div>
           </section>
+          <HttpsSection bind:net />
         {/if}
 
       {:else if tab === 'about'}

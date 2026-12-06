@@ -10,12 +10,13 @@
   import Modal from '../components/Modal.svelte'
   import StatusBadge from '../components/StatusBadge.svelte'
   import CustomFields from '../components/CustomFields.svelte'
+  import SignaturePanel from '../components/SignaturePanel.svelte'
 
   let { id = null, type: newType = 'quote' } = $props()
   const LIST = { quote: '/devis', invoice: '/factures', credit_note: '/avoirs' }
   const ACTION_UI = {
     send: { icon: 'send' }, accept: { icon: 'check' }, refuse: { icon: 'x' }, reopen: { icon: 'edit' },
-    to_invoice: { icon: 'invoice', primary: true }, issue: { icon: 'check', primary: true },
+    deposit: { icon: 'percent' }, to_invoice: { icon: 'invoice', primary: true }, issue: { icon: 'check', primary: true },
     mark_paid: { icon: 'wallet', primary: true }, mark_unpaid: { icon: 'clock' },
     credit_note: { icon: 'credit' }, duplicate: { icon: 'copy' },
   }
@@ -57,6 +58,8 @@
     } catch (err) { mailing = null; showError(err); loadMails() }
   }
   let issueDate = $state(today())
+  let depositing = $state(false)
+  let depositPct = $state('30')
 
   const newLine = (kind = 'item') => ({
     kind, article_id: null, reference: '', label: '', description: '', quantity: '1', unit: kind === 'item' ? units()[0] : '',
@@ -99,7 +102,15 @@
   })
   const client = $derived(clients.find((c) => c.id === doc?.client_id) || doc?.client)
   const filtered = $derived(articles.filter((a) => `${a.reference} ${a.label}`.toLowerCase().includes(pickerQ.toLowerCase())))
-  const heading = $derived(doc ? (doc.id ? `${t(`doc.types.${doc.type}`)} ${doc.number || t('doc.draft_number').toLowerCase()}` : t(`doc.new.${doc.type}`)) : '')
+  const typeLabel = $derived(doc ? (doc.kind === 'deposit' ? t('doc.types.deposit') : t(`doc.types.${doc.type}`)) : '')
+  const heading = $derived(doc ? (doc.id ? `${typeLabel} ${doc.number || t('doc.draft_number').toLowerCase()}` : t(`doc.new.${doc.type}`)) : '')
+  const retention = $derived(doc?.extra?.retention?.percent ?? '')
+  function setRetention(v) {
+    const extra = { ...(doc.extra || {}) }
+    if (v === '' || Number(v) <= 0) delete extra.retention
+    else extra.retention = { percent: String(v) }
+    doc.extra = extra; touch()
+  }
 
   const touch = () => (dirty = true)
   function addLine(kind) { doc.lines.push(newLine(kind)); touch() }
@@ -148,6 +159,7 @@
   async function act(action) {
     if (doc.editable && (dirty || !doc.id) && !(await save())) return
     if (action === 'issue') { issueDate = today(); issuing = true; return }
+    if (action === 'deposit') { depositPct = String(app.settings.documents.deposit_percent ?? 30); depositing = true; return }
     await run(action, action === 'mark_paid' ? { paid_at: today() } : {})
   }
 
@@ -155,10 +167,10 @@
     error = null
     try {
       const res = await api.post(`/api/documents/${doc.id}/actions/${action}`, params)
-      issuing = false
+      issuing = false; depositing = false
       if (res.id !== doc.id) { toast(t(`doc.done.${action}`)); go(`/documents/${res.id}`) }
       else { doc = res; toast(t(`doc.done.${action}`)) }
-    } catch (err) { issuing = false; showError(err) }
+    } catch (err) { issuing = false; depositing = false; showError(err) }
   }
 
   async function remove() {
@@ -240,6 +252,8 @@
         <div class="t-row ttc"><span>{t('doc.total_ttc')}</span><span class="num">{money(totals.ttc)}</span></div>
         {#if doc.vat_exemption_text}<div class="muted small exempt">{doc.vat_exemption_text}</div>{/if}
       </section>
+      {#key doc.id}<SignaturePanel {doc} {client} beforeOpen={async () => !(doc.editable && (dirty || !doc.id)) || (await save())}
+        onchange={(d) => (doc = d)} />{/key}
 
 
       {#if mails.length}
@@ -339,6 +353,12 @@
           <input class="input" bind:value={doc.vat_exemption_text} oninput={touch} readonly={ro} placeholder={t('doc.vat_exemption_placeholder')} /></label>
         <label class="field"><span>{t('doc.delivery_address')}</span>
           <textarea class="input" rows="2" bind:value={doc.delivery_address} oninput={touch} readonly={ro}></textarea></label>
+        {#if doc.type === 'invoice'}
+          <label class="field"><span>{t('doc.retention')}</span>
+            <input class="input num" type="number" min="0" max="100" step="0.5" value={retention} readonly={ro}
+              onchange={(e) => setRetention(e.currentTarget.value)} placeholder="0" />
+            <small class="hint">{t('doc.retention_hint')}</small></label>
+        {/if}
         {#if doc.type !== 'quote'}
           <label class="field"><span>{t('doc.terms')}</span>
             <textarea class="input" rows="4" bind:value={doc.terms} oninput={touch} readonly={ro} placeholder={t('doc.terms_auto')}></textarea></label>
@@ -379,6 +399,21 @@
     {#snippet footer()}
       <button class="btn" onclick={() => (mailing = null)}>{t('common.cancel')}</button>
       <button class="btn primary" type="submit" form="mail-form"><Icon name="send" size={16} />{t('doc.email.send')}</button>
+    {/snippet}
+  </Modal>
+{/if}
+
+{#if depositing}
+  <Modal title={t('doc.deposit_title')} onclose={() => (depositing = false)} width="480px">
+    <div class="stack">
+      <p class="muted">{t('doc.deposit_text')}</p>
+      <label class="field"><span>{t('doc.deposit_percent')}</span>
+        <input class="input num" type="number" min="1" max="100" step="0.5" bind:value={depositPct} /></label>
+      <p class="small">{t('doc.deposit_amount', { amount: money((Number(depositPct) || 0) * Number(doc.total_ttc || 0) / 100) })}</p>
+    </div>
+    {#snippet footer()}
+      <button class="btn" onclick={() => (depositing = false)}>{t('common.cancel')}</button>
+      <button class="btn primary" onclick={() => run('deposit', { percent: String(depositPct) })}><Icon name="percent" size={16} />{t('actions.deposit')}</button>
     {/snippet}
   </Modal>
 {/if}

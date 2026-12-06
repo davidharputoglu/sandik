@@ -135,3 +135,4 @@ table.table { width: 100%; border-collapse: collapse; }
 @media print {
   body { background: #fff; }
 }
+:root[data-readonly='true'] .main .btn.primary, :root[data-readonly='true'] .main .btn.danger { display: none; }

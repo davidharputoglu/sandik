@@ -202,7 +202,8 @@
       "mark_paid": "Fatura ödendi olarak işaretlendi",
       "mark_unpaid": "Fatura ödenmedi olarak işaretlendi",
       "credit_note": "İade faturası oluşturuldu",
-      "duplicate": "Kopya oluşturuldu"
+      "duplicate": "Kopya oluşturuldu",
+      "deposit": "Avans faturası oluşturuldu"
     },
     "line": {
       "label": "Tanım",
@@ -234,7 +235,15 @@
       "history": "Gönderilen e-postalar",
       "ok": "Gönderildi",
       "failed": "Başarısız"
-    }
+    },
+    "retention": "Teminat kesintisi (%)",
+    "retention_hint": "İnşaat: teslime kadar müşterinin elinde tuttuğu pay (genellikle %5). PDF'de ödenecek net tutar gösterilir.",
+    "deposit_title": "Avans faturası oluştur",
+    "deposit_text": "Avans faturası, teklifin bir yüzdesini KDV oranlarına göre dağıtarak alır. Kesin fatura, kesilmiş avansları otomatik olarak düşer.",
+    "deposit_percent": "Avans yüzdesi",
+    "deposit_amount": "Avans tutarı: {amount} (KDV dahil)",
+    "deposit_badge": "Avans",
+    "signed_badge": "İmzalı"
   },
   "actions": {
     "send": "Gönderildi olarak işaretle",
@@ -246,7 +255,8 @@
     "mark_paid": "Ödendi olarak işaretle",
     "mark_unpaid": "Ödenmedi olarak işaretle",
     "credit_note": "İade faturası oluştur",
-    "duplicate": "Çoğalt"
+    "duplicate": "Çoğalt",
+    "deposit": "Avans faturası"
   },
   "status": {
     "overdue": "Vadesi geçti",
@@ -330,7 +340,9 @@
       "modules": "Modüller",
       "about": "Hakkında",
       "network": "Ağ",
-      "email": "E-posta"
+      "email": "E-posta",
+      "signature": "Çevrim içi imza",
+      "users": "Kullanıcılar"
     },
     "company": {
       "logo": "Şirket logosu",
@@ -371,7 +383,8 @@
       "quote_intro": "Teklif giriş metni",
       "quote_footer": "Teklif alt bilgisi",
       "invoice_footer": "Fatura alt bilgisi",
-      "units": "Kullanılabilir birimler (virgülle ayırın)"
+      "units": "Kullanılabilir birimler (virgülle ayırın)",
+      "deposit_percent": "Önerilen avans (%)"
     },
     "numbering": {
       "intro": "Faturalar ve iade faturaları düzenlendiklerinde, boşluksuz ve kronolojik sırayla numaralandırılır.",
@@ -454,7 +467,9 @@
       "disable": "Devre dışı bırak",
       "confirm_delete": "Bu modül silinsin mi?",
       "empty_title": "Modül yok",
-      "empty_text": "Mesleğinize işlev eklemek için bir modül içe aktarın."
+      "empty_text": "Mesleğinize işlev eklemek için bir modül içe aktarın.",
+      "restart_now": "Şimdi yeniden başlat",
+      "restart_manual": "Değişiklikleri uygulamak için uygulamayı yeniden başlatın."
     },
     "about": {
       "version": "Sürüm",
@@ -520,6 +535,19 @@
       "templates_hint": "Varsayılan şablonu kullanmak için boş bırakın. Otomatik değiştirilen kodlar: {numero}, {client}, {objet}, {montant}, {echeance}, {date}, {entreprise}.",
       "subject": "Konu",
       "body": "Mesaj"
+    },
+    "signature": {
+      "title": "Tekliflerin çevrim içi imzalanması",
+      "intro": "Müşterinize kişisel bir bağlantı gönderin: teklifi okur, imzasını çizer ve “onaylıyorum” kutusunu işaretler. Teklif otomatik olarak kabul edildi durumuna geçer ve size e-posta ile bildirilir.",
+      "enabled": "Çevrim içi imzayı etkinleştir",
+      "ask_quality": "İmzalayanın sıfatını sor (müdür, bireysel…)",
+      "validity_days": "Bağlantı geçerliliği (gün)",
+      "notify_email": "Her yanıtta bilgilendirilecek adres",
+      "notify_email_hint": "Boş: e-postaların gönderen adresi.",
+      "consent_text": "Özel onay metni (isteğe bağlı)",
+      "consent_text_hint": "Boş: “… teklifini kabul ediyor ve elektronik olarak imzalıyorum (onaylıyorum).”",
+      "legal": "Bu, tekliflere uygun basit bir elektronik imzadır (AB eIDAS Tüzüğü). Kanıt olarak saklananlar: gösterilen teklifin parmak izi, bağlantının e-posta adresi, açılış ve imza tarihleri, IP adresi ve tarayıcı. İmzalı teklifin PDF'ine bir sertifika eklenir.",
+      "no_public_url": "Müşterilerinizin bağlantıyı kendi yerlerinden açabilmesi için uygulamaya İnternet'ten erişilebilmelidir: Ayarlar → Ağ bölümünde genel adresi girin (alan adı, DuckDNS, HTTPS)."
     }
   },
   "errors": {
@@ -538,7 +566,9 @@
       "not_issuable": "Yalnızca taslak fatura veya iade faturası düzenlenebilir.",
       "missing_info": "Düzenlenemiyor: zorunlu bilgiler eksik.",
       "date_before_last": "Tarih, son düzenlenen belgenin tarihinden ({date}) önce olamaz.",
-      "action_not_allowed": "Belgenin mevcut durumunda bu işlem yapılamaz."
+      "action_not_allowed": "Belgenin mevcut durumunda bu işlem yapılamaz.",
+      "deposit_percent": "Avans yüzdesi 0 ile 100 arasında olmalıdır.",
+      "deposit_empty": "Teklifin tutarı yok."
     },
     "client": {
       "not_found": "Müşteri bulunamadı."
@@ -578,6 +608,40 @@
       "no_recipient": "En az bir alıcı girin.",
       "auth_failed": "SMTP kullanıcı adı veya şifresi reddedildi.",
       "failed": "E-posta gönderilemedi: {error}"
+    },
+    "read_only": "Hesabınız salt okunurdur.",
+    "users": {
+      "email_taken": "Bu e-posta adresi zaten kullanılıyor.",
+      "last_admin": "En az bir etkin yönetici kalmalıdır.",
+      "self_disable": "Kendi hesabınızı devre dışı bırakamazsınız.",
+      "self_delete": "Kendi hesabınızı silemezsiniz.",
+      "wrong_password": "Mevcut parola yanlış.",
+      "password_required": "En az 8 karakterlik bir parola gereklidir."
+    },
+    "sign": {
+      "image_required": "İmzanızı kutuya çizin.",
+      "consent_required": "İmzalamak için “Onaylıyorum” kutusunu işaretleyin.",
+      "name_required": "Adınızı ve soyadınızı girin.",
+      "not_found": "Bilinmeyen imza bağlantısı.",
+      "expired": "Bu bağlantının süresi doldu.",
+      "cancelled": "Bu bağlantı iptal edildi.",
+      "changed": "Teklif, bağlantı gönderildikten sonra değiştirildi.",
+      "signed": "Bu teklif zaten imzalandı.",
+      "refused": "Bu teklif reddedildi.",
+      "only_quotes": "Yalnızca teklifler çevrim içi imzalanabilir.",
+      "not_open": "Bu teklif artık yanıt beklemiyor.",
+      "empty": "Teklifte hiç satır yok.",
+      "disabled": "Çevrim içi imza devre dışı (Ayarlar → Çevrim içi imza)."
+    },
+    "https": {
+      "invalid": "HTTPS ayarları eksik."
+    },
+    "catalog": {
+      "not_configured": "Modül kataloğu yapılandırılmamış.",
+      "unreachable": "Kataloğa ulaşılamıyor (İnternet bağlantısı?).",
+      "invalid": "Katalog okunamıyor.",
+      "checksum": "Bozuk arşiv: parmak izi uyuşmuyor.",
+      "bad_url": "Geçersiz katalog adresi."
     }
   },
   "wizard": {
@@ -609,6 +673,10 @@
     "credit_note": {
       "subject": "İade faturası {numero} — {entreprise}",
       "body": "Merhaba,\n\nKDV dahil {montant} tutarındaki {numero} numaralı iade faturamızı ekte bulabilirsiniz.\n\nSaygılarımızla,\n{entreprise}"
+    },
+    "signature": {
+      "subject": "İmzalanacak teklif {numero} — {entreprise}",
+      "body": "Merhaba,\n\n{montant} (KDV dahil) tutarındaki {numero} numaralı teklifimizi ({objet}) bilgilerinize sunarız.\n\n{expires} tarihine kadar geçerli olan bu kişisel bağlantı ile teklifi çevrim içi inceleyip imzalayabilirsiniz:\n{link}\n\nSaygılarımızla,\n{entreprise}"
     }
   },
   "mail": {
@@ -620,5 +688,160 @@
     "refused_body": "{number} numaralı teklif ({client}) {date} tarihinde çevrim içi reddedildi.\nBelirtilen gerekçe: {comment}",
     "confirm_subject": "{number} numaralı teklif için onayınız — {company}",
     "confirm_body": "Merhaba {name},\n\n{number} numaralı teklif ({total}, KDV dahil) için onayınızı aldık. İmzalı teklif ve imza sertifikası ektedir.\n\nGüveniniz için teşekkür ederiz.\n{company}"
+  },
+  "users": {
+    "title": "Kullanıcılar",
+    "intro": "Her kişinin kendi hesabı vardır. Parolalar şifrelenir ve asla gösterilmez.",
+    "add": "Kullanıcı ekle",
+    "edit": "Kullanıcıyı düzenle",
+    "name": "Ad",
+    "email": "E-posta adresi (kullanıcı adı)",
+    "role": "Rol",
+    "last_login": "Son giriş",
+    "you": "siz",
+    "inactive": "Devre dışı",
+    "active": "Etkin hesap (giriş yapabilir)",
+    "password": "Parola",
+    "new_password": "Yeni parola",
+    "password_hint": "En az 8 karakter. Kişiye iletin, kendisi değiştirebilir.",
+    "password_keep": "Mevcut parolayı korumak için boş bırakın.",
+    "confirm_delete": "{name} hesabı silinsin mi? Belgeleri korunur.",
+    "role_admin": "Yönetici",
+    "role_user": "Kullanıcı",
+    "role_viewer": "Salt okunur",
+    "role_admin_hint": "ayarlar, kullanıcılar ve modüller dahil her şey",
+    "role_user_hint": "müşteriler, ürünler, teklifler, faturalar ve iade faturaları",
+    "role_viewer_hint": "hiçbir şeyi değiştirmeden görüntüler ve indirir (muhasebeci, ortak…)",
+    "desktop": "Masaüstü modunda (tek bilgisayar) uygulama giriş yapmadan açılır. Kullanıcı hesapları, birden fazla kişi tarayıcıdan kullandığında sunucu veya Docker modunda etkinleşir."
+  },
+  "account": {
+    "title": "Hesabım",
+    "change_password": "Parolayı değiştir",
+    "current": "Mevcut parola",
+    "new": "Yeni parola",
+    "confirm": "Yeni parolayı onaylayın",
+    "hint": "En az 8 karakter. Diğer cihazlarınızın oturumu kapatılır.",
+    "mismatch": "İki parola aynı değil.",
+    "password_changed": "Parola değiştirildi"
+  },
+  "https": {
+    "title": "HTTPS (güvenli bağlantı)",
+    "intro": "Uygulama İnternet'e açıldığında zorunludur: trafik (parolalar, faturalar) şifrelenir. Uygulama bunu Docker olmadan, birlikte gelen Caddy aktarıcısıyla kendisi yapar.",
+    "docker": "Docker ile HTTPS, docker-compose.https.yml veya docker-compose.duckdns.yml dosyasıyla sağlanır (kurulum kılavuzuna bakın).",
+    "missing": "HTTPS aktarıcısı (Caddy) bu sürümle kurulmamış. Windows ve Linux yükleyicileriyle gelir; aksi halde sisteme “caddy” kurun.",
+    "mode_off": "Kapalı",
+    "mode_off_hint": "http:// ile erişim (tek bilgisayar veya yerel ağ).",
+    "mode_auto": "Let's Encrypt sertifikası",
+    "mode_auto_hint": "Ücretsiz ve otomatik yenilenir; bir alan adı için (ör. DuckDNS).",
+    "mode_internal": "Yerel ağ",
+    "mode_internal_hint": "Dahili sertifika: şifreli, ancak tarayıcılar uyarı gösterir.",
+    "mode_custom": "Kendi sertifikam",
+    "mode_custom_hint": "Barındırma firmanızın veya BT biriminizin verdiği PEM dosyaları.",
+    "domain": "Alan adı",
+    "domain_hint": "Ör. firmam.duckdns.org veya fatura.firmam.com.tr; modeminize yönlendirilmiş olmalı.",
+    "domain_internal_hint": "İsteğe bağlı: yerel ağda kullanılan ad (yoksa tüm adresler).",
+    "acme_email": "E-posta adresi (Let's Encrypt uyarıları)",
+    "validation": "Alan adı doğrulaması",
+    "validation_http": "80 numaralı port ile (modemde açılmalı)",
+    "validation_duckdns": "DuckDNS ile (80 numaralı port açmaya gerek yok)",
+    "validation_http_hint": "Let's Encrypt adı 80 numaralı port üzerinden doğrular: modemde 80 ve HTTPS portlarını bu bilgisayara yönlendirin.",
+    "validation_duckdns_hint": "Yukarıdaki bölümdeki DuckDNS anahtarını kullanır. Yalnızca HTTPS portu açılmalıdır ve 443 dışında bir port seçilebilir (ör. 5761).",
+    "cert_file": "Sertifika dosyası (fullchain.pem)",
+    "key_file": "Özel anahtar dosyası (privkey.pem)",
+    "https_port": "HTTPS portu",
+    "http_port": "HTTP portu",
+    "router_help": "Modeminizde {port} (TCP) portunu bu bilgisayara yönlendirin. Uygulamanın kendisi {local} portunda kalır. Linux'ta 1024'ün altındaki portlar sistem hizmetini gerektirir (“tüm kullanıcılar için” kurulum).",
+    "running": "HTTPS etkin: {url}",
+    "not_running": "HTTPS başlatılamadı ({error}). Aşağıdaki günlüğe bakın.",
+    "log": "HTTPS aktarıcısı günlüğü"
+  },
+  "https_err": {
+    "domain_required": "Alan adını girin.",
+    "bad_port": "Geçersiz port (1 ile 65535 arası).",
+    "cert_file_missing": "Sertifika dosyası bulunamadı.",
+    "key_file_missing": "Özel anahtar dosyası bulunamadı.",
+    "duckdns_token_required": "DuckDNS anahtarını girin (dinamik DNS bölümü).",
+    "bad_mode": "Bilinmeyen HTTPS modu."
+  },
+  "catalog": {
+    "title": "Modül kataloğu",
+    "intro": "sandik-modules GitHub deposunda yayımlanan ücretsiz modüller: tek tıkla kurulum, ardından yeniden başlatma.",
+    "show": "Kataloğu göster",
+    "refresh": "Yenile",
+    "all": "Tüm meslekler",
+    "install": "Kur",
+    "update": "Güncelle",
+    "installed": "Kurulu",
+    "cat": {
+      "btp": "İnşaat ve yapı",
+      "services": "Hizmetler",
+      "commerce": "Ticaret",
+      "general": "Tüm meslekler",
+      "artisanat": "Zanaat",
+      "conseil": "Danışmanlık ve serbest çalışma",
+      "abonnements": "Abonelikler",
+      "finance": "Finans"
+    }
+  },
+  "sign": {
+    "title": "Çevrim içi imza",
+    "request": "İmzaya gönder",
+    "disabled": "Çevrim içi imza devre dışı (Ayarlar → Çevrim içi imza).",
+    "none": "Bu teklifi çevrim içi imzalaması için müşterinize bir bağlantı gönderin.",
+    "state": {
+      "pending": "Bekliyor",
+      "signed": "İmzalandı",
+      "refused": "Reddedildi",
+      "cancelled": "İptal edildi",
+      "expired": "Bağlantının süresi doldu",
+      "changed": "Teklif değişti"
+    },
+    "cancel": "Bağlantıyı iptal et",
+    "requested": "Bağlantı oluşturma: {date}",
+    "opened": "Görüntülenme: {date}",
+    "signed_by": "{name} tarafından {date} tarihinde imzalandı",
+    "refused_on": "Reddedilme: {date}",
+    "expires": "Geçerlilik: {date}",
+    "modal_title": "{number} numaralı teklifi imzaya gönder",
+    "intro": "Müşteriniz teklifi okuyup çevrim içi imzalaması için kişisel bir bağlantı alır. Teklifte yapılan her değişiklik bağlantıyı geçersiz kılar.",
+    "send_email": "Bağlantıyı e-posta ile gönder",
+    "body_hint": "{link} imza bağlantısıyla, {expires} ise son geçerlilik tarihiyle değiştirilir.",
+    "send": "Gönder",
+    "create_link": "Bağlantı oluştur",
+    "sent": "İmza bağlantısı {to} adresine gönderildi",
+    "done_sent": "Bağlantı gönderildi. Müşteri yanıt verir vermez bilgilendirileceksiniz.",
+    "done_link": "Bağlantı oluşturuldu. Müşterinize iletin (SMS, mesajlaşma…).",
+    "copy": "Kopyala",
+    "link_hint": "Bu bağlantı kişiseldir: ona sahip olan herkes teklifi imzalayabilir."
+  },
+  "sign_page": {
+    "not_found": "Bu imza bağlantısı mevcut değil veya artık geçerli değil.",
+    "pdf": "PDF'i görüntüle",
+    "title": "Teklifi imzala",
+    "intro": "Yukarıdaki teklifi kontrol edin, ardından imzalayın. Bu bağlantı {date} tarihine kadar geçerlidir.",
+    "name": "Adınız ve soyadınız",
+    "quality": "Sıfatınız",
+    "quality_placeholder": "Ör.: şirket müdürü, bireysel…",
+    "email": "E-posta adresiniz",
+    "email_hint": "İmzalı teklif bu adrese gönderilir.",
+    "draw": "İmzanız",
+    "draw_hint": "Fare veya parmağınızla buraya imza atın",
+    "clear": "Temizle",
+    "consent": "Onaylıyorum: {total} (KDV dahil) tutarındaki {number} numaralı teklifi kabul ediyor ve elektronik olarak imzalıyorum.",
+    "sign": "Teklifi imzala",
+    "refuse": "Teklifi reddet",
+    "refuse_title": "Teklifi reddet",
+    "refuse_reason": "Gerekçe (isteğe bağlı)",
+    "refuse_confirm": "Reddi onayla",
+    "legal": "Basit elektronik imza (AB eIDAS Tüzüğü). Tarih, saat, IP adresiniz ve tarayıcınız onayınızın kanıtı olarak kaydedilir.",
+    "signed_title": "Teklif imzalandı — teşekkürler!",
+    "signed_text": "{name} tarafından {date} tarihinde imzalandı. İmzalı bir kopya e-posta ile gönderilir.",
+    "refused_title": "Teklif reddedildi",
+    "refused_text": "Yanıtınız iletildi.",
+    "state_expired": "Bu bağlantının süresi doldu",
+    "state_cancelled": "Bu bağlantı iptal edildi",
+    "state_changed": "Bu teklif, bağlantı gönderildikten sonra değiştirildi",
+    "contact": "Yeni bir bağlantı için {company} ile iletişime geçin.",
+    "powered": "Çevrim içi imza: sandik"
   }
 }

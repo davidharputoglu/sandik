@@ -202,7 +202,8 @@
       "mark_paid": "Invoice marked as paid",
       "mark_unpaid": "Invoice marked as unpaid",
       "credit_note": "Credit note created",
-      "duplicate": "Copy created"
+      "duplicate": "Copy created",
+      "deposit": "Deposit invoice created"
     },
     "line": {
       "label": "Name",
@@ -234,7 +235,15 @@
       "history": "Emails sent",
       "ok": "Sent",
       "failed": "Failed"
-    }
+    },
+    "retention": "Retention (%)",
+    "retention_hint": "Construction: share of the total held back by the client until handover (often 5%). The PDF shows the net amount due.",
+    "deposit_title": "Create a deposit invoice",
+    "deposit_text": "The deposit invoice takes a percentage of the quote, split by VAT rate. The final invoice will automatically deduct the issued deposits.",
+    "deposit_percent": "Deposit percentage",
+    "deposit_amount": "Deposit amount: {amount} incl. VAT",
+    "deposit_badge": "Deposit",
+    "signed_badge": "Signed"
   },
   "actions": {
     "send": "Mark as sent",
@@ -246,7 +255,8 @@
     "mark_paid": "Mark as paid",
     "mark_unpaid": "Mark as unpaid",
     "credit_note": "Create credit note",
-    "duplicate": "Duplicate"
+    "duplicate": "Duplicate",
+    "deposit": "Deposit invoice"
   },
   "status": {
     "overdue": "Overdue",
@@ -330,7 +340,9 @@
       "modules": "Modules",
       "about": "About",
       "network": "Network",
-      "email": "Email"
+      "email": "Email",
+      "signature": "Online signature",
+      "users": "Users"
     },
     "company": {
       "logo": "Company logo",
@@ -371,7 +383,8 @@
       "quote_intro": "Quote introduction",
       "quote_footer": "Quote footer",
       "invoice_footer": "Invoice footer",
-      "units": "Available units (comma separated)"
+      "units": "Available units (comma separated)",
+      "deposit_percent": "Suggested deposit (%)"
     },
     "numbering": {
       "intro": "Invoices and credit notes are numbered on issue, without gaps, in chronological order.",
@@ -454,7 +467,9 @@
       "disable": "Disable",
       "confirm_delete": "Delete this module?",
       "empty_title": "No modules",
-      "empty_text": "Import a module to add features for your trade."
+      "empty_text": "Import a module to add features for your trade.",
+      "restart_now": "Restart now",
+      "restart_manual": "Restart the application to apply the changes."
     },
     "about": {
       "version": "Version",
@@ -520,6 +535,19 @@
       "templates_hint": "Leave empty to use the default template. Codes replaced automatically: {numero}, {client}, {objet}, {montant}, {echeance}, {date}, {entreprise}.",
       "subject": "Subject",
       "body": "Message"
+    },
+    "signature": {
+      "title": "Online quote signature",
+      "intro": "Send your client a personal link: they read the quote, draw their signature and tick “approved”. The quote is automatically marked as accepted and you are notified by email.",
+      "enabled": "Enable online signature",
+      "ask_quality": "Ask for the signatory's capacity (manager, private individual…)",
+      "validity_days": "Link validity (days)",
+      "notify_email": "Address notified of each answer",
+      "notify_email_hint": "Empty: the sender address of your emails.",
+      "consent_text": "Custom consent text (optional)",
+      "consent_text_hint": "Empty: “I accept quote … and sign it electronically (approved).”",
+      "legal": "This is a simple electronic signature (EU eIDAS Regulation), suitable for quotes. The following evidence is kept: fingerprint of the quote shown, email address of the link, opening and signing dates, IP address and browser. A certificate is added to the signed quote PDF.",
+      "no_public_url": "For clients to open the link from their own place, the application must be reachable from the Internet: set the public address in Settings → Network (domain name, DuckDNS, HTTPS)."
     }
   },
   "errors": {
@@ -538,7 +566,9 @@
       "not_issuable": "Only a draft invoice or credit note can be issued.",
       "missing_info": "Cannot issue: required information is missing.",
       "date_before_last": "The date cannot be earlier than the last issued document ({date}).",
-      "action_not_allowed": "This action is not possible in the document's current state."
+      "action_not_allowed": "This action is not possible in the document's current state.",
+      "deposit_percent": "The deposit percentage must be between 0 and 100.",
+      "deposit_empty": "The quote has no amount."
     },
     "client": {
       "not_found": "Client not found."
@@ -578,6 +608,40 @@
       "no_recipient": "Enter at least one recipient.",
       "auth_failed": "SMTP username or password rejected.",
       "failed": "The email could not be sent: {error}"
+    },
+    "read_only": "Your account is read only.",
+    "users": {
+      "email_taken": "This email address is already used.",
+      "last_admin": "At least one active administrator is required.",
+      "self_disable": "You cannot disable your own account.",
+      "self_delete": "You cannot delete your own account.",
+      "wrong_password": "Current password is incorrect.",
+      "password_required": "A password of at least 8 characters is required."
+    },
+    "sign": {
+      "image_required": "Draw your signature in the box.",
+      "consent_required": "Tick “Approved” to sign.",
+      "name_required": "Enter your full name.",
+      "not_found": "Unknown signature link.",
+      "expired": "This link has expired.",
+      "cancelled": "This link has been cancelled.",
+      "changed": "The quote has changed since the link was sent.",
+      "signed": "This quote is already signed.",
+      "refused": "This quote was declined.",
+      "only_quotes": "Only quotes can be signed online.",
+      "not_open": "This quote is no longer awaiting an answer.",
+      "empty": "The quote has no lines.",
+      "disabled": "Online signature is disabled (Settings → Online signature)."
+    },
+    "https": {
+      "invalid": "Incomplete HTTPS settings."
+    },
+    "catalog": {
+      "not_configured": "No module catalogue configured.",
+      "unreachable": "Catalogue unreachable (Internet connection?).",
+      "invalid": "Unreadable catalogue.",
+      "checksum": "Corrupted archive: fingerprint mismatch.",
+      "bad_url": "Invalid catalogue address."
     }
   },
   "wizard": {
@@ -609,6 +673,10 @@
     "credit_note": {
       "subject": "Credit note {numero} — {entreprise}",
       "body": "Hello,\n\nPlease find attached our credit note {numero} for {montant} including VAT.\n\nKind regards,\n{entreprise}"
+    },
+    "signature": {
+      "subject": "Quote {numero} to sign — {entreprise}",
+      "body": "Hello,\n\nPlease find our quote {numero} ({objet}) for {montant} incl. VAT.\n\nYou can review and sign it online with this personal link, valid until {expires}:\n{link}\n\nKind regards,\n{entreprise}"
     }
   },
   "mail": {
@@ -620,5 +688,160 @@
     "refused_body": "Quote {number} ({client}) was declined online on {date}.\nReason given: {comment}",
     "confirm_subject": "Your approval of quote {number} — {company}",
     "confirm_body": "Hello {name},\n\nWe have received your approval of quote {number} ({total} incl. VAT). The signed quote and its signature certificate are attached.\n\nThank you for your trust.\n{company}"
+  },
+  "users": {
+    "title": "Users",
+    "intro": "Each person has their own account. Passwords are hashed and never displayed.",
+    "add": "Add a user",
+    "edit": "Edit user",
+    "name": "Name",
+    "email": "Email address (login)",
+    "role": "Role",
+    "last_login": "Last login",
+    "you": "you",
+    "inactive": "Disabled",
+    "active": "Active account (can sign in)",
+    "password": "Password",
+    "new_password": "New password",
+    "password_hint": "At least 8 characters. Give it to the person; they can change it.",
+    "password_keep": "Leave empty to keep the current password.",
+    "confirm_delete": "Delete {name}'s account? Their documents are kept.",
+    "role_admin": "Administrator",
+    "role_user": "User",
+    "role_viewer": "Read only",
+    "role_admin_hint": "everything, including settings, users and modules",
+    "role_user_hint": "clients, items, quotes, invoices and credit notes",
+    "role_viewer_hint": "views and downloads without changing anything (accountant, partner…)",
+    "desktop": "In desktop mode (single computer), the application opens without signing in. User accounts are enabled in server or Docker mode, when several people use it from their browser."
+  },
+  "account": {
+    "title": "My account",
+    "change_password": "Change password",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "hint": "At least 8 characters. Your other devices will be signed out.",
+    "mismatch": "The two passwords do not match.",
+    "password_changed": "Password changed"
+  },
+  "https": {
+    "title": "HTTPS (secure connection)",
+    "intro": "Essential as soon as the application is open to the Internet: traffic (passwords, invoices) is encrypted. The application handles it by itself, without Docker, using the bundled Caddy relay.",
+    "docker": "With Docker, HTTPS is provided by docker-compose.https.yml or docker-compose.duckdns.yml (see the installation guide).",
+    "missing": "The HTTPS relay (Caddy) is not installed with this version. It ships with the Windows and Linux installers; otherwise install “caddy” on the system.",
+    "mode_off": "Off",
+    "mode_off_hint": "Access over http:// (single computer or local network).",
+    "mode_auto": "Let's Encrypt certificate",
+    "mode_auto_hint": "Free and renewed automatically, for a domain name (e.g. DuckDNS).",
+    "mode_internal": "Local network",
+    "mode_internal_hint": "Internal certificate: encrypted, but browsers show a warning.",
+    "mode_custom": "My certificate",
+    "mode_custom_hint": "PEM files provided by your host or IT department.",
+    "domain": "Domain name",
+    "domain_hint": "E.g. mycompany.duckdns.org or invoices.mycompany.com, pointing to your router.",
+    "domain_internal_hint": "Optional: name used on the local network (otherwise any address).",
+    "acme_email": "Email address (Let's Encrypt alerts)",
+    "validation": "Domain validation",
+    "validation_http": "Through port 80 (to open on the router)",
+    "validation_duckdns": "Through DuckDNS (no port 80 to open)",
+    "validation_http_hint": "Let's Encrypt checks the name through port 80: forward ports 80 and HTTPS on the router to this computer.",
+    "validation_duckdns_hint": "Uses the DuckDNS token from the section above. Only the HTTPS port must be opened, and it can be other than 443 (e.g. 5761).",
+    "cert_file": "Certificate file (fullchain.pem)",
+    "key_file": "Private key file (privkey.pem)",
+    "https_port": "HTTPS port",
+    "http_port": "HTTP port",
+    "router_help": "On your router, forward port {port} (TCP) to this computer. The application itself stays on port {local}. On Linux, ports below 1024 require the system service (“all users” installation).",
+    "running": "HTTPS active: {url}",
+    "not_running": "HTTPS not started ({error}). See the log below.",
+    "log": "HTTPS relay log"
+  },
+  "https_err": {
+    "domain_required": "Enter the domain name.",
+    "bad_port": "Invalid port (1 to 65535).",
+    "cert_file_missing": "Certificate file not found.",
+    "key_file_missing": "Private key file not found.",
+    "duckdns_token_required": "Enter the DuckDNS token (dynamic DNS section).",
+    "bad_mode": "Unknown HTTPS mode."
+  },
+  "catalog": {
+    "title": "Module catalogue",
+    "intro": "Free modules published on the sandik-modules GitHub repository: one-click install, then restart.",
+    "show": "Show the catalogue",
+    "refresh": "Refresh",
+    "all": "All trades",
+    "install": "Install",
+    "update": "Update",
+    "installed": "Installed",
+    "cat": {
+      "btp": "Construction",
+      "services": "Services",
+      "commerce": "Retail",
+      "general": "All trades",
+      "artisanat": "Crafts",
+      "conseil": "Consulting & freelance",
+      "abonnements": "Subscriptions",
+      "finance": "Finance"
+    }
+  },
+  "sign": {
+    "title": "Online signature",
+    "request": "Request signature",
+    "disabled": "Online signature is disabled (Settings → Online signature).",
+    "none": "Send your client a link to sign this quote online.",
+    "state": {
+      "pending": "Pending",
+      "signed": "Signed",
+      "refused": "Declined",
+      "cancelled": "Cancelled",
+      "expired": "Link expired",
+      "changed": "Quote changed"
+    },
+    "cancel": "Cancel link",
+    "requested": "Link created on {date}",
+    "opened": "Viewed on {date}",
+    "signed_by": "Signed by {name} on {date}",
+    "refused_on": "Declined on {date}",
+    "expires": "Valid until {date}",
+    "modal_title": "Request signature of quote {number}",
+    "intro": "Your client receives a personal link to read and sign the quote online. Any change to the quote invalidates the link.",
+    "send_email": "Send the link by email",
+    "body_hint": "{link} is replaced by the signature link and {expires} by its expiry date.",
+    "send": "Send",
+    "create_link": "Create link",
+    "sent": "Signature link sent to {to}",
+    "done_sent": "The link has been sent. You will be notified as soon as the client answers.",
+    "done_link": "Link created. Pass it on to your client (text message, chat…).",
+    "copy": "Copy",
+    "link_hint": "This link is personal: anyone who has it can sign the quote."
+  },
+  "sign_page": {
+    "not_found": "This signature link does not exist or is no longer valid.",
+    "pdf": "View PDF",
+    "title": "Sign the quote",
+    "intro": "Check the quote above, then sign it. This link is valid until {date}.",
+    "name": "Your full name",
+    "quality": "Your capacity",
+    "quality_placeholder": "E.g. company manager, private individual…",
+    "email": "Your email address",
+    "email_hint": "You will receive the signed quote at this address.",
+    "draw": "Your signature",
+    "draw_hint": "Sign here with the mouse or your finger",
+    "clear": "Clear",
+    "consent": "Approved: I accept quote {number} for {total} incl. VAT and sign it electronically.",
+    "sign": "Sign the quote",
+    "refuse": "Decline the quote",
+    "refuse_title": "Decline the quote",
+    "refuse_reason": "Reason (optional)",
+    "refuse_confirm": "Confirm",
+    "legal": "Simple electronic signature (EU eIDAS Regulation). The date, time, your IP address and browser are recorded as evidence of your consent.",
+    "signed_title": "Quote signed — thank you!",
+    "signed_text": "Signed by {name} on {date}. A signed copy is sent to you by email.",
+    "refused_title": "Quote declined",
+    "refused_text": "Your answer has been sent.",
+    "state_expired": "This link has expired",
+    "state_cancelled": "This link has been cancelled",
+    "state_changed": "This quote has changed since the link was sent",
+    "contact": "Contact {company} to receive a new link.",
+    "powered": "Online signature powered by sandik"
   }
 }

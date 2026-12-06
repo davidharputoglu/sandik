@@ -202,7 +202,8 @@
       "mark_paid": "Facture marquée payée",
       "mark_unpaid": "Facture marquée non payée",
       "credit_note": "Avoir créé",
-      "duplicate": "Copie créée"
+      "duplicate": "Copie créée",
+      "deposit": "Facture d'acompte créée"
     },
     "line": {
       "label": "Désignation",
@@ -234,7 +235,15 @@
       "history": "E-mails envoyés",
       "ok": "Envoyé",
       "failed": "Échec"
-    }
+    },
+    "retention": "Retenue de garantie (%)",
+    "retention_hint": "Travaux : part du TTC retenue par le client jusqu'à la réception (souvent 5 %). Le PDF affiche le net à payer.",
+    "deposit_title": "Créer une facture d'acompte",
+    "deposit_text": "La facture d'acompte reprend un pourcentage du devis, réparti par taux de TVA. La facture finale déduira automatiquement les acomptes émis.",
+    "deposit_percent": "Pourcentage de l'acompte",
+    "deposit_amount": "Montant de l'acompte : {amount} TTC",
+    "deposit_badge": "Acompte",
+    "signed_badge": "Signé"
   },
   "actions": {
     "send": "Marquer envoyé",
@@ -246,7 +255,8 @@
     "mark_paid": "Marquer payée",
     "mark_unpaid": "Marquer non payée",
     "credit_note": "Créer un avoir",
-    "duplicate": "Dupliquer"
+    "duplicate": "Dupliquer",
+    "deposit": "Facture d'acompte"
   },
   "status": {
     "overdue": "En retard",
@@ -330,7 +340,9 @@
       "modules": "Modules",
       "about": "À propos",
       "network": "Réseau",
-      "email": "E-mail"
+      "email": "E-mail",
+      "signature": "Signature en ligne",
+      "users": "Utilisateurs"
     },
     "company": {
       "logo": "Logo de l'entreprise",
@@ -371,7 +383,8 @@
       "quote_intro": "Introduction des devis",
       "quote_footer": "Pied de page des devis",
       "invoice_footer": "Pied de page des factures",
-      "units": "Unités proposées (séparées par des virgules)"
+      "units": "Unités proposées (séparées par des virgules)",
+      "deposit_percent": "Acompte proposé (%)"
     },
     "numbering": {
       "intro": "Les factures et avoirs sont numérotés à l'émission, sans trou, dans l'ordre chronologique.",
@@ -454,7 +467,9 @@
       "disable": "Désactiver",
       "confirm_delete": "Supprimer ce module ?",
       "empty_title": "Aucun module",
-      "empty_text": "Importez un module pour ajouter des fonctions à votre métier."
+      "empty_text": "Importez un module pour ajouter des fonctions à votre métier.",
+      "restart_now": "Redémarrer maintenant",
+      "restart_manual": "Redémarrez l'application pour appliquer les changements."
     },
     "about": {
       "version": "Version",
@@ -520,6 +535,19 @@
       "templates_hint": "Laissez vide pour utiliser le modèle par défaut. Codes remplacés automatiquement : {numero}, {client}, {objet}, {montant}, {echeance}, {date}, {entreprise}.",
       "subject": "Objet",
       "body": "Message"
+    },
+    "signature": {
+      "title": "Signature des devis en ligne",
+      "intro": "Envoyez à votre client un lien personnel : il lit le devis, dessine sa signature et coche « bon pour accord ». Le devis passe automatiquement à « accepté » et vous êtes prévenu par e-mail.",
+      "enabled": "Activer la signature en ligne",
+      "ask_quality": "Demander la qualité du signataire (gérant, particulier…)",
+      "validity_days": "Validité du lien (jours)",
+      "notify_email": "Adresse prévenue à chaque réponse",
+      "notify_email_hint": "Vide : l'adresse d'envoi des e-mails.",
+      "consent_text": "Texte d'accord personnalisé (facultatif)",
+      "consent_text_hint": "Vide : « J'accepte le devis … et le signe électroniquement (bon pour accord). »",
+      "legal": "Il s'agit d'une signature électronique simple (règlement eIDAS, art. 1366 et 1367 du Code civil), adaptée aux devis. Sont conservés comme preuves : l'empreinte du devis présenté, l'adresse e-mail du lien, les dates d'ouverture et de signature, l'adresse IP et le navigateur. Un certificat est ajouté au PDF du devis signé.",
+      "no_public_url": "Pour que vos clients puissent ouvrir le lien depuis chez eux, l'application doit être joignable depuis Internet : renseignez l'adresse publique dans Paramètres → Réseau (nom de domaine, DuckDNS, HTTPS)."
     }
   },
   "errors": {
@@ -538,7 +566,9 @@
       "not_issuable": "Seul un brouillon de facture ou d'avoir peut être émis.",
       "missing_info": "Impossible d'émettre : des informations obligatoires manquent.",
       "date_before_last": "La date ne peut pas être antérieure à celle du dernier document émis ({date}).",
-      "action_not_allowed": "Action impossible dans l'état actuel du document."
+      "action_not_allowed": "Action impossible dans l'état actuel du document.",
+      "deposit_percent": "Le pourcentage d'acompte doit être compris entre 0 et 100.",
+      "deposit_empty": "Le devis n'a aucun montant."
     },
     "client": {
       "not_found": "Client introuvable."
@@ -578,6 +608,40 @@
       "no_recipient": "Indiquez au moins un destinataire.",
       "auth_failed": "Identifiant ou mot de passe SMTP refusé.",
       "failed": "L'e-mail n'a pas pu être envoyé : {error}"
+    },
+    "read_only": "Votre compte est en lecture seule.",
+    "users": {
+      "email_taken": "Cette adresse e-mail est déjà utilisée.",
+      "last_admin": "Il faut garder au moins un administrateur actif.",
+      "self_disable": "Vous ne pouvez pas désactiver votre propre compte.",
+      "self_delete": "Vous ne pouvez pas supprimer votre propre compte.",
+      "wrong_password": "Mot de passe actuel incorrect.",
+      "password_required": "Un mot de passe d'au moins 8 caractères est demandé."
+    },
+    "sign": {
+      "image_required": "Dessinez votre signature dans le cadre.",
+      "consent_required": "Cochez la case « Bon pour accord » pour signer.",
+      "name_required": "Indiquez vos nom et prénom.",
+      "not_found": "Lien de signature inconnu.",
+      "expired": "Ce lien a expiré.",
+      "cancelled": "Ce lien a été annulé.",
+      "changed": "Le devis a été modifié depuis l'envoi du lien.",
+      "signed": "Ce devis est déjà signé.",
+      "refused": "Ce devis a été refusé.",
+      "only_quotes": "Seuls les devis peuvent être signés en ligne.",
+      "not_open": "Ce devis n'est plus en attente de réponse.",
+      "empty": "Le devis ne contient aucune ligne.",
+      "disabled": "La signature en ligne est désactivée (Paramètres → Signature en ligne)."
+    },
+    "https": {
+      "invalid": "Réglages HTTPS incomplets."
+    },
+    "catalog": {
+      "not_configured": "Aucun catalogue de modules configuré.",
+      "unreachable": "Catalogue injoignable (connexion Internet ?).",
+      "invalid": "Catalogue illisible.",
+      "checksum": "Archive corrompue : l'empreinte ne correspond pas.",
+      "bad_url": "Adresse du catalogue invalide."
     }
   },
   "wizard": {
@@ -609,6 +673,10 @@
     "credit_note": {
       "subject": "Avoir {numero} — {entreprise}",
       "body": "Bonjour,\n\nVeuillez trouver ci-joint notre avoir {numero} d'un montant de {montant} TTC.\n\nCordialement,\n{entreprise}"
+    },
+    "signature": {
+      "subject": "Devis {numero} à signer — {entreprise}",
+      "body": "Bonjour,\n\nVeuillez trouver notre devis {numero} ({objet}) d'un montant de {montant} TTC.\n\nVous pouvez le consulter et le signer en ligne grâce à ce lien personnel, valable jusqu'au {expires} :\n{link}\n\nCordialement,\n{entreprise}"
     }
   },
   "mail": {
@@ -620,5 +688,160 @@
     "refused_body": "Le devis {number} ({client}) a été refusé en ligne le {date}.\nMotif indiqué : {comment}",
     "confirm_subject": "Votre accord pour le devis {number} — {company}",
     "confirm_body": "Bonjour {name},\n\nNous avons bien reçu votre accord pour le devis {number} ({total} TTC). Vous trouverez en pièce jointe le devis signé et son certificat de signature.\n\nMerci de votre confiance.\n{company}"
+  },
+  "users": {
+    "title": "Utilisateurs",
+    "intro": "Chaque personne a son propre compte. Les mots de passe sont chiffrés et jamais affichés.",
+    "add": "Ajouter un utilisateur",
+    "edit": "Modifier l'utilisateur",
+    "name": "Nom",
+    "email": "Adresse e-mail (identifiant)",
+    "role": "Rôle",
+    "last_login": "Dernière connexion",
+    "you": "vous",
+    "inactive": "Désactivé",
+    "active": "Compte actif (peut se connecter)",
+    "password": "Mot de passe",
+    "new_password": "Nouveau mot de passe",
+    "password_hint": "8 caractères minimum. Communiquez-le à la personne, elle pourra le changer.",
+    "password_keep": "Laissez vide pour garder le mot de passe actuel.",
+    "confirm_delete": "Supprimer le compte de {name} ? Ses documents sont conservés.",
+    "role_admin": "Administrateur",
+    "role_user": "Utilisateur",
+    "role_viewer": "Lecture seule",
+    "role_admin_hint": "tout, y compris les paramètres, les utilisateurs et les modules",
+    "role_user_hint": "clients, articles, devis, factures et avoirs",
+    "role_viewer_hint": "consulte et télécharge sans rien modifier (comptable, associé…)",
+    "desktop": "En mode bureau (un seul poste), l'application s'ouvre sans connexion. Les comptes utilisateurs s'activent en mode serveur ou Docker, quand plusieurs personnes l'utilisent depuis leur navigateur."
+  },
+  "account": {
+    "title": "Mon compte",
+    "change_password": "Changer de mot de passe",
+    "current": "Mot de passe actuel",
+    "new": "Nouveau mot de passe",
+    "confirm": "Confirmer le nouveau mot de passe",
+    "hint": "8 caractères minimum. Vos autres appareils seront déconnectés.",
+    "mismatch": "Les deux mots de passe ne sont pas identiques.",
+    "password_changed": "Mot de passe modifié"
+  },
+  "https": {
+    "title": "HTTPS (connexion sécurisée)",
+    "intro": "Indispensable dès que l'application est ouverte sur Internet : les échanges (mots de passe, factures) sont chiffrés. L'application s'en occupe seule, sans Docker, grâce au relais Caddy fourni.",
+    "docker": "Sous Docker, le HTTPS est assuré par le fichier docker-compose.https.yml ou docker-compose.duckdns.yml (voir le guide d'installation).",
+    "missing": "Le relais HTTPS (Caddy) n'est pas installé avec cette version. Il est fourni par les installateurs Windows et Linux ; sinon, installez « caddy » sur le système.",
+    "mode_off": "Désactivé",
+    "mode_off_hint": "Accès en http:// (poste unique ou réseau local).",
+    "mode_auto": "Certificat Let's Encrypt",
+    "mode_auto_hint": "Gratuit et renouvelé tout seul, pour un nom de domaine (ex. DuckDNS).",
+    "mode_internal": "Réseau local",
+    "mode_internal_hint": "Certificat interne : chiffré, mais les navigateurs affichent un avertissement.",
+    "mode_custom": "Mon certificat",
+    "mode_custom_hint": "Fichiers PEM fournis par votre hébergeur ou votre service informatique.",
+    "domain": "Nom de domaine",
+    "domain_hint": "Ex. monentreprise.duckdns.org ou factures.monentreprise.fr, pointant vers votre box.",
+    "domain_internal_hint": "Facultatif : nom utilisé sur le réseau local (sinon toutes les adresses).",
+    "acme_email": "Adresse e-mail (alertes Let's Encrypt)",
+    "validation": "Validation du nom de domaine",
+    "validation_http": "Par le port 80 (à ouvrir sur la box)",
+    "validation_duckdns": "Par DuckDNS (aucun port 80 à ouvrir)",
+    "validation_http_hint": "Let's Encrypt vérifie le nom par le port 80 : redirigez les ports 80 et HTTPS de la box vers cet ordinateur.",
+    "validation_duckdns_hint": "Utilise le jeton DuckDNS de la section ci-dessus. Seul le port HTTPS est à ouvrir, et vous pouvez en choisir un autre que 443 (ex. 5761).",
+    "cert_file": "Fichier du certificat (fullchain.pem)",
+    "key_file": "Fichier de la clé privée (privkey.pem)",
+    "https_port": "Port HTTPS",
+    "http_port": "Port HTTP",
+    "router_help": "Sur votre box, redirigez le port {port} (TCP) vers cet ordinateur. L'application elle-même reste sur le port {local}. Sous Linux, les ports inférieurs à 1024 demandent le service système (installation « pour tous les utilisateurs »).",
+    "running": "HTTPS actif : {url}",
+    "not_running": "HTTPS non démarré ({error}). Consultez le journal ci-dessous.",
+    "log": "Journal du relais HTTPS"
+  },
+  "https_err": {
+    "domain_required": "Indiquez le nom de domaine.",
+    "bad_port": "Port invalide (1 à 65535).",
+    "cert_file_missing": "Fichier du certificat introuvable.",
+    "key_file_missing": "Fichier de la clé privée introuvable.",
+    "duckdns_token_required": "Renseignez le jeton DuckDNS (section DNS dynamique).",
+    "bad_mode": "Mode HTTPS inconnu."
+  },
+  "catalog": {
+    "title": "Catalogue des modules",
+    "intro": "Modules gratuits publiés sur le dépôt GitHub sandik-modules : installation en un clic, puis redémarrage.",
+    "show": "Afficher le catalogue",
+    "refresh": "Actualiser",
+    "all": "Tous les métiers",
+    "install": "Installer",
+    "update": "Mettre à jour",
+    "installed": "Installé",
+    "cat": {
+      "btp": "Bâtiment & travaux",
+      "services": "Services",
+      "commerce": "Commerce",
+      "general": "Tous métiers",
+      "artisanat": "Artisanat",
+      "conseil": "Conseil & freelance",
+      "abonnements": "Abonnements",
+      "finance": "Finance"
+    }
+  },
+  "sign": {
+    "title": "Signature en ligne",
+    "request": "Faire signer",
+    "disabled": "Signature en ligne désactivée (Paramètres → Signature en ligne).",
+    "none": "Envoyez un lien à votre client pour qu'il signe ce devis en ligne.",
+    "state": {
+      "pending": "En attente",
+      "signed": "Signé",
+      "refused": "Refusé",
+      "cancelled": "Annulé",
+      "expired": "Lien expiré",
+      "changed": "Devis modifié"
+    },
+    "cancel": "Annuler le lien",
+    "requested": "Lien créé le {date}",
+    "opened": "Consulté le {date}",
+    "signed_by": "Signé par {name} le {date}",
+    "refused_on": "Refusé le {date}",
+    "expires": "Valable jusqu'au {date}",
+    "modal_title": "Faire signer le devis {number}",
+    "intro": "Votre client reçoit un lien personnel pour lire le devis et le signer en ligne. Toute modification du devis invalide le lien.",
+    "send_email": "Envoyer le lien par e-mail",
+    "body_hint": "{link} est remplacé par le lien de signature et {expires} par sa date limite.",
+    "send": "Envoyer",
+    "create_link": "Créer le lien",
+    "sent": "Lien de signature envoyé à {to}",
+    "done_sent": "Le lien a été envoyé. Vous serez prévenu dès que le client aura répondu.",
+    "done_link": "Lien créé. Transmettez-le à votre client (SMS, messagerie…).",
+    "copy": "Copier",
+    "link_hint": "Ce lien est personnel : toute personne qui le possède peut signer le devis."
+  },
+  "sign_page": {
+    "not_found": "Ce lien de signature n'existe pas ou n'est plus valable.",
+    "pdf": "Voir le PDF",
+    "title": "Signer le devis",
+    "intro": "Vérifiez le devis ci-dessus, puis signez-le. Ce lien est valable jusqu'au {date}.",
+    "name": "Vos nom et prénom",
+    "quality": "Votre qualité",
+    "quality_placeholder": "Ex. : gérant de la société, particulier…",
+    "email": "Votre adresse e-mail",
+    "email_hint": "Vous recevrez le devis signé à cette adresse.",
+    "draw": "Votre signature",
+    "draw_hint": "Signez ici avec la souris ou le doigt",
+    "clear": "Effacer",
+    "consent": "Bon pour accord : j'accepte le devis {number} d'un montant de {total} TTC et je le signe électroniquement.",
+    "sign": "Signer le devis",
+    "refuse": "Refuser le devis",
+    "refuse_title": "Refuser le devis",
+    "refuse_reason": "Motif (facultatif)",
+    "refuse_confirm": "Confirmer le refus",
+    "legal": "Signature électronique simple (règlement européen eIDAS). La date, l'heure, votre adresse IP et votre navigateur sont enregistrés comme preuves de votre accord.",
+    "signed_title": "Devis signé — merci !",
+    "signed_text": "Signé par {name} le {date}. Une copie signée vous est envoyée par e-mail.",
+    "refused_title": "Devis refusé",
+    "refused_text": "Votre réponse a bien été transmise.",
+    "state_expired": "Ce lien a expiré",
+    "state_cancelled": "Ce lien a été annulé",
+    "state_changed": "Ce devis a été modifié depuis l'envoi du lien",
+    "contact": "Contactez {company} pour recevoir un nouveau lien.",
+    "powered": "Signature en ligne propulsée par sandik"
   }
 }
