@@ -18,6 +18,7 @@ import webbrowser
 import uvicorn
 
 from .app import create_app
+from .host import AppHost
 from .config import load_settings
 
 DEFAULT_PORT = 8460
@@ -46,7 +47,7 @@ def _uvicorn_options(settings) -> dict:
     return {"proxy_headers": True, "forwarded_allow_ips": settings.trusted_proxies}
 
 
-def _desktop_window(app, host: str, port: int, title: str) -> bool:
+def _desktop_window(app, host: str, port: int, title: str) -> bool:  # app : AppHost
     """Fenêtre native (pywebview) si disponible. Renvoie False pour revenir au navigateur."""
     if os.environ.get("SANDIK_BROWSER"):
         return False
@@ -55,7 +56,7 @@ def _desktop_window(app, host: str, port: int, title: str) -> bool:
     except Exception:
         return False
     server = uvicorn.Server(uvicorn.Config(app, host=host, port=port, log_level="warning",
-                                           **_uvicorn_options(app.state.settings)))
+                                           **_uvicorn_options(app.app.state.settings)))
     threading.Thread(target=server.run, daemon=True).start()
     for _ in range(100):
         if server.started:
@@ -86,11 +87,19 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--database-url", help="Ex. postgresql+psycopg://utilisateur:motdepasse@hote/base")
     p.add_argument("--desktop", action="store_true", help="Mode poste de travail : fenêtre de l'application, sans connexion.")
     p.add_argument("--no-browser", action="store_true", help="Mode bureau sans ouvrir de fenêtre ni de navigateur.")
+    p.add_argument("--server", action="store_true",
+                   help="Mode serveur : accessible depuis les autres appareils (0.0.0.0), connexion obligatoire.")
     args = p.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s  %(name)s  %(message)s")
+    if args.server:
+        args.desktop, args.no_browser = False, True
+        if args.host == "127.0.0.1":
+            args.host = "0.0.0.0"
     settings = load_settings(edition=args.edition, data_dir=args.data_dir, database_url=args.database_url,
                              desktop=args.desktop, port=args.port, host=args.host)
+    if args.server:
+        settings = dataclasses.replace(settings, auth=True, desktop=False)
     log = logging.getLogger("sandik")
 
     port = settings.port
@@ -105,10 +114,10 @@ def main(argv: list[str] | None = None) -> None:
             port += 1
 
     settings = dataclasses.replace(settings, port=port)
-    app = create_app(settings)
+    app = AppHost(lambda: create_app(settings))  # redémarrable (modules) sans quitter le programme
     log.info("Données : %s", settings.data_dir)
     if args.desktop and not args.no_browser:
-        if _desktop_window(app, args.host, port, app.state.edition.name):
+        if _desktop_window(app, args.host, port, app.app.state.edition.name):
             return
         threading.Timer(1.5, webbrowser.open, args=(f"http://{args.host}:{port}/",)).start()
     uvicorn.run(app, host=args.host, port=port, log_level="info", **_uvicorn_options(settings))

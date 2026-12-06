@@ -32,8 +32,10 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(255), unique=True)
     name: Mapped[str] = mapped_column(String(255), default="")
     password_hash: Mapped[str] = mapped_column(String(255))
-    role: Mapped[str] = mapped_column(String(32), default="user")  # admin | user
+    role: Mapped[str] = mapped_column(String(32), default="user")  # admin | user | viewer (lecture seule)
     active: Mapped[bool] = mapped_column(Boolean, default=True)
+    language: Mapped[str] = mapped_column(String(8), default="")
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
@@ -190,3 +192,40 @@ class CustomField(Base):
     required: Mapped[bool] = mapped_column(Boolean, default=False)
     show_on_pdf: Mapped[bool] = mapped_column(Boolean, default=False)
     position: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class SignatureRequest(Base):
+    """Demande de signature en ligne d'un devis (lien envoyé par e-mail) et sa preuve."""
+
+    __tablename__ = "signature_requests"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    email: Mapped[str] = mapped_column(String(255), default="")
+    status: Mapped[str] = mapped_column(String(16), default="pending")  # pending | signed | refused | cancelled
+    document_hash: Mapped[str] = mapped_column(String(64), default="")  # empreinte du devis présenté
+    created_by: Mapped[str] = mapped_column(String(255), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    opened_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    signer_name: Mapped[str] = mapped_column(String(255), default="")
+    signer_email: Mapped[str] = mapped_column(String(255), default="")
+    signer_quality: Mapped[str] = mapped_column(String(255), default="")
+    signed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    signature_image: Mapped[str] = mapped_column(Text, default="")  # PNG en base64
+    ip: Mapped[str] = mapped_column(String(64), default="")
+    user_agent: Mapped[str] = mapped_column(String(500), default="")
+    comment: Mapped[str] = mapped_column(Text, default="")
+    proof_hash: Mapped[str] = mapped_column(String(64), default="")  # empreinte de l'ensemble de la preuve
+
+
+class ModuleRecord(Base):
+    """Stockage générique des modules : collections d'objets JSON (pas besoin de créer de table)."""
+
+    __tablename__ = "module_records"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    module: Mapped[str] = mapped_column(String(64), index=True)
+    collection: Mapped[str] = mapped_column(String(64), index=True)
+    data: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)

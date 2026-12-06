@@ -117,7 +117,8 @@
     "types": {
       "quote": "Quote",
       "invoice": "Invoice",
-      "credit_note": "Credit note"
+      "credit_note": "Credit note",
+      "deposit": "Deposit invoice"
     },
     "plural": {
       "quote": "Quotes",
@@ -269,7 +270,8 @@
     "title": {
       "quote": "QUOTE",
       "invoice": "INVOICE",
-      "credit_note": "CREDIT NOTE"
+      "credit_note": "CREDIT NOTE",
+      "deposit": "DEPOSIT INVOICE"
     },
     "number": "No.",
     "date": "Date",
@@ -296,7 +298,24 @@
     "capital": "share capital {capital}",
     "vat_number": "VAT",
     "hint": "“Download PDF” produces the official file (Factur-X for issued invoices).",
-    "page": "Page"
+    "page": "Page",
+    "retention": "Retention {percent}",
+    "net_to_pay": "Net amount due",
+    "signed_accept": "Approved — read and accepted",
+    "signed_by": "Electronically signed by {name}",
+    "signed_on": "on {date}",
+    "certificate": "Electronic signature certificate",
+    "cert_intro": "This certificate accompanies quote {number}. It summarises the evidence of the simple electronic signature applied online by the client (EU eIDAS Regulation No 910/2014).",
+    "cert_document": "Signed document",
+    "cert_document_hash": "SHA-256 fingerprint of the quote shown",
+    "cert_sent": "Signature link sent on",
+    "cert_opened": "Quote viewed on",
+    "cert_signed": "Signed on",
+    "cert_signer": "Signatory",
+    "cert_email": "Email address",
+    "cert_ip": "IP address",
+    "cert_agent": "Browser",
+    "cert_proof": "Evidence fingerprint"
   },
   "settings": {
     "title": "Settings",
@@ -591,5 +610,15 @@
       "subject": "Credit note {numero} — {entreprise}",
       "body": "Hello,\n\nPlease find attached our credit note {numero} for {montant} including VAT.\n\nKind regards,\n{entreprise}"
     }
+  },
+  "mail": {
+    "sign_subject": "Quote {number} to sign — {company}",
+    "sign_body": "Hello,\n\nPlease find our quote {number} for {total} incl. VAT.\n\nYou can review and sign it online with this personal link, valid until {expires}:\n{link}\n\nKind regards,\n{company}",
+    "signed_subject": "Quote {number} signed by {name}",
+    "signed_body": "Good news: quote {number} ({client}) was signed online by {name} on {date}.\nAmount: {total} incl. VAT.\n\nThe signed quote and its signature certificate are attached.",
+    "refused_subject": "Quote {number} declined by the client",
+    "refused_body": "Quote {number} ({client}) was declined online on {date}.\nReason given: {comment}",
+    "confirm_subject": "Your approval of quote {number} — {company}",
+    "confirm_body": "Hello {name},\n\nWe have received your approval of quote {number} ({total} incl. VAT). The signed quote and its signature certificate are attached.\n\nThank you for your trust.\n{company}"
   }
 }

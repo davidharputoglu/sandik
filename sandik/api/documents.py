@@ -128,10 +128,18 @@ def build_pdf(request: Request, db: Session, doc: Document, lang: str) -> tuple[
     data = dump_document(doc)
     labels = Labels(lang)
     title = f"{labels('types.' + doc.type)} {doc.number or ''}".strip()
+    if doc.type == "invoice" and (doc.extra or {}).get("kind") == "deposit":
+        title = f"{labels('types.deposit')} {doc.number or ''}".strip()
+    signature = None
+    if doc.type == "quote" and doc.status == "accepted":
+        from ..services.signatures import proof_for_pdf, signed_request
+
+        signature = proof_for_pdf(signed_request(db, doc))
+    mentions = request.app.state.modules.mentions(doc, db, ctx["settings"])
     pdf = render_pdf(data, ctx["settings"]["company"], ctx["settings"], lang=labels.lang, accent=ctx["accent"],
-                     logo=ctx["logo"], title=title)
+                     logo=ctx["logo"], title=title, mentions_extra=mentions, signature=signature)
     if _facturx_wanted(doc):
-        from ..services.facturx import make_facturx
+        from ..services.facturx import make_facturx  # noqa: F811
 
         try:
             pdf = make_facturx(pdf, _xml_for(db, doc, ctx), title=title,

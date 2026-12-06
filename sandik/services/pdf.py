@@ -25,7 +25,7 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas as rl_canvas
-from reportlab.platypus import Image, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Image, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 FONTS = Path(__file__).resolve().parent.parent / "fonts"
 LABELS_FILE = Path(__file__).resolve().parent.parent / "i18n" / "documents.json"
@@ -173,9 +173,21 @@ def _canvas_factory(legal: str, page_label: str, watermark: str | None):
 
 
 # ---------------------------------------------------------------- document
+def _datetime(f: "Fmt", value: Any) -> str:
+    """Date et heure (UTC) d'un horodatage ISO."""
+    if not value:
+        return ""
+    text = str(value)
+    return f"{f.date(text[:10])} {text[11:19]} UTC" if len(text) >= 19 else f.date(text[:10])
+
+
 def render_pdf(doc: dict[str, Any], company: dict[str, Any], settings: dict[str, Any], *, lang: str = "fr",
-               accent: str = "#0b8079", logo: Path | None = None, title: str | None = None) -> bytes:
-    """Construit le PDF d'un document (dictionnaire produit par schemas.dump_document)."""
+               accent: str = "#0b8079", logo: Path | None = None, title: str | None = None,
+               mentions_extra: list[str] | None = None, signature: dict[str, Any] | None = None) -> bytes:
+    """Construit le PDF d'un document (dictionnaire produit par schemas.dump_document).
+
+    ``mentions_extra`` : mentions ajoutées par les modules ; ``signature`` : preuve de signature en ligne d'un devis.
+    """
     _register_fonts()
     t, f = Labels(lang), Fmt(lang)
     acc = colors.HexColor(accent)
@@ -218,7 +230,9 @@ def render_pdf(doc: dict[str, Any], company: dict[str, Any], settings: dict[str,
         if line:
             left.append(_p(line, base))
 
-    meta = [[Paragraph(t(f"print.title.{dtype}"), big_title)],
+    kind = (doc.get("extra") or {}).get("kind")
+    title_key = "deposit" if dtype == "invoice" and kind == "deposit" else dtype
+    meta = [[Paragraph(t(f"print.title.{title_key}"), big_title)],
             [Paragraph(f"<b>{escape(t('print.number'))} {escape(doc.get('number') or '')}</b>"
                        if doc.get("number") else escape(t("print.draft")), right)]]
     dates = []
@@ -327,6 +341,8 @@ def render_pdf(doc: dict[str, Any], company: dict[str, Any], settings: dict[str,
         mentions.append(Paragraph(f"<b>{escape(doc['vat_exemption_text'])}</b>", small))
     if issuer.get("insurance"):
         mentions.append(_p(f"{t('print.insurance')} : {issuer['insurance']}", small))
+    for text in mentions_extra or []:
+        mentions.append(_p(text, small))
     total_rows = [[Paragraph(escape(t("print.total_ht")), base), Paragraph(f.money(doc.get("total_ht")), num)]]
     for b in doc.get("vat_breakdown") or []:
         total_rows.append([Paragraph(escape(t("print.vat_line", rate=f.percent(b["rate"]), base=f.money(b["base"]))), small),
@@ -335,8 +351,19 @@ def render_pdf(doc: dict[str, Any], company: dict[str, Any], settings: dict[str,
     big = ParagraphStyle("big", parent=base, fontName="Inter-Bold", fontSize=12, leading=15, textColor=acc)
     total_rows.append([Paragraph(escape(ttc_label), big),
                        Paragraph(f.money(doc.get("total_ttc")), ParagraphStyle("bigr", parent=big, alignment=TA_RIGHT))])
+    retention = (doc.get("extra") or {}).get("retention") or {}
+    ret_pct = _dec(retention.get("percent"))
+    if dtype == "invoice" and ret_pct > 0:
+        ttc = _dec(doc.get("total_ttc"))
+        held = (ttc * ret_pct / Decimal(100)).quantize(Decimal("0.01"))
+        label_ret = retention.get("label") or t("print.retention", percent=f.percent(ret_pct))
+        total_rows.append([Paragraph(escape(label_ret), small),
+                           Paragraph("− " + f.money(held), ParagraphStyle("nr2", parent=small, alignment=TA_RIGHT))])
+        total_rows.append([Paragraph(escape(t("print.net_to_pay")), bold),
+                           Paragraph(f.money(ttc - held), ParagraphStyle("nb", parent=bold, alignment=TA_RIGHT))])
     totals = Table(total_rows, colWidths=[46 * mm, 30 * mm])
-    totals.setStyle([("LINEABOVE", (0, -1), (-1, -1), 1, acc), ("TOPPADDING", (0, 0), (-1, -1), 2.5),
+    ttc_row = len(total_rows) - 1 - (2 if dtype == "invoice" and ret_pct > 0 else 0)
+    totals.setStyle([("LINEABOVE", (0, ttc_row), (-1, ttc_row), 1, acc), ("TOPPADDING", (0, 0), (-1, -1), 2.5),
                      ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5), ("LEFTPADDING", (0, 0), (-1, -1), 2),
                      ("RIGHTPADDING", (0, 0), (-1, -1), 2)])
     bottom = Table([[mentions, totals]], colWidths=[width - 80 * mm, 80 * mm])
@@ -352,7 +379,22 @@ def render_pdf(doc: dict[str, Any], company: dict[str, Any], settings: dict[str,
         bank = " · ".join(x for x in (issuer.get("bank_name"), f"IBAN {issuer['iban']}",
                                       f"BIC {issuer['bic']}" if issuer.get("bic") else "") if x)
         story += [Paragraph(f"<b>{escape(t('print.bank'))}</b> — {escape(bank)}", small), Spacer(1, 3 * mm)]
-    if dtype == "quote":
+    if dtype == "quote" and signature:
+        cell: list[Any] = [Paragraph(f"<b>{escape(t('print.signed_accept'))}</b>", small)]
+        image = _signature_image(signature.get("image"))
+        if image is not None:
+            cell.append(image)
+        who = t("print.signed_by", name=signature.get("name") or "")
+        if signature.get("quality"):
+            who += f" ({signature['quality']})"
+        cell += [_p(who, small), _p(t("print.signed_on", date=_datetime(f, signature.get("signed_at"))), tiny),
+                 _p(f"{t('print.cert_proof')} : {(signature.get('proof_hash') or '')[:24]}…", tiny)]
+        sign = Table([[cell]], colWidths=[80 * mm])
+        sign.setStyle([("BOX", (0, 0), (-1, -1), 0.6, acc), ("LEFTPADDING", (0, 0), (-1, -1), 6),
+                       ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)])
+        sign.hAlign = "RIGHT"
+        story += [Spacer(1, 3 * mm), KeepTogether([sign])]
+    elif dtype == "quote":
         sign = Table([[Paragraph(escape(t("print.signature")), small)], [""]], colWidths=[80 * mm],
                      rowHeights=[None, 26 * mm])
         sign.setStyle([("BOX", (0, 1), (0, 1), 0.6, colors.HexColor("#9aa6ae")), ("LEFTPADDING", (0, 0), (-1, -1), 0)])
@@ -372,6 +414,9 @@ def render_pdf(doc: dict[str, Any], company: dict[str, Any], settings: dict[str,
     ) if x)
     watermark = t("print.draft") if doc.get("status") == "draft" and dtype != "quote" else None
 
+    if dtype == "quote" and signature:
+        story += _certificate(doc, signature, t, f, base, small, bold, big_title, acc)
+
     buf = io.BytesIO()
     pdf = SimpleDocTemplate(
         buf, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=15 * mm, bottomMargin=20 * mm,
@@ -380,3 +425,57 @@ def render_pdf(doc: dict[str, Any], company: dict[str, Any], settings: dict[str,
     )
     pdf.build(story, canvasmaker=_canvas_factory(legal, t("print.page"), watermark))
     return buf.getvalue()
+
+
+def _signature_image(data: str | None) -> Image | None:
+    """Signature dessinée (PNG en base64), à la bonne taille."""
+    if not data:
+        return None
+    import base64
+
+    try:
+        raw = base64.b64decode(data.split(",", 1)[-1], validate=False)
+        from reportlab.lib.utils import ImageReader
+
+        reader = ImageReader(io.BytesIO(raw))
+        w, h = reader.getSize()
+        if not w or not h:
+            return None
+        scale = min(60 * mm / w, 24 * mm / h)
+        img = Image(io.BytesIO(raw), width=w * scale, height=h * scale)
+        img.hAlign = "LEFT"
+        return img
+    except Exception:
+        return None
+
+
+def _certificate(doc: dict[str, Any], sig: dict[str, Any], t: "Labels", f: "Fmt", base, small, bold,
+                 big_title, acc) -> list[Any]:
+    """Dernière page : certificat de signature électronique (éléments de preuve)."""
+    heading = ParagraphStyle("cert", parent=big_title, fontSize=15, leading=19)
+    rows = [
+        (t("print.cert_document"), f"{t('types.quote')} {doc.get('number') or ''}"),
+        (t("print.cert_document_hash"), sig.get("document_hash") or ""),
+        (t("print.cert_sent"), " ".join(x for x in (_datetime(f, sig.get("requested_at")),
+                                                    f"— {sig['sent_to']}" if sig.get("sent_to") else "") if x)),
+        (t("print.cert_opened"), _datetime(f, sig.get("opened_at"))),
+        (t("print.cert_signed"), _datetime(f, sig.get("signed_at"))),
+        (t("print.cert_signer"), " — ".join(x for x in (sig.get("name"), sig.get("quality")) if x)),
+        (t("print.cert_email"), sig.get("email") or ""),
+        (t("print.cert_ip"), sig.get("ip") or ""),
+        (t("print.cert_agent"), sig.get("user_agent") or ""),
+        (t("print.cert_proof"), sig.get("proof_hash") or ""),
+    ]
+    data = [[Paragraph(f"<b>{escape(k)}</b>", small), Paragraph(escape(str(v)), small)] for k, v in rows if v]
+    table = Table(data, colWidths=[55 * mm, 125 * mm])
+    table.setStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, -1), 0.3, colors.HexColor("#d5dde2")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4)])
+    out: list[Any] = [PageBreak(), Paragraph(escape(t("print.certificate")), heading), Spacer(1, 3 * mm),
+                      Paragraph(escape(t("print.cert_intro", number=doc.get("number") or "")), base), Spacer(1, 5 * mm),
+                      table, Spacer(1, 5 * mm)]
+    image = _signature_image(sig.get("image"))
+    if image is not None:
+        out += [Paragraph(f"<b>{escape(t('print.signed_accept'))}</b>", small), Spacer(1, 2 * mm), image]
+    if sig.get("comment"):
+        out += [Spacer(1, 3 * mm), Paragraph(escape(sig["comment"]), small)]
+    return out

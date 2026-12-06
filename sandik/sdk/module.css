@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later — Copyright (C) 2026 David HARPUTOGLU
+   Styles de secours des pages de modules ouvertes seules ; dans l'application, module.js
+   reprend les styles et le thème de l'application. */
+:root {
+  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif; --font-head: var(--font-body);
+  --radius: 10px; --radius-lg: 14px; --row-h: 44px; --pad: 18px; --input-h: 38px;
+  --primary: #0fa39c; --primary-strong: #0b8079; --on-primary: #fff; --primary-soft: #e0f3f2;
+  --bg: #f2f7f7; --surface: #fff; --surface-2: #eef4f4; --border: #dbe6e6; --text: #22303a; --muted: #64737f;
+  --success: #12805c; --success-soft: #e3f4ec; --warning: #a35f00; --warning-soft: #fdf1dc;
+  --danger: #c4372b; --danger-soft: #fbe7e5; --info: #2f5fb3; --info-soft: #e6eefb;
+}
+.sandik-module body { margin: 0; font-family: var(--font-body); font-size: 14px; color: var(--text); background: var(--bg); }
+.sandik-module .page { padding: 24px 28px 48px; max-width: 1280px; margin: 0 auto; }
+.mod-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.mod-head p { margin: 2px 0 0; color: var(--muted); }
+.mod-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+.mod-tabs button { border: 0; background: none; font: inherit; font-weight: 600; color: var(--muted); padding: 9px 14px;
+  border-bottom: 2px solid transparent; cursor: pointer; }
+.mod-tabs button.on { color: var(--primary-strong); border-bottom-color: var(--primary-strong); }
+.mod-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.mod-stat { padding: 14px var(--pad); }
+.mod-stat strong { display: block; font-size: 20px; font-family: var(--font-head); }
+.mod-dialog { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 0; background: var(--surface);
+  color: var(--text); width: min(680px, calc(100vw - 32px)); box-shadow: 0 20px 60px rgb(0 0 0 / 25%); }
+.mod-dialog::backdrop { background: rgb(10 20 25 / 45%); }
+.mod-dialog form { display: grid; gap: 14px; padding: 20px; }
+.mod-dialog .actions { display: flex; gap: 10px; justify-content: flex-end; }
+.mod-right { text-align: end; }
+@media (max-width: 720px) { .sandik-module .page { padding: 16px; } }

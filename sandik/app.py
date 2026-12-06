@@ -13,12 +13,14 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import __version__
-from .api import auth, documents, edition, extensions, records, system
+from .api import auth, documents, edition, extensions, records, signatures, system, users
 from .config import Settings, load_settings
-from .db import Base, make_engine, make_sessionmaker
+from .db import make_engine, make_sessionmaker
 from .editions import load_edition
-from .modules import ModuleError, load_modules
+from .migrations import upgrade
+from .modules import ModuleError, install_bundled, load_modules
 from .services.documents import BusinessError
+from .services.https import HttpsProxy
 from .services.network import DynDnsUpdater, LocalAnnouncer
 from .services.settings_store import get_setting
 
@@ -36,15 +38,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or load_settings()
     ed = load_edition(settings.edition)
     engine = make_engine(settings.database_url)
-    Base.metadata.create_all(engine)
+    upgrade(engine, settings.data_dir / "backups")  # tables et colonnes nouvelles, migrations
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         system.apply_local_name(app)  # nom sur le réseau local (si activé)
         system.apply_dyndns(app)      # DNS dynamique (si activé)
+        system.apply_https(app)       # HTTPS intégré (si activé)
+        app.state.modules.start_jobs()
         yield
+        app.state.modules.stop_jobs()
         app.state.announcer.stop()
         app.state.dyndns.stop()
+        app.state.https.stop()
 
     app = FastAPI(
         title=ed.name, version=__version__, lifespan=lifespan,
@@ -52,16 +58,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.announcer = LocalAnnouncer()
     app.state.dyndns = DynDnsUpdater()
+    app.state.https = HttpsProxy()
     app.state.settings = settings
     app.state.edition = ed
     app.state.engine = engine
     app.state.sessionmaker = make_sessionmaker(engine)
 
     app.include_router(auth.router)
+    app.include_router(users.router)
+    app.include_router(signatures.public)
     app.include_router(edition.public)
     app.include_router(edition.router)
     app.include_router(records.router)
     app.include_router(documents.router)
+    app.include_router(signatures.router)
     app.include_router(extensions.router)
     app.include_router(system.router)
 
@@ -84,7 +94,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     with app.state.sessionmaker() as db:
         disabled = get_setting(db, ed, "modules").get("disabled", [])
     app.state.modules_dir = modules_dir
+    install_bundled(ed, modules_dir)
     app.state.modules = load_modules(app, ed, modules_dir, disabled)
+    upgrade(engine)  # tables déclarées par les modules
+
+    # Outils pour les pages des modules : /sdk/module.js et /sdk/module.css
+    app.mount("/sdk", StaticFiles(directory=Path(__file__).parent / "sdk"), name="sdk")
 
     index = STATIC_DIR / "index.html"
 

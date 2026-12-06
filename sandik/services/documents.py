@@ -66,7 +66,7 @@ def allowed_actions(doc: Document) -> list[str]:
         if s in {"draft", "sent"}:
             actions += ["accept", "refuse"]
         if s == "accepted":
-            actions.append("to_invoice")
+            actions += ["deposit", "to_invoice"]
         if s == "refused":
             actions.append("reopen")
     elif t == "invoice":
@@ -97,6 +97,11 @@ def set_lines(doc: Document, lines: list[dict[str, Any]], vat_settings: dict) ->
         for f in LINE_FIELDS:
             if f in data and data[f] is not None:
                 setattr(line, f, data[f])
+        for f, default in (("quantity", "1"), ("unit_price", "0"), ("discount_percent", "0"), ("vat_rate", "20")):
+            if getattr(line, f) is None:
+                setattr(line, f, Decimal(default))
+        if line.kind is None:
+            line.kind = "item"
         if exempt:
             line.vat_rate = Decimal("0")
         doc.lines.append(line)
@@ -255,9 +260,12 @@ def issue_document(db: Session, edition: Edition, doc: Document, issue_date: dat
     return doc
 
 
+PRIVATE_EXTRA = ("kind", "deposit_percent", "deposits", "signature", "quote_number")
+
+
 def copy_document(db: Session, edition: Edition, src: Document, new_type: str, link: bool) -> Document:
     data = {f: getattr(src, f) for f in DOC_FIELDS}
-    data["extra"] = dict(src.extra or {})
+    data["extra"] = {k: v for k, v in (src.extra or {}).items() if k not in PRIVATE_EXTRA}
     data["client_id"] = src.client_id
     data["lines"] = [{f: getattr(line, f) for f in LINE_FIELDS} for line in src.lines]
     if new_type != src.type or new_type == "quote":
@@ -268,6 +276,64 @@ def copy_document(db: Session, edition: Edition, src: Document, new_type: str, l
     doc = create_document(db, edition, new_type, data)
     if link:
         doc.source_id = src.id
+    return doc
+
+
+def deposits_of(db: Session, quote: Document, issued_only: bool = True) -> list[Document]:
+    """Factures d'acompte établies à partir d'un devis."""
+    q = select(Document).where(Document.source_id == quote.id, Document.type == "invoice")
+    found = [d for d in db.scalars(q.order_by(Document.id)) if (d.extra or {}).get("kind") == "deposit"]
+    return [d for d in found if d.status in {"issued", "paid"}] if issued_only else found
+
+
+def create_deposit(db: Session, edition: Edition, quote: Document, percent: Any) -> Document:
+    """Facture d'acompte : un pourcentage du devis, ventilé par taux de TVA."""
+    try:
+        pct = Decimal(str(percent))
+    except Exception as exc:
+        raise BusinessError("doc.deposit_percent", "Pourcentage d'acompte invalide.") from exc
+    if not (Decimal("0") < pct <= Decimal("100")):
+        raise BusinessError("doc.deposit_percent", "Le pourcentage d'acompte doit être compris entre 0 et 100.")
+    rates = [b for b in (quote.vat_breakdown or []) if Decimal(b["base"]) != 0]
+    if not rates:
+        raise BusinessError("doc.deposit_empty", "Le devis n'a aucun montant.")
+    label = f"Acompte de {format(pct.normalize(), 'f')} % sur le devis {quote.number}"
+    lines = [{
+        "kind": "item", "label": label + (f" — TVA {b['rate']} %" if len(rates) > 1 else ""),
+        "quantity": Decimal("1"), "unit": "forfait",
+        "unit_price": (Decimal(b["base"]) * pct / Decimal(100)).quantize(Decimal("0.01")),
+        "vat_rate": Decimal(b["rate"]),
+    } for b in rates]
+    doc = create_document(db, edition, "invoice", {
+        "client_id": quote.client_id, "title": quote.title, "lines": lines,
+        "operation_nature": quote.operation_nature, "vat_on_debits": quote.vat_on_debits,
+        "vat_exemption_text": quote.vat_exemption_text, "delivery_address": quote.delivery_address,
+        "extra": {"kind": "deposit", "deposit_percent": format(pct.normalize(), "f"), "quote_number": quote.number},
+    })
+    doc.source_id = quote.id
+    return doc
+
+
+def create_final_invoice(db: Session, edition: Edition, quote: Document) -> Document:
+    """Facture de solde : lignes du devis, moins les acomptes déjà facturés (par taux de TVA)."""
+    doc = copy_document(db, edition, quote, "invoice", link=True)
+    deposits = deposits_of(db, quote)
+    if deposits:
+        lines = [{f: getattr(line, f) for f in LINE_FIELDS} for line in doc.lines]
+        lines.append({"kind": "section", "label": "Acomptes déjà facturés"})
+        for dep in deposits:
+            when = dep.issue_date.strftime("%d/%m/%Y") if dep.issue_date else ""
+            for line in dep.lines:
+                if line.kind != "item":
+                    continue
+                lines.append({
+                    "kind": "item", "label": f"Déduction de l'acompte n° {dep.number} du {when}",
+                    "quantity": Decimal("1"), "unit": "forfait", "unit_price": -line.total_ht,
+                    "vat_rate": line.vat_rate,
+                })
+        set_lines(doc, lines, get_setting(db, edition, "vat"))
+        doc.extra = {**(doc.extra or {}), "kind": "final", "quote_number": quote.number,
+                     "deposits": [d.number for d in deposits]}
     return doc
 
 
@@ -283,7 +349,10 @@ def run_action(db: Session, edition: Edition, doc: Document, action: str, params
     elif action == "reopen":
         doc.status, doc.decided_at = "draft", None
     elif action == "to_invoice":
-        return copy_document(db, edition, doc, "invoice", link=True)
+        return create_final_invoice(db, edition, doc)
+    elif action == "deposit":
+        percent = params.get("percent") or get_setting(db, edition, "documents").get("deposit_percent", 30)
+        return create_deposit(db, edition, doc, percent)
     elif action == "credit_note":
         return copy_document(db, edition, doc, "credit_note", link=True)
     elif action == "duplicate":
@@ -293,6 +362,7 @@ def run_action(db: Session, edition: Edition, doc: Document, action: str, params
         hooks.emit("document.issued", db=db, document=doc)
     elif action == "mark_paid":
         doc.status, doc.paid_at = "paid", params.get("paid_at") or date.today()
+        hooks.emit("document.paid", db=db, document=doc)
     elif action == "mark_unpaid":
         doc.status, doc.paid_at = "issued", None
     return doc

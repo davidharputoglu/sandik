@@ -42,7 +42,7 @@ sandik = "sandik.editions:SANDIK_DIR"
 include = ["sandik*"]
 
 [tool.setuptools.package-data]
-sandik = ["editions/**/*", "static/**/*", "fonts/*", "i18n/*"]
+sandik = ["editions/**/*", "static/**/*", "fonts/*", "i18n/*", "sdk/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

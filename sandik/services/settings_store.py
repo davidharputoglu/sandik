@@ -18,6 +18,9 @@ LATE_PENALTY = (
 )
 
 
+CATALOG_URL = "https://raw.githubusercontent.com/davidharputoglu/sandik-modules/main/dist/catalog.json"
+
+
 def defaults(edition: Edition) -> dict[str, Any]:
     d = edition.defaults
     return {
@@ -39,6 +42,14 @@ def defaults(edition: Edition) -> dict[str, Any]:
             "invoice_footer": "",
             "default_operation_nature": "services",
             "vat_on_debits": False,
+            "deposit_percent": 30,     # acompte proposé par défaut (%)
+        },
+        "signature": {
+            "enabled": True,           # signature en ligne des devis par lien envoyé par e-mail
+            "validity_days": 30,       # durée de validité du lien
+            "notify_email": "",        # adresse prévenue à chaque signature (vide = adresse d'envoi)
+            "ask_quality": True,       # demander la qualité du signataire (gérant, particulier…)
+            "consent_text": "",        # texte d'accord personnalisé (vide = texte par défaut)
         },
         "vat": {
             "regime": "normal",  # normal | franchise (micro-entreprise, art. 293 B du CGI)
@@ -58,6 +69,15 @@ def defaults(edition: Edition) -> dict[str, Any]:
             "duckdns_subdomain": "",
             "duckdns_token": "",
             "dyndns_url": "",
+            # HTTPS intégré (hors Docker) par Caddy : off | auto (Let's Encrypt) | custom (mes fichiers) | internal
+            "https_mode": "off",
+            "https_domain": "",        # ex. monentreprise.duckdns.org
+            "https_port": 443,         # port HTTPS ouvert vers l'extérieur
+            "http_port": 80,           # port HTTP (validation Let's Encrypt, redirection)
+            "acme_email": "",          # adresse pour Let's Encrypt (alertes d'expiration)
+            "acme_dns": "",            # validation par DNS : "" (HTTP) | duckdns (sans ouvrir le port 80)
+            "cert_file": "",           # mode custom : chemin du certificat (PEM)
+            "key_file": "",            # mode custom : chemin de la clé privée (PEM)
         },
         "email": {
             "smtp_host": "", "smtp_port": 587, "smtp_security": "starttls",  # starttls | ssl | none
@@ -65,11 +85,11 @@ def defaults(edition: Edition) -> dict[str, Any]:
             "from_name": "", "from_email": "", "reply_to": "", "bcc_self": False,
             # modèles personnalisés (vides = modèles par défaut de la langue de l'interface)
             "templates": {"quote": {"subject": "", "body": ""}, "invoice": {"subject": "", "body": ""},
-                          "credit_note": {"subject": "", "body": ""}},
+                          "credit_note": {"subject": "", "body": ""}, "signature": {"subject": "", "body": ""}},
         },
         "modules": {
             "disabled": [],          # modules installés mais désactivés
-            "catalog_url": "",       # futur : catalogue des modules (dépôt GitHub)
+            "catalog_url": CATALOG_URL,  # catalogue des modules (dépôt GitHub public)
         },
         "appearance": {
             "theme": "auto",          # thème par défaut : auto | id d'un thème de l'édition | id personnalisé
@@ -81,7 +101,8 @@ def defaults(edition: Edition) -> dict[str, Any]:
     }
 
 
-KEYS = {"company", "numbering", "documents", "vat", "units", "appearance", "modules", "setup", "network", "email"}
+KEYS = {"company", "numbering", "documents", "vat", "units", "appearance", "modules", "setup", "network", "email",
+        "signature"}
 
 #: valeurs secrètes : jamais renvoyées en clair par l'API (remplacées par MASK)
 SECRETS = {"network": {"duckdns_token", "dyndns_url"}, "email": {"smtp_password"}}
@@ -107,7 +128,9 @@ def get_setting(db: Session, edition: Edition, key: str) -> dict[str, Any]:
     value = defaults(edition)[key]
     row = db.get(Setting, key)
     if row and isinstance(row.value, dict):
-        value.update({k: v for k, v in row.value.items() if k in value})
+        # un niveau de fusion pour les sous-dictionnaires (ex. nouveaux modèles d'e-mail)
+        value.update({k: ({**value[k], **v} if isinstance(value[k], dict) and isinstance(v, dict) else v)
+                      for k, v in row.value.items() if k in value})
     return value
 
 

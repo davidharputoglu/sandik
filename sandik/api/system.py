@@ -15,7 +15,7 @@ from ..config import write_config
 from ..db import get_db
 from ..services import network
 from ..services.settings_store import get_setting, set_setting
-from .extensions import require_admin
+from .auth import require_admin
 
 router = APIRouter(prefix="/api/system", tags=["system"])
 
@@ -29,9 +29,18 @@ class NetworkIn(BaseModel):
     duckdns_subdomain: str | None = None
     duckdns_token: str | None = None
     dyndns_url: str | None = None
+    https_mode: str | None = None
+    https_domain: str | None = None
+    https_port: int | None = None
+    http_port: int | None = None
+    acme_email: str | None = None
+    acme_dns: str | None = None
+    cert_file: str | None = None
+    key_file: str | None = None
 
 
 DYNDNS_KEYS = ("dyndns_enabled", "dyndns_provider", "duckdns_subdomain", "duckdns_token", "dyndns_url")
+HTTPS_KEYS = ("https_mode", "https_domain", "https_port", "http_port", "acme_email", "acme_dns", "cert_file", "key_file")
 
 
 def network_config(app) -> dict:
@@ -46,8 +55,19 @@ def network_config(app) -> dict:
         "local_name_locked": bool(s.local_name),
         "mdns": s.mdns if s.mdns is not None else bool(cfg.get("mdns")),
         "mdns_locked": s.mdns is not None,
-        **{k: cfg.get(k) for k in DYNDNS_KEYS},
+        **{k: cfg.get(k) for k in DYNDNS_KEYS + HTTPS_KEYS},
     }
+
+
+def apply_https(app) -> None:
+    """Lance (ou arrête) le relais HTTPS intégré selon Paramètres → Réseau. Jamais sous Docker."""
+    if network.in_docker():
+        return
+    with app.state.sessionmaker() as db:
+        cfg = get_setting(db, app.state.edition, "network")
+    if cfg.get("https_mode", "off") == "off" and not app.state.https.running:
+        return
+    app.state.https.start(cfg, app.state.settings.port, app.state.settings.data_dir)
 
 
 def apply_dyndns(app) -> None:
@@ -85,6 +105,7 @@ def _network_status(app) -> dict:
         "dyndns_active": app.state.dyndns.active,
         "dyndns_last_result": app.state.dyndns.last_result,
         "dyndns_last_time": app.state.dyndns.last_time,
+        "https": app.state.https.info(),
     }
 
 
@@ -128,6 +149,23 @@ def update_network(data: NetworkIn, request: Request, db: Session = Depends(get_
             raise HTTPException(status_code=422, detail={"code": "network.bad_url", "message": "Adresse invalide.",
                                                           "details": [], "params": {}})
         values["dyndns_url"] = data.dyndns_url.strip()
+    https_changed = False
+    for key in HTTPS_KEYS:
+        value = getattr(data, key)
+        if value is None:
+            continue
+        values[key] = value.strip() if isinstance(value, str) else value
+        https_changed = True
+    if https_changed:
+        from ..services.https import check
+
+        if values.get("acme_dns") not in (None, "", "duckdns"):
+            values["acme_dns"] = ""
+        merged = {**get_setting(db, request.app.state.edition, "network"), **values}
+        errors = check(merged)
+        if errors:
+            raise HTTPException(status_code=422, detail={"code": "https.invalid", "message": "Réglages HTTPS incomplets.",
+                                                          "details": errors, "params": {}})
     set_setting(db, request.app.state.edition, "network", values)
     # adresse publique déduite de DuckDNS si elle n'est pas renseignée
     cfg = network_config(request.app)
@@ -137,6 +175,13 @@ def update_network(data: NetworkIn, request: Request, db: Session = Depends(get_
                     {"public_url": f"https://{cfg['duckdns_subdomain']}.duckdns.org"})
     apply_local_name(request.app)  # appliqué tout de suite, sans redémarrage
     apply_dyndns(request.app)
+    if https_changed:
+        apply_https(request.app)
+        cfg = network_config(request.app)
+        if cfg.get("https_mode") in ("auto", "custom") and cfg.get("https_domain") and not cfg["public_url_locked"]:
+            port = int(cfg.get("https_port") or 443)
+            set_setting(db, request.app.state.edition, "network", {
+                "public_url": f"https://{cfg['https_domain']}" + ("" if port == 443 else f":{port}")})
     return _network_status(request.app)
 
 
@@ -168,6 +213,22 @@ class LocationIn(BaseModel):
 
 def _folder(request: Request) -> str:
     return request.app.state.settings.config_file.parent.name if request.app.state.settings.config_file else "sandik"
+
+
+@router.post("/restart")
+async def restart(request: Request, _=Depends(require_admin)):
+    """Redémarre l'application (après un changement de modules) sans quitter le programme."""
+    host = getattr(request.app.state, "host", None)
+    if host is None:
+        return {"restarted": False, "restart_required": True}
+    import asyncio
+
+    async def later() -> None:
+        await asyncio.sleep(0.3)
+        await host.restart()
+
+    asyncio.get_running_loop().create_task(later())
+    return {"restarted": True}
 
 
 @router.post("/shutdown")

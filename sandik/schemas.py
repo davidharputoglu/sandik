@@ -103,9 +103,35 @@ class EmailIn(In):
     lang: str = "fr"
 
 
+class SignRequestIn(In):
+    to: str = ""
+    cc: str = ""
+    subject: str = Field(default="", max_length=500)
+    body: str = ""
+    send_email: bool = True
+    attach_pdf: bool = False
+    lang: str = "fr"
+
+
+class SignIn(In):
+    name: str = Field(min_length=2, max_length=255)
+    quality: str = Field(default="", max_length=255)
+    email: str = Field(default="", max_length=255)
+    accept: bool = False
+    signature: str = Field(min_length=10, max_length=400_000)
+    comment: str = Field(default="", max_length=2000)
+    lang: str = "fr"
+
+
+class RefuseIn(In):
+    comment: str = Field(default="", max_length=2000)
+    lang: str = "fr"
+
+
 class ActionIn(In):
     issue_date: date | None = None
     paid_at: date | None = None
+    percent: Decimal | None = Field(default=None, gt=0, le=100)  # facture d'acompte
 
 
 class CustomFieldIn(In):
@@ -128,6 +154,25 @@ class SetupIn(In):
 class LoginIn(In):
     email: str
     password: str
+
+
+EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+ROLE_PATTERN = r"^(admin|user|viewer)$"
+
+
+class MeIn(In):
+    name: str | None = None
+    language: str | None = None
+    current_password: str | None = None
+    new_password: str | None = Field(default=None, min_length=8)
+
+
+class UserIn(In):
+    name: str = Field(min_length=1)
+    email: str = Field(pattern=EMAIL_PATTERN)
+    role: str = Field(default="user", pattern=ROLE_PATTERN)
+    active: bool = True
+    password: str | None = Field(default=None, min_length=8)
 
 
 # ---------------------------------------------------------------- sorties
@@ -178,6 +223,7 @@ def dump_document(d: Document, full: bool = True) -> dict[str, Any]:
         "paid_at": d.paid_at, "total_ht": s(d.total_ht), "total_vat": s(d.total_vat), "total_ttc": s(d.total_ttc),
         "source_id": d.source_id, "editable": is_editable(d), "actions": allowed_actions(d),
         "created_at": d.created_at, "updated_at": d.updated_at,
+        "kind": (d.extra or {}).get("kind") or "", "signed": bool((d.extra or {}).get("signature")),
     }
     if full:
         out.update({

@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from ..db import get_db
 from ..models import AuthSession, User
-from ..schemas import LoginIn, SetupIn
+from ..schemas import LoginIn, MeIn, SetupIn
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 SESSION_DAYS = 30
@@ -57,12 +57,25 @@ def current_user(request: Request, db: Session) -> User | None:
     return sess.user
 
 
+READ_METHODS = {"GET", "HEAD", "OPTIONS"}
+
+
 def require_user(request: Request, db: Session = Depends(get_db)) -> User | None:
     if not request.app.state.settings.auth:
         return None
     user = current_user(request, db)
     if user is None:
         raise HTTPException(status_code=401, detail="Connexion requise.")
+    if user.role == "viewer" and request.method not in READ_METHODS:
+        raise HTTPException(status_code=403, detail={"code": "read_only", "message": "Compte en lecture seule.",
+                                                     "details": [], "params": {}})
+    return user
+
+
+def require_admin(request: Request, user: User | None = Depends(require_user)) -> User | None:
+    if request.app.state.settings.auth and (user is None or user.role != "admin"):
+        raise HTTPException(status_code=403, detail={"code": "admin_only", "message": "Réservé à l'administrateur.",
+                                                     "details": [], "params": {}})
     return user
 
 
@@ -79,7 +92,8 @@ def _open_session(request: Request, response: Response, db: Session, user: User)
 
 
 def _user_out(user: User | None) -> dict | None:
-    return None if user is None else {"id": user.id, "name": user.name, "email": user.email, "role": user.role}
+    return None if user is None else {"id": user.id, "name": user.name, "email": user.email, "role": user.role,
+                                      "language": user.language or ""}
 
 
 @router.get("/status")
@@ -109,6 +123,7 @@ def login(data: LoginIn, request: Request, response: Response, db: Session = Dep
     user = db.scalar(select(User).where(User.email == data.email.strip().lower()))
     if not user or not user.active or not verify_password(data.password, user.password_hash):
         raise HTTPException(status_code=401, detail="Adresse e-mail ou mot de passe incorrect.")
+    user.last_login_at = datetime.now(timezone.utc)
     _open_session(request, response, db, user)
     return {"user": _user_out(user)}
 
@@ -123,3 +138,32 @@ def logout(request: Request, response: Response, db: Session = Depends(get_db)):
             db.commit()
     response.delete_cookie(_cookie(request))
     return {"ok": True}
+
+
+@router.put("/me")
+def update_me(data: MeIn, request: Request, db: Session = Depends(get_db)):
+    """Mon compte : nom, langue, mot de passe (l'ancien est demandé)."""
+    if not request.app.state.settings.auth:
+        raise HTTPException(status_code=409, detail={"code": "auth_disabled", "message": "Connexion désactivée.",
+                                                     "details": [], "params": {}})
+    user = current_user(request, db)
+    if user is None:
+        raise HTTPException(status_code=401, detail="Connexion requise.")
+    if data.name is not None and data.name.strip():
+        user.name = data.name.strip()
+    if data.language is not None:
+        user.language = data.language[:8]
+    if data.new_password:
+        if not verify_password(data.current_password or "", user.password_hash):
+            raise HTTPException(status_code=422, detail={"code": "users.wrong_password",
+                                                         "message": "Mot de passe actuel incorrect.",
+                                                         "details": [], "params": {}})
+        user.password_hash = hash_password(data.new_password)
+        # les autres appareils sont déconnectés
+        token = request.cookies.get(_cookie(request))
+        keep = _token_hash(token) if token else ""
+        for sess in db.scalars(select(AuthSession).where(AuthSession.user_id == user.id)):
+            if sess.token_hash != keep:
+                db.delete(sess)
+    db.commit()
+    return {"user": _user_out(user)}

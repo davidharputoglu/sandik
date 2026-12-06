@@ -17,7 +17,7 @@ from ..models import CustomField
 from ..schemas import CustomFieldIn, dump_field
 from ..services import numbering
 from ..services.settings_store import KEYS, get_setting, masked, set_setting, without_masks
-from .auth import require_user
+from .auth import require_admin, require_user
 
 public = APIRouter(tags=["edition"])
 router = APIRouter(prefix="/api", tags=["settings"])
@@ -71,7 +71,7 @@ def all_settings(request: Request, db: Session = Depends(get_db), _=Depends(requ
 
 @router.put("/settings/{key}")
 def update_setting(key: str, data: dict[str, Any], request: Request, db: Session = Depends(get_db),
-                   _=Depends(require_user)):
+                   _=Depends(require_admin)):
     ed = request.app.state.edition
     if key not in KEYS:
         raise HTTPException(status_code=404, detail="Réglage inconnu.")
@@ -114,7 +114,7 @@ def company_logo(request: Request, _=Depends(require_user)):
 
 
 @router.put("/company/logo")
-async def upload_company_logo(request: Request, _=Depends(require_user)):
+async def upload_company_logo(request: Request, _=Depends(require_admin)):
     """Logo de l'entreprise utilisatrice (affiché sur ses devis et factures) : PNG, JPEG ou WebP."""
     data = await request.body()
     kind = next((v for magic, v in LOGO_TYPES.items() if data.startswith(magic)), None)
@@ -129,7 +129,7 @@ async def upload_company_logo(request: Request, _=Depends(require_user)):
 
 
 @router.delete("/company/logo")
-def delete_company_logo(request: Request, _=Depends(require_user)):
+def delete_company_logo(request: Request, _=Depends(require_admin)):
     path = _logo_path(request)
     if path:
         path.unlink()
@@ -155,7 +155,7 @@ def list_fields(request: Request, entity: str | None = None, db: Session = Depen
 
 
 @router.post("/custom-fields", status_code=201)
-def create_field(data: CustomFieldIn, db: Session = Depends(get_db), _=Depends(require_user)):
+def create_field(data: CustomFieldIn, db: Session = Depends(get_db), _=Depends(require_admin)):
     if db.scalar(select(CustomField).where(CustomField.entity == data.entity, CustomField.key == data.key)):
         raise HTTPException(status_code=409, detail="Un champ avec cette clé existe déjà.")
     field = CustomField(**data.model_dump())
@@ -165,7 +165,7 @@ def create_field(data: CustomFieldIn, db: Session = Depends(get_db), _=Depends(r
 
 
 @router.put("/custom-fields/{field_id}")
-def update_field(field_id: int, data: CustomFieldIn, db: Session = Depends(get_db), _=Depends(require_user)):
+def update_field(field_id: int, data: CustomFieldIn, db: Session = Depends(get_db), _=Depends(require_admin)):
     field = db.get(CustomField, field_id)
     if not field:
         raise HTTPException(status_code=404)
@@ -176,7 +176,7 @@ def update_field(field_id: int, data: CustomFieldIn, db: Session = Depends(get_d
 
 
 @router.delete("/custom-fields/{field_id}", status_code=204)
-def delete_field(field_id: int, db: Session = Depends(get_db), _=Depends(require_user)):
+def delete_field(field_id: int, db: Session = Depends(get_db), _=Depends(require_admin)):
     field = db.get(CustomField, field_id)
     if field:
         db.delete(field)

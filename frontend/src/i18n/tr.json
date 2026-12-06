@@ -117,7 +117,8 @@
     "types": {
       "quote": "Teklif",
       "invoice": "Fatura",
-      "credit_note": "İade faturası"
+      "credit_note": "İade faturası",
+      "deposit": "Avans faturası"
     },
     "plural": {
       "quote": "Teklifler",
@@ -269,7 +270,8 @@
     "title": {
       "quote": "TEKLİF",
       "invoice": "FATURA",
-      "credit_note": "İADE FATURASI"
+      "credit_note": "İADE FATURASI",
+      "deposit": "AVANS FATURASI"
     },
     "number": "No",
     "date": "Tarih",
@@ -296,7 +298,24 @@
     "capital": "sermaye {capital}",
     "vat_number": "KDV",
     "hint": "“PDF indir” resmi dosyayı oluşturur (düzenlenmiş faturalar için Factur-X).",
-    "page": "Sayfa"
+    "page": "Sayfa",
+    "retention": "Teminat kesintisi {percent}",
+    "net_to_pay": "Ödenecek net tutar",
+    "signed_accept": "Onaylanmıştır — okudum, kabul ediyorum",
+    "signed_by": "{name} tarafından elektronik olarak imzalandı",
+    "signed_on": "{date}",
+    "certificate": "Elektronik imza sertifikası",
+    "cert_intro": "Bu sertifika {number} numaralı teklife eşlik eder. Müşterinin çevrim içi attığı basit elektronik imzanın kanıtlarını özetler (AB eIDAS Tüzüğü n° 910/2014).",
+    "cert_document": "İmzalanan belge",
+    "cert_document_hash": "Gösterilen teklifin SHA-256 parmak izi",
+    "cert_sent": "İmza bağlantısının gönderildiği tarih",
+    "cert_opened": "Teklifin görüntülendiği tarih",
+    "cert_signed": "İmza tarihi",
+    "cert_signer": "İmzalayan",
+    "cert_email": "E-posta adresi",
+    "cert_ip": "IP adresi",
+    "cert_agent": "Tarayıcı",
+    "cert_proof": "Kanıt parmak izi"
   },
   "settings": {
     "title": "Ayarlar",
@@ -591,5 +610,15 @@
       "subject": "İade faturası {numero} — {entreprise}",
       "body": "Merhaba,\n\nKDV dahil {montant} tutarındaki {numero} numaralı iade faturamızı ekte bulabilirsiniz.\n\nSaygılarımızla,\n{entreprise}"
     }
+  },
+  "mail": {
+    "sign_subject": "İmzalanacak teklif {number} — {company}",
+    "sign_body": "Merhaba,\n\n{total} (KDV dahil) tutarındaki {number} numaralı teklifimizi bilgilerinize sunarız.\n\n{expires} tarihine kadar geçerli olan bu kişisel bağlantı ile teklifi çevrim içi inceleyip imzalayabilirsiniz:\n{link}\n\nSaygılarımızla,\n{company}",
+    "signed_subject": "{number} numaralı teklif {name} tarafından imzalandı",
+    "signed_body": "Güzel haber: {number} numaralı teklif ({client}) {date} tarihinde {name} tarafından çevrim içi imzalandı.\nTutar: {total} (KDV dahil).\n\nİmzalı teklif ve imza sertifikası ektedir.",
+    "refused_subject": "{number} numaralı teklif müşteri tarafından reddedildi",
+    "refused_body": "{number} numaralı teklif ({client}) {date} tarihinde çevrim içi reddedildi.\nBelirtilen gerekçe: {comment}",
+    "confirm_subject": "{number} numaralı teklif için onayınız — {company}",
+    "confirm_body": "Merhaba {name},\n\n{number} numaralı teklif ({total}, KDV dahil) için onayınızı aldık. İmzalı teklif ve imza sertifikası ektedir.\n\nGüveniniz için teşekkür ederiz.\n{company}"
   }
 }

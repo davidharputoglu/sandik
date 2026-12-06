@@ -100,7 +100,7 @@ def _party(parent, tag: str, p: dict[str, Any], *, seller: bool) -> None:
 
 def build_xml(doc: dict[str, Any], company: dict[str, Any], settings: dict[str, Any],
               source: dict[str, Any] | None = None) -> bytes:
-    """XML CII (Factur-X EN 16931) d'une facture (380) ou d'un avoir (381) émis."""
+    """XML CII (Factur-X EN 16931) d'une facture (380), d'une facture d'acompte (386) ou d'un avoir (381) émis."""
     issuer = doc.get("issuer") or company
     client = doc.get("client") or {}
     docs_cfg = settings.get("documents") or {}
@@ -115,7 +115,9 @@ def build_xml(doc: dict[str, Any], company: dict[str, Any], settings: dict[str, 
 
     head = _el(root, "rsm:ExchangedDocument")
     _el(head, "ram:ID", doc.get("number") or "")
-    _el(head, "ram:TypeCode", "381" if doc["type"] == "credit_note" else "380")
+    kind = (doc.get("extra") or {}).get("kind")
+    type_code = "381" if doc["type"] == "credit_note" else ("386" if kind == "deposit" else "380")
+    _el(head, "ram:TypeCode", type_code)
     _date(head, "ram:IssueDateTime", doc.get("issue_date") or date.today())
     notes: list[tuple[str, str]] = []
     if doc.get("notes"):
@@ -128,6 +130,12 @@ def build_xml(doc: dict[str, Any], company: dict[str, Any], settings: dict[str, 
         notes.append((docs_cfg["early_payment_text"], "AAB"))
     if issuer.get("insurance"):
         notes.append((f"Assurance professionnelle : {issuer['insurance']}", "ABL"))
+    retention = (doc.get("extra") or {}).get("retention") or {}
+    if retention.get("percent") and Decimal(str(retention["percent"])) > 0:
+        held = (Decimal(str(doc["total_ttc"])) * Decimal(str(retention["percent"])) / 100).quantize(Decimal("0.01"))
+        notes.append((f"{retention.get('label') or 'Retenue de garantie'} de {retention['percent']} % : "
+                      f"{held} {doc.get('currency') or 'EUR'} retenus sur le montant TTC "
+                      f"(net à payer {Decimal(str(doc['total_ttc'])) - held}).", "AAI"))
     for content, code in notes:
         note = _el(head, "ram:IncludedNote")
         _el(note, "ram:Content", content)

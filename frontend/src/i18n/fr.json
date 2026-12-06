@@ -117,7 +117,8 @@
     "types": {
       "quote": "Devis",
       "invoice": "Facture",
-      "credit_note": "Avoir"
+      "credit_note": "Avoir",
+      "deposit": "Facture d'acompte"
     },
     "plural": {
       "quote": "Devis",
@@ -269,7 +270,8 @@
     "title": {
       "quote": "DEVIS",
       "invoice": "FACTURE",
-      "credit_note": "AVOIR"
+      "credit_note": "AVOIR",
+      "deposit": "FACTURE D'ACOMPTE"
     },
     "number": "N°",
     "date": "Date",
@@ -296,7 +298,24 @@
     "capital": "au capital de {capital}",
     "vat_number": "TVA",
     "hint": "Le bouton « Télécharger le PDF » produit le fichier officiel (Factur-X pour les factures émises).",
-    "page": "Page"
+    "page": "Page",
+    "retention": "Retenue de garantie {percent}",
+    "net_to_pay": "Net à payer",
+    "signed_accept": "Bon pour accord — lu et approuvé",
+    "signed_by": "Signé électroniquement par {name}",
+    "signed_on": "le {date}",
+    "certificate": "Certificat de signature électronique",
+    "cert_intro": "Ce certificat accompagne le devis {number}. Il récapitule les éléments de preuve de la signature électronique simple apposée en ligne par le client (articles 1366 et 1367 du Code civil, règlement européen eIDAS n° 910/2014).",
+    "cert_document": "Document signé",
+    "cert_document_hash": "Empreinte SHA-256 du devis présenté",
+    "cert_sent": "Lien de signature envoyé le",
+    "cert_opened": "Devis consulté le",
+    "cert_signed": "Signé le",
+    "cert_signer": "Signataire",
+    "cert_email": "Adresse e-mail",
+    "cert_ip": "Adresse IP",
+    "cert_agent": "Navigateur",
+    "cert_proof": "Empreinte de la preuve"
   },
   "settings": {
     "title": "Paramètres",
@@ -591,5 +610,15 @@
       "subject": "Avoir {numero} — {entreprise}",
       "body": "Bonjour,\n\nVeuillez trouver ci-joint notre avoir {numero} d'un montant de {montant} TTC.\n\nCordialement,\n{entreprise}"
     }
+  },
+  "mail": {
+    "sign_subject": "Devis {number} à signer — {company}",
+    "sign_body": "Bonjour,\n\nVeuillez trouver notre devis {number} d'un montant de {total} TTC.\n\nVous pouvez le consulter et le signer en ligne grâce à ce lien personnel, valable jusqu'au {expires} :\n{link}\n\nCordialement,\n{company}",
+    "signed_subject": "Devis {number} signé par {name}",
+    "signed_body": "Bonne nouvelle : le devis {number} ({client}) a été signé en ligne par {name} le {date}.\nMontant : {total} TTC.\n\nLe devis signé et son certificat de signature sont joints à ce message.",
+    "refused_subject": "Devis {number} refusé par le client",
+    "refused_body": "Le devis {number} ({client}) a été refusé en ligne le {date}.\nMotif indiqué : {comment}",
+    "confirm_subject": "Votre accord pour le devis {number} — {company}",
+    "confirm_body": "Bonjour {name},\n\nNous avons bien reçu votre accord pour le devis {number} ({total} TTC). Vous trouverez en pièce jointe le devis signé et son certificat de signature.\n\nMerci de votre confiance.\n{company}"
   }
 }

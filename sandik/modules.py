@@ -55,6 +55,8 @@ EVENTS = {
     "document.updated",
     "document.before_issue",  # lever ModuleError pour bloquer l'émission
     "document.issued",
+    "document.paid",
+    "document.signed",        # devis signé en ligne par le client
     "client.saved",
 }
 
@@ -101,6 +103,73 @@ class Module:
         pass
 
 
+class ModuleStore:
+    """Collection d'objets JSON propre à un module (table ``module_records``).
+
+    ``store = ctx.store("entrees")`` puis, avec une session ``db`` :
+    ``store.add(db, {...})``, ``store.list(db)``, ``store.get(db, id)``, ``store.update(db, id, {...})``,
+    ``store.delete(db, id)``. Chaque objet renvoyé contient sa clé ``id``.
+    """
+
+    def __init__(self, module: str, collection: str):
+        self.module, self.collection = module, collection
+
+    def _query(self):
+        from sqlalchemy import select
+
+        from .models import ModuleRecord
+
+        return select(ModuleRecord).where(ModuleRecord.module == self.module,
+                                          ModuleRecord.collection == self.collection)
+
+    @staticmethod
+    def _out(rec) -> dict[str, Any]:
+        return {**(rec.data or {}), "id": rec.id}
+
+    def _row(self, db, record_id: int):
+        from .models import ModuleRecord
+
+        rec = db.get(ModuleRecord, record_id)
+        if rec is None or rec.module != self.module or rec.collection != self.collection:
+            return None
+        return rec
+
+    def list(self, db, where: Callable[[dict], bool] | None = None) -> list[dict[str, Any]]:
+        from .models import ModuleRecord
+
+        items = [self._out(r) for r in db.scalars(self._query().order_by(ModuleRecord.id))]
+        return [i for i in items if where(i)] if where else items
+
+    def get(self, db, record_id: int) -> dict[str, Any] | None:
+        rec = self._row(db, record_id)
+        return self._out(rec) if rec else None
+
+    def add(self, db, data: dict[str, Any]) -> dict[str, Any]:
+        from .models import ModuleRecord
+
+        rec = ModuleRecord(module=self.module, collection=self.collection,
+                           data={k: v for k, v in data.items() if k != "id"})
+        db.add(rec)
+        db.commit()
+        return self._out(rec)
+
+    def update(self, db, record_id: int, data: dict[str, Any]) -> dict[str, Any] | None:
+        rec = self._row(db, record_id)
+        if rec is None:
+            return None
+        rec.data = {**(rec.data or {}), **{k: v for k, v in data.items() if k != "id"}}
+        db.commit()
+        return self._out(rec)
+
+    def delete(self, db, record_id: int) -> bool:
+        rec = self._row(db, record_id)
+        if rec is None:
+            return False
+        db.delete(rec)
+        db.commit()
+        return True
+
+
 class ModuleContext:
     def __init__(self, app: FastAPI, edition: Edition):
         self.app = app
@@ -108,9 +177,45 @@ class ModuleContext:
         self.menu: list[MenuEntry] = []
         self.fields: list[FieldSpec] = []
         self.hooks: dict[str, list[Callable[..., Any]]] = defaultdict(list)
+        self.pdf_mentions: list[tuple[str, Callable[..., Any]]] = []
+        self.jobs: list[tuple[str, int, Callable[..., Any]]] = []
         self.loaded: list[Module] = []
         self.skipped: list[dict[str, Any]] = []
         self._current: Module | None = None
+        self._stop = None
+
+    # --- accès aux données -------------------------------------------------------
+    @property
+    def sessionmaker(self):
+        """Fabrique de sessions de base de données : ``with ctx.sessionmaker() as db: ...``"""
+        return self.app.state.sessionmaker
+
+    @property
+    def data_dir(self) -> Path:
+        return self.app.state.settings.data_dir
+
+    def store(self, collection: str) -> ModuleStore:
+        """Collection d'objets JSON du module en cours (voir :class:`ModuleStore`)."""
+        return ModuleStore(self._current.id, collection)
+
+    def get_config(self, db, module_id: str | None = None) -> dict[str, Any]:
+        """Réglages du module (dictionnaire libre, enregistré dans la base)."""
+        from .models import Setting
+
+        row = db.get(Setting, f"module:{module_id or self._current.id}")
+        return dict(row.value) if row and isinstance(row.value, dict) else {}
+
+    def set_config(self, db, data: dict[str, Any], module_id: str | None = None) -> dict[str, Any]:
+        from .models import Setting
+
+        key = f"module:{module_id or self._current.id}"
+        row = db.get(Setting, key)
+        if row is None:
+            db.add(Setting(key=key, value=dict(data)))
+        else:
+            row.value = {**(row.value or {}), **data}
+        db.commit()
+        return self.get_config(db, module_id or key.split(":", 1)[1])
 
     # --- API offerte aux modules -------------------------------------------------
     def add_router(self, router: APIRouter) -> None:
@@ -140,10 +245,67 @@ class ModuleContext:
             raise ValueError(f"Événement inconnu : {event}")
         self.hooks[event].append(func)
 
+    def add_pdf_mention(self, func: Callable[..., Any]) -> None:
+        """Mention ajoutée en bas des PDF. ``func(document, db, settings)`` renvoie un texte ou None."""
+        self.pdf_mentions.append((self._current.id, func))
+
+    def every(self, seconds: int, func: Callable[..., Any]) -> None:
+        """Tâche répétée en arrière-plan (ex. factures récurrentes). ``func(db)`` reçoit une session."""
+        self.jobs.append((self._current.id, max(60, int(seconds)), func))
+
     # --- utilisé par le cœur -----------------------------------------------------
     def emit(self, event: str, **kwargs: Any) -> None:
         for func in self.hooks.get(event, []):
             func(**kwargs)
+
+    def mentions(self, document, db, settings: dict[str, Any]) -> list[str]:
+        out: list[str] = []
+        for module_id, func in self.pdf_mentions:
+            try:
+                text = func(document, db, settings)
+            except Exception:
+                log.exception("Module %s : mention PDF impossible", module_id)
+                continue
+            if text:
+                out.append(str(text))
+        return out
+
+    def run_jobs_once(self) -> None:
+        for module_id, _seconds, func in self.jobs:
+            try:
+                with self.sessionmaker() as db:
+                    func(db)
+            except Exception:
+                log.exception("Module %s : tâche en arrière-plan en erreur", module_id)
+
+    def start_jobs(self) -> None:
+        if not self.jobs or self._stop is not None:
+            return
+        import threading
+        import time
+
+        self._stop = threading.Event()
+        last: dict[int, float] = {}
+
+        def loop() -> None:
+            while not self._stop.wait(30 if last else 5):
+                now = time.monotonic()
+                for i, (module_id, seconds, func) in enumerate(self.jobs):
+                    if now - last.get(i, -1e9) < seconds:
+                        continue
+                    last[i] = now
+                    try:
+                        with self.sessionmaker() as db:
+                            func(db)
+                    except Exception:
+                        log.exception("Module %s : tâche en arrière-plan en erreur", module_id)
+
+        threading.Thread(target=loop, name="sandik-module-jobs", daemon=True).start()
+
+    def stop_jobs(self) -> None:
+        if self._stop is not None:
+            self._stop.set()
+            self._stop = None
 
     def describe(self) -> list[dict[str, Any]]:
         return [
@@ -241,6 +403,37 @@ def install_archive(data: bytes, modules_dir: Path, edition: Edition) -> dict[st
     shutil.rmtree(target, ignore_errors=True)
     tmp.rename(target)
     return {"id": module_id, "name": meta.get("name", module_id), "version": meta.get("version", "")}
+
+
+def _version_tuple(value: str) -> tuple:
+    return tuple(int(x) if x.isdigit() else 0 for x in re.split(r"[.\-+]", str(value or "0")))
+
+
+def install_bundled(edition: Edition, modules_dir: Path) -> list[str]:
+    """Installe (ou met à jour) les modules fournis avec l'édition : ``<édition>/modules/*.zip``."""
+    done: list[str] = []
+    folder = edition.directory / "modules"
+    if not folder.is_dir():
+        return done
+    for archive in sorted(folder.glob("*.zip")):
+        try:
+            with zipfile.ZipFile(archive) as zf:
+                manifest = next(n for n in zf.namelist() if n.rsplit("/", 1)[-1] == "module.toml" and n.count("/") <= 1)
+                meta = tomllib.loads(zf.read(manifest).decode("utf-8")).get("module", {})
+            target = modules_dir / str(meta.get("id", ""))
+            if (modules_dir / f".removed-{meta.get('id')}").exists():
+                continue  # retiré volontairement par l'utilisateur
+            current = {}
+            if (target / "module.toml").is_file():
+                current = tomllib.loads((target / "module.toml").read_text(encoding="utf-8")).get("module", {})
+            if current and _version_tuple(current.get("version")) >= _version_tuple(meta.get("version")):
+                continue
+            install_archive(archive.read_bytes(), modules_dir, edition)
+            done.append(str(meta.get("id")))
+            log.info("Module fourni installé : %s %s", meta.get("id"), meta.get("version"))
+        except Exception:
+            log.exception("Module fourni %s impossible à installer", archive.name)
+    return done
 
 
 def load_modules(app: FastAPI, edition: Edition, modules_dir: Path | None = None,

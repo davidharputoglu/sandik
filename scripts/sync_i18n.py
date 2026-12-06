@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 David HARPUTOGLU <kasparof57@gmail.com>
-"""Copie les libellés des documents (sections « print », types et natures) de l'interface vers le serveur.
+"""Copie les libellés des documents (« print », types, natures, e-mails) de l'interface vers le serveur.
 
 Les PDF sont produits par le serveur : il a besoin des mêmes libellés que l'aperçu d'impression.
 Usage : python scripts/sync_i18n.py   (à relancer après toute modification des traductions)
@@ -16,7 +16,7 @@ DST = ROOT / "sandik" / "i18n" / "documents.json"
 
 def extract(d: dict) -> dict:
     return {"print": d.get("print", {}), "types": d.get("doc", {}).get("types", {}),
-            "nature": d.get("doc", {}).get("nature", {})}
+            "nature": d.get("doc", {}).get("nature", {}), "mail": d.get("mail", {})}
 
 
 def build() -> dict:
