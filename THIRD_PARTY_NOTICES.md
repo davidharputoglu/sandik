@@ -49,6 +49,16 @@ Les polices intégrées aux PDF (Inter, Montserrat — dossier `sandik/fonts/`, 
 `OFL-Montserrat.txt`) et celles de l'interface sont distribuées sous la **SIL Open Font License 1.1** ([`licenses/OFL-1.1.txt`](licenses/OFL-1.1.txt)) :
 elles peuvent être utilisées, intégrées et redistribuées avec le logiciel, mais pas vendues seules.
 
+## Relais HTTPS intégré (installateurs Windows et Linux)
+
+| Composant | Licence | Auteurs | Site |
+|---|---|---|---|
+| Caddy (programme séparé, lancé par l'application) | Apache-2.0 | Matthew Holt and The Caddy Authors | https://caddyserver.com |
+| caddy-dns/duckdns et libdns (module DNS de Caddy) | MIT | Caddy DNS / libdns contributors | https://github.com/caddy-dns/duckdns |
+
+Caddy est livré tel quel (non modifié, compilé avec xcaddy), dans le sous-dossier `caddy/` de l'application ;
+le texte de sa licence est dans `licenses/Apache-2.0.txt`.
+
 ## Icônes et visuels
 
 - Icônes de l'interface : dessinées pour sandik (© David HARPUTOGLU, AGPL-3.0-or-later).

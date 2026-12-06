@@ -36,17 +36,31 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: static, path: sandik/static }
 
+  caddy:   # relais HTTPS intégré (Caddy + module DNS DuckDNS), joint aux installateurs Windows et Linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.25", cache: false }
+      - run: packaging/caddy/build_caddy.sh dist/caddy
+      - uses: actions/upload-artifact@v4
+        with: { name: caddy-bin, path: dist/caddy }
+      - uses: actions/upload-artifact@v4   # pour l'installateur .sh (téléchargé à l'installation)
+        with: { name: release-caddy, path: "dist/caddy/caddy-linux-*" }
+
   windows:
-    needs: [meta, frontend]
+    needs: [meta, frontend, caddy]
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: static, path: sandik/static }
+      - uses: actions/download-artifact@v4
+        with: { name: caddy-bin, path: dist/caddy-bin }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install ".[mdns]" pyinstaller pywebview
-      - run: python packaging/build_app.py --name sandik --edition sandik --icon sandik/editions/sandik/favicon.ico --windowed
+      - run: python packaging/build_app.py --name sandik --edition sandik --icon sandik/editions/sandik/favicon.ico --windowed --caddy dist/caddy-bin/caddy-windows-amd64.exe
       - run: choco install innosetup -y --no-progress
       - name: Installateur Inno Setup
         shell: pwsh
@@ -59,7 +73,7 @@ jobs:
         with: { name: release-windows, path: "dist/release/*" }
 
   linux:
-    needs: [meta, frontend]
+    needs: [meta, frontend, caddy]
     strategy:
       matrix:
         runner: [ubuntu-22.04, ubuntu-22.04-arm]   # x86_64 et ARM64 (Raspberry Pi 4/5 64 bits)
@@ -68,13 +82,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: static, path: sandik/static }
+      - uses: actions/download-artifact@v4
+        with: { name: caddy-bin, path: dist/caddy-bin }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
           sudo apt-get update && sudo apt-get install -y ruby ruby-dev rpm libfuse2 file
           sudo gem install --no-document fpm
       - run: pip install ".[mdns]" pyinstaller
-      - run: python packaging/build_app.py --name sandik --edition sandik --icon sandik/editions/sandik/icon.png
+      - run: >
+          python packaging/build_app.py --name sandik --edition sandik --icon sandik/editions/sandik/icon.png
+          --caddy dist/caddy-bin/caddy-linux-$(dpkg --print-architecture)
       - run: >
           packaging/linux/build_packages.sh sandik sandik ${{ needs.meta.outputs.version }}
           sandik/editions/sandik/icon.png AGPL-3.0-or-later "CRM, devis et factures — logiciel libre"
@@ -149,5 +167,7 @@ jobs:
             | Tout Linux sans installation | `.AppImage` (x86_64 / aarch64) |
             | Tout Linux, Raspberry Pi 3+ (32/64 bits) | `sandik-${{ needs.meta.outputs.version }}-linux.sh` |
             | Docker / Portainer | `docker pull ghcr.io/davidharputoglu/sandik:${{ needs.meta.outputs.version }}` |
+
+            Les fichiers `caddy-linux-*` sont le relais HTTPS intégré (Caddy, Apache-2.0), téléchargé par l'installateur `.sh` en mode serveur.
 
             Logiciel fourni sans garantie — voir DISCLAIMER.md.

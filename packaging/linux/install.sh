@@ -146,6 +146,19 @@ SANDIK_LANG=$LANG_CODE
 ENV
 # service réseau : annonce du nom http://<id>.local:<port> sur le réseau local
 [[ "$SERVICE" == 1 ]] && printf 'SANDIK_PORT=%s\nSANDIK_MDNS=1\nSANDIK_LOCAL_NAME=%s\n' "$PORT" "$APP_ID" >> "$PREFIX/install.env"
+# relais HTTPS intégré (Caddy, Apache 2.0) pour le mode serveur : téléchargé depuis la version publiée de sandik
+if [[ "$SERVICE" == 1 ]]; then
+  case "$(uname -m)" in
+    x86_64) CARCH=amd64 ;; aarch64|arm64) CARCH=arm64 ;; armv7l|armv6l|armhf) CARCH=armv7 ;; *) CARCH="" ;;
+  esac
+  CADDY_URL="${CADDY_URL:-https://github.com/davidharputoglu/sandik/releases/download/v$VERSION/caddy-linux-$CARCH}"
+  mkdir -p "$PREFIX/bin"
+  if [[ -f "$HERE/caddy" ]]; then cp "$HERE/caddy" "$PREFIX/bin/caddy"
+  elif [[ -n "$CARCH" ]] && { command -v curl >/dev/null && curl -fsSL -o "$PREFIX/bin/caddy" "$CADDY_URL" \
+       || command -v wget >/dev/null && wget -qO "$PREFIX/bin/caddy" "$CADDY_URL"; }; then :
+  else rm -f "$PREFIX/bin/caddy"; echo "  (HTTPS intégré indisponible : Caddy non téléchargé — $CADDY_URL)"; fi
+  if [[ -f "$PREFIX/bin/caddy" ]]; then chmod +x "$PREFIX/bin/caddy"; echo "SANDIK_CADDY=$PREFIX/bin/caddy" >> "$PREFIX/install.env"; fi
+fi
 mkdir -p "$PREFIX/bin"
 cat > "$PREFIX/bin/$APP_ID" <<RUN
 #!/usr/bin/env bash
@@ -169,8 +182,10 @@ if [[ "$AUTOSTART" == 1 ]]; then mkdir -p "$HOME/.config/autostart"; echo "$DESK
 
 UNIT=""
 if [[ "$SERVICE" == 1 ]]; then
+  # service système : le relais HTTPS peut ouvrir les ports 80 et 443 sans être root
   if [[ "$SCOPE" == system ]]; then UNIT="/etc/systemd/system/$APP_ID.service"; USER_OPT="User=${SUDO_USER:-root}"; CTL="systemctl"; TARGET=multi-user.target
-  else UNIT="$HOME/.config/systemd/user/$APP_ID.service"; USER_OPT=""; CTL="systemctl --user"; TARGET=default.target; fi
+    CAPS="AmbientCapabilities=CAP_NET_BIND_SERVICE"
+  else UNIT="$HOME/.config/systemd/user/$APP_ID.service"; USER_OPT=""; CTL="systemctl --user"; TARGET=default.target; CAPS=""; fi
   mkdir -p "$(dirname "$UNIT")"
   [[ "$SCOPE" == system && -n "${SUDO_USER:-}" ]] && chown -R "$SUDO_USER" "$DATA_DIR"
   cat > "$UNIT" <<UNITFILE
@@ -182,8 +197,9 @@ After=network-online.target
 $USER_OPT
 EnvironmentFile=$PREFIX/install.env
 Environment=SANDIK_AUTH=1
-ExecStart=$PREFIX/venv/bin/sandik --host 0.0.0.0 --port $PORT
+ExecStart=$PREFIX/venv/bin/sandik --server --port $PORT
 Restart=on-failure
+$CAPS
 
 [Install]
 WantedBy=$TARGET

@@ -26,11 +26,12 @@ if sys.stdout is None or sys.stderr is None:  # application fenêtrée (pas de c
     sys.stdout = sys.stdout or log
     sys.stderr = sys.stderr or log
 from sandik.__main__ import main
+from sandik.config import read_config
 args = sys.argv[1:]
-if "--server" in args:
-    args.remove("--server")
-elif "--desktop" not in args:
-    args.insert(0, "--desktop")
+# install.ini (posé par l'installateur) : mode = desktop (poste de travail) | server (serveur réseau)
+mode = read_config({folder!r}).get("mode", "desktop")
+if "--desktop" not in args and "--server" not in args:
+    args.insert(0, "--server" if mode == "server" else "--desktop")
 main(args)
 '''
 
@@ -43,6 +44,7 @@ def main() -> None:
     p.add_argument("--package", action="append", default=[], help="paquet Python supplémentaire (ex. batipilot)")
     p.add_argument("--windowed", action="store_true", help="sans console (Windows)")
     p.add_argument("--legal-dir", help="dossier contenant LICENSE, NOTICE.md… (défaut : racine de sandik)")
+    p.add_argument("--caddy", help="programme caddy à joindre (relais HTTPS intégré)")
     args = p.parse_args()
 
     root = Path(__file__).resolve().parent.parent
@@ -88,6 +90,14 @@ def main() -> None:
     import PyInstaller.__main__
 
     PyInstaller.__main__.run(opts)
+    if args.caddy:  # relais HTTPS : <dossier de l'application>/caddy/caddy(.exe)
+        import shutil
+
+        target = root / "dist" / args.name / "caddy"
+        target.mkdir(parents=True, exist_ok=True)
+        exe = target / ("caddy.exe" if sys.platform == "win32" else "caddy")
+        shutil.copy2(args.caddy, exe)
+        exe.chmod(0o755)
 
 
 if __name__ == "__main__":

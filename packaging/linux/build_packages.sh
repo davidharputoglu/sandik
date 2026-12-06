@@ -27,6 +27,26 @@ if [[ " $FORMATS " == *" deb "* || " $FORMATS " == *" rpm "* ]]; then
   desktop_file "/opt/$ID/$NAME" "$ID" > "$PKG/usr/share/applications/$ID.desktop"
   cp "$ICON" "$PKG/usr/share/icons/hicolor/512x512/apps/$ID.png"
   cp "$ROOT"/LICENSE* "$ROOT"/NOTICE.md "$ROOT"/DISCLAIMER.md "$PKG/usr/share/doc/$ID/" 2>/dev/null || true
+  # mode serveur (facultatif) : sudo systemctl enable --now $ID — données dans /var/lib/$ID
+  mkdir -p "$PKG/usr/lib/systemd/system"
+  cat > "$PKG/usr/lib/systemd/system/$ID.service" <<UNIT
+[Unit]
+Description=$NAME (serveur réseau)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=$ID
+Environment=SANDIK_MDNS=1
+Environment=SANDIK_LOCAL_NAME=$ID
+ExecStart=/opt/$ID/$NAME --server --data-dir /var/lib/$ID
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+UNIT
   COMMON=(-s dir -n "$ID" -v "$VERSION" --license "$LICENSE_ID" --maintainer "$MAINTAINER" --vendor "David HARPUTOGLU"
           --description "$DESC" --url "https://github.com/davidharputoglu/$ID" -C "$PKG")
   [[ " $FORMATS " == *" deb "* ]] && fpm "${COMMON[@]}" -t deb -a "$DEB_ARCH" -p "$OUT/${ID}_${VERSION}_${DEB_ARCH}.deb" .
