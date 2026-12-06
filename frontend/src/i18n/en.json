@@ -220,7 +220,20 @@
     },
     "download_pdf": "Download PDF",
     "download_facturx": "Factur-X PDF",
-    "facturx_hint": "Electronic invoice in Factur-X format (PDF/A-3 with XML data, EN 16931 profile)."
+    "facturx_hint": "Electronic invoice in Factur-X format (PDF/A-3 with XML data, EN 16931 profile).",
+    "email": {
+      "button": "Send by email",
+      "title": "Send {doc}",
+      "to": "Recipient(s)",
+      "cc": "Cc (optional)",
+      "send": "Send",
+      "attach_pdf": "Attach the PDF",
+      "attach_facturx": "Attach the e-invoice (Factur-X PDF)",
+      "sent": "Email sent to {to}",
+      "history": "Emails sent",
+      "ok": "Sent",
+      "failed": "Failed"
+    }
   },
   "actions": {
     "send": "Mark as sent",
@@ -297,7 +310,8 @@
       "fields": "Custom fields",
       "modules": "Modules",
       "about": "About",
-      "network": "Network"
+      "network": "Network",
+      "email": "Email"
     },
     "company": {
       "logo": "Company logo",
@@ -464,6 +478,29 @@
       "custom_url": "Update address",
       "custom_hint": "Provided by your service (deSEC, FreeDNS, dynv6…). It contains your token: it is never displayed here again.",
       "last_update": "Last update ({time}): {result}"
+    },
+    "email": {
+      "server": "Sending server (SMTP)",
+      "intro": "Your company's email settings, to send quotes and invoices straight from the application. Your email provider lists them in its help pages (SMTP section).",
+      "presets": "Presets:",
+      "smtp_host": "SMTP server",
+      "smtp_port": "Port",
+      "smtp_security": "Security",
+      "security_none": "None (not recommended)",
+      "smtp_user": "Username",
+      "smtp_password": "Password",
+      "password_hint": "For Gmail or Outlook, use an “app password”. It is never displayed again.",
+      "from_name": "Sender name",
+      "from_email": "Sender address",
+      "reply_to": "Reply-to address (optional)",
+      "bcc_self": "Send me a copy of every email",
+      "test": "Send a test email",
+      "test_to": "Test address",
+      "test_ok": "Test email sent to {to}",
+      "templates": "Email templates",
+      "templates_hint": "Leave empty to use the default template. Codes replaced automatically: {numero}, {client}, {objet}, {montant}, {echeance}, {date}, {entreprise}.",
+      "subject": "Subject",
+      "body": "Message"
     }
   },
   "errors": {
@@ -515,6 +552,13 @@
       "doc": {
         "no_lines": "The document has no priced lines."
       }
+    },
+    "email": {
+      "not_configured": "Email sending is not set up yet.",
+      "bad_address": "Invalid email address.",
+      "no_recipient": "Enter at least one recipient.",
+      "auth_failed": "SMTP username or password rejected.",
+      "failed": "The email could not be sent: {error}"
     }
   },
   "wizard": {
@@ -533,5 +577,19 @@
     "skip": "Skip",
     "restart_title": "Restart required",
     "restart_text": "The new data folder has been saved. Close and reopen the application to continue."
+  },
+  "email_default": {
+    "quote": {
+      "subject": "Quote {numero} — {entreprise}",
+      "body": "Hello,\n\nPlease find attached our quote {numero} ({objet}) for {montant} including VAT.\n\nDo not hesitate to contact us with any questions.\n\nKind regards,\n{entreprise}"
+    },
+    "invoice": {
+      "subject": "Invoice {numero} — {entreprise}",
+      "body": "Hello,\n\nPlease find attached our invoice {numero} for {montant} including VAT, payable by {echeance}.\n\nThank you for your business.\n\nKind regards,\n{entreprise}"
+    },
+    "credit_note": {
+      "subject": "Credit note {numero} — {entreprise}",
+      "body": "Hello,\n\nPlease find attached our credit note {numero} for {montant} including VAT.\n\nKind regards,\n{entreprise}"
+    }
   }
 }

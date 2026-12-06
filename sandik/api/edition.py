@@ -16,7 +16,7 @@ from ..db import get_db
 from ..models import CustomField
 from ..schemas import CustomFieldIn, dump_field
 from ..services import numbering
-from ..services.settings_store import KEYS, get_setting, set_setting
+from ..services.settings_store import KEYS, get_setting, masked, set_setting, without_masks
 from .auth import require_user
 
 public = APIRouter(tags=["edition"])
@@ -64,7 +64,7 @@ def favicon(request: Request):
 @router.get("/settings")
 def all_settings(request: Request, db: Session = Depends(get_db), _=Depends(require_user)):
     ed = request.app.state.edition
-    out = {key: get_setting(db, ed, key) for key in sorted(KEYS)}
+    out = {key: masked(key, get_setting(db, ed, key)) for key in sorted(KEYS)}
     out["company"]["has_logo"] = _logo_path(request) is not None
     return out
 
@@ -84,7 +84,17 @@ def update_setting(key: str, data: dict[str, Any], request: Request, db: Session
             errors.append("Remise à zéro : yearly, monthly ou never.")
         if errors:
             raise HTTPException(status_code=422, detail={"message": "Format de numérotation invalide.", "details": errors})
-    return set_setting(db, ed, key, data)
+    if key == "email":
+        data = without_masks(key, data)
+        try:
+            data["smtp_port"] = int(data.get("smtp_port") or 587)
+        except (TypeError, ValueError):
+            data["smtp_port"] = 587
+        if data.get("smtp_security") not in {None, "starttls", "ssl", "none"}:
+            data["smtp_security"] = "starttls"
+    if key == "network":
+        data = without_masks(key, data)
+    return masked(key, set_setting(db, ed, key, data))
 
 
 LOGO_TYPES = {b"\x89PNG": ("png", "image/png"), b"\xff\xd8\xff": ("jpg", "image/jpeg"), b"RIFF": ("webp", "image/webp")}

@@ -94,6 +94,15 @@ class DocumentIn(In):
     lines: list[LineIn] | None = None
 
 
+class EmailIn(In):
+    to: str = Field(min_length=3)
+    cc: str = ""
+    subject: str = Field(min_length=1, max_length=500)
+    body: str = ""
+    attach_pdf: bool = True
+    lang: str = "fr"
+
+
 class ActionIn(In):
     issue_date: date | None = None
     paid_at: date | None = None

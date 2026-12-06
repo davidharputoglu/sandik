@@ -220,7 +220,20 @@
     },
     "download_pdf": "Télécharger le PDF",
     "download_facturx": "PDF Factur-X",
-    "facturx_hint": "Facture électronique au format Factur-X (PDF/A-3 avec données XML, profil EN 16931)."
+    "facturx_hint": "Facture électronique au format Factur-X (PDF/A-3 avec données XML, profil EN 16931).",
+    "email": {
+      "button": "Envoyer par e-mail",
+      "title": "Envoyer {doc}",
+      "to": "Destinataire(s)",
+      "cc": "Copie (facultatif)",
+      "send": "Envoyer",
+      "attach_pdf": "Joindre le PDF",
+      "attach_facturx": "Joindre la facture électronique (PDF Factur-X)",
+      "sent": "E-mail envoyé à {to}",
+      "history": "E-mails envoyés",
+      "ok": "Envoyé",
+      "failed": "Échec"
+    }
   },
   "actions": {
     "send": "Marquer envoyé",
@@ -297,7 +310,8 @@
       "fields": "Champs personnalisés",
       "modules": "Modules",
       "about": "À propos",
-      "network": "Réseau"
+      "network": "Réseau",
+      "email": "E-mail"
     },
     "company": {
       "logo": "Logo de l'entreprise",
@@ -464,6 +478,29 @@
       "custom_url": "Adresse de mise à jour",
       "custom_hint": "Fournie par votre service (deSEC, FreeDNS, dynv6…). Elle contient votre jeton : elle n'est jamais réaffichée ici.",
       "last_update": "Dernière mise à jour ({time}) : {result}"
+    },
+    "email": {
+      "server": "Serveur d'envoi (SMTP)",
+      "intro": "Paramètres de la messagerie de votre entreprise, pour envoyer devis et factures directement depuis l'application. Votre fournisseur de messagerie les indique dans son aide (rubrique SMTP).",
+      "presets": "Préréglages :",
+      "smtp_host": "Serveur SMTP",
+      "smtp_port": "Port",
+      "smtp_security": "Sécurité",
+      "security_none": "Aucune (déconseillé)",
+      "smtp_user": "Identifiant",
+      "smtp_password": "Mot de passe",
+      "password_hint": "Pour Gmail ou Outlook, utilisez un « mot de passe d'application ». Il n'est jamais réaffiché.",
+      "from_name": "Nom de l'expéditeur",
+      "from_email": "Adresse d'envoi",
+      "reply_to": "Adresse de réponse (facultatif)",
+      "bcc_self": "M'envoyer une copie de chaque e-mail",
+      "test": "Envoyer un e-mail de test",
+      "test_to": "Adresse de test",
+      "test_ok": "E-mail de test envoyé à {to}",
+      "templates": "Modèles d'e-mails",
+      "templates_hint": "Laissez vide pour utiliser le modèle par défaut. Codes remplacés automatiquement : {numero}, {client}, {objet}, {montant}, {echeance}, {date}, {entreprise}.",
+      "subject": "Objet",
+      "body": "Message"
     }
   },
   "errors": {
@@ -515,6 +552,13 @@
       "doc": {
         "no_lines": "Le document ne contient aucune ligne chiffrée."
       }
+    },
+    "email": {
+      "not_configured": "L'envoi d'e-mails n'est pas encore configuré.",
+      "bad_address": "Adresse e-mail invalide.",
+      "no_recipient": "Indiquez au moins un destinataire.",
+      "auth_failed": "Identifiant ou mot de passe SMTP refusé.",
+      "failed": "L'e-mail n'a pas pu être envoyé : {error}"
     }
   },
   "wizard": {
@@ -533,5 +577,19 @@
     "skip": "Passer",
     "restart_title": "Redémarrage nécessaire",
     "restart_text": "Le nouveau dossier des données est enregistré. Fermez puis relancez l'application pour continuer."
+  },
+  "email_default": {
+    "quote": {
+      "subject": "Devis {numero} — {entreprise}",
+      "body": "Bonjour,\n\nVeuillez trouver ci-joint notre devis {numero} ({objet}) d'un montant de {montant} TTC.\n\nNous restons à votre disposition pour toute question.\n\nCordialement,\n{entreprise}"
+    },
+    "invoice": {
+      "subject": "Facture {numero} — {entreprise}",
+      "body": "Bonjour,\n\nVeuillez trouver ci-joint notre facture {numero} d'un montant de {montant} TTC, à régler au plus tard le {echeance}.\n\nMerci de votre confiance.\n\nCordialement,\n{entreprise}"
+    },
+    "credit_note": {
+      "subject": "Avoir {numero} — {entreprise}",
+      "body": "Bonjour,\n\nVeuillez trouver ci-joint notre avoir {numero} d'un montant de {montant} TTC.\n\nCordialement,\n{entreprise}"
+    }
   }
 }

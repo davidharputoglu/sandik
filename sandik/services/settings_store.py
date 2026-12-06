@@ -59,6 +59,14 @@ def defaults(edition: Edition) -> dict[str, Any]:
             "duckdns_token": "",
             "dyndns_url": "",
         },
+        "email": {
+            "smtp_host": "", "smtp_port": 587, "smtp_security": "starttls",  # starttls | ssl | none
+            "smtp_user": "", "smtp_password": "",
+            "from_name": "", "from_email": "", "reply_to": "", "bcc_self": False,
+            # modèles personnalisés (vides = modèles par défaut de la langue de l'interface)
+            "templates": {"quote": {"subject": "", "body": ""}, "invoice": {"subject": "", "body": ""},
+                          "credit_note": {"subject": "", "body": ""}},
+        },
         "modules": {
             "disabled": [],          # modules installés mais désactivés
             "catalog_url": "",       # futur : catalogue des modules (dépôt GitHub)
@@ -73,7 +81,24 @@ def defaults(edition: Edition) -> dict[str, Any]:
     }
 
 
-KEYS = {"company", "numbering", "documents", "vat", "units", "appearance", "modules", "setup", "network"}
+KEYS = {"company", "numbering", "documents", "vat", "units", "appearance", "modules", "setup", "network", "email"}
+
+#: valeurs secrètes : jamais renvoyées en clair par l'API (remplacées par MASK)
+SECRETS = {"network": {"duckdns_token", "dyndns_url"}, "email": {"smtp_password"}}
+MASK = "••••••••"
+
+
+def masked(key: str, value: dict[str, Any]) -> dict[str, Any]:
+    out = dict(value)
+    for name in SECRETS.get(key, ()):
+        if out.get(name):
+            out[name] = MASK
+    return out
+
+
+def without_masks(key: str, data: dict[str, Any]) -> dict[str, Any]:
+    """Retire d'une saisie les secrets laissés masqués (le formulaire renvoie le masque inchangé)."""
+    return {k: v for k, v in data.items() if not (k in SECRETS.get(key, ()) and isinstance(v, str) and v.startswith("•"))}
 
 
 def get_setting(db: Session, edition: Edition, key: str) -> dict[str, Any]:

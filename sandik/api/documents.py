@@ -14,8 +14,8 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from ..db import get_db
-from ..models import Client, Document
-from ..schemas import ActionIn, DocumentIn, dump_document
+from ..models import Client, Document, EmailLog
+from ..schemas import ActionIn, DocumentIn, EmailIn, dump_document
 from ..services import documents as svc
 from ..services.settings_store import get_setting
 from .auth import require_user
@@ -120,13 +120,10 @@ def _xml_for(db: Session, doc: Document, ctx: dict) -> bytes:
     return build_xml(dump_document(doc), ctx["settings"]["company"], ctx["settings"], source)
 
 
-@router.get("/documents/{doc_id}/pdf")
-def document_pdf(doc_id: int, request: Request, lang: str = "fr", download: bool = False,
-                 db: Session = Depends(get_db)):
-    """PDF du document. Facture ou avoir émis : PDF/A-3 Factur-X (profil EN 16931)."""
+def build_pdf(request: Request, db: Session, doc: Document, lang: str) -> tuple[bytes, str]:
+    """PDF du document et son nom de fichier. Facture ou avoir émis : PDF/A-3 Factur-X (EN 16931)."""
     from ..services.pdf import Labels, render_pdf
 
-    doc = _get(db, doc_id)
     ctx = _pdf_context(request, db)
     data = dump_document(doc)
     labels = Labels(lang)
@@ -141,7 +138,14 @@ def document_pdf(doc_id: int, request: Request, lang: str = "fr", download: bool
                                author=(data.get("issuer") or {}).get("name") or "", lang=labels.lang)
         except Exception as exc:  # XML refusé par le contrôle XSD : on le signale clairement
             raise svc.BusinessError("facturx.invalid", f"Factur-X : {exc}") from exc
-    name = f"{title.replace(' ', '-') or 'document'}.pdf"
+    return pdf, f"{title.replace(' ', '-') or 'document'}.pdf"
+
+
+@router.get("/documents/{doc_id}/pdf")
+def document_pdf(doc_id: int, request: Request, lang: str = "fr", download: bool = False,
+                 db: Session = Depends(get_db)):
+    """PDF du document. Facture ou avoir émis : PDF/A-3 Factur-X (profil EN 16931)."""
+    pdf, name = build_pdf(request, db, _get(db, doc_id), lang)
     disposition = "attachment" if download else "inline"
     return Response(pdf, media_type="application/pdf", headers={
         "Content-Disposition": f"{disposition}; filename=\"{name.encode('ascii', 'replace').decode()}\"; "
@@ -158,6 +162,51 @@ def document_facturx_xml(doc_id: int, request: Request, db: Session = Depends(ge
         raise HTTPException(status_code=409, detail={"code": "facturx.not_issued",
                                                      "message": "Disponible pour les factures et avoirs émis."})
     return Response(_xml_for(db, doc, _pdf_context(request, db)), media_type="application/xml")
+
+
+def _dump_log(log: EmailLog) -> dict:
+    return {"id": log.id, "recipients": log.recipients, "subject": log.subject, "attachment": log.attachment,
+            "status": log.status, "error": log.error, "sent_at": log.sent_at}
+
+
+@router.get("/documents/{doc_id}/emails")
+def document_emails(doc_id: int, db: Session = Depends(get_db)):
+    _get(db, doc_id)
+    logs = db.scalars(select(EmailLog).where(EmailLog.document_id == doc_id).order_by(EmailLog.id.desc()))
+    return [_dump_log(x) for x in logs]
+
+
+@router.post("/documents/{doc_id}/email")
+def send_document(doc_id: int, data: EmailIn, request: Request, db: Session = Depends(get_db)):
+    """Envoie le document par e-mail (PDF ou Factur-X en pièce jointe) ; un devis brouillon passe « envoyé »."""
+    from ..services import mailer
+
+    doc = _get(db, doc_id)
+    cfg = get_setting(db, request.app.state.edition, "email")
+    try:
+        if not mailer.configured(cfg):
+            raise mailer.MailError("email.not_configured")
+        to, cc = mailer.parse_addresses(data.to), mailer.parse_addresses(data.cc)
+        attachments = []
+        if data.attach_pdf:
+            pdf, name = build_pdf(request, db, doc, data.lang)
+            attachments.append((name, pdf, "application/pdf"))
+    except mailer.MailError as exc:
+        raise svc.BusinessError(exc.code, exc.message) from exc
+    log = EmailLog(document_id=doc.id, recipients=", ".join(to + cc), subject=data.subject,
+                   attachment=attachments[0][0] if attachments else "")
+    try:
+        mailer.send(cfg, to=to, cc=cc, subject=data.subject, body=data.body, attachments=attachments)
+    except mailer.MailError as exc:
+        log.status, log.error = "error", exc.message
+        db.add(log)
+        db.commit()
+        raise svc.BusinessError(exc.code, exc.message, params={"error": exc.message}) from exc
+    db.add(log)
+    if doc.type == "quote" and doc.status == "draft":
+        svc.run_action(db, request.app.state.edition, doc, "send", {}, request.app.state.modules)
+    db.commit()
+    return {"log": _dump_log(log), "document": dump_document(_get(db, doc.id))}
 
 
 @router.get("/dashboard")

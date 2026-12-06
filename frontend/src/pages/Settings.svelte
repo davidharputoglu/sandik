@@ -10,7 +10,7 @@
   import Icon from '../components/Icon.svelte'
 
   let { tab = 'company' } = $props()
-  const TABS = ['company', 'documents', 'numbering', 'vat', 'appearance', 'fields', 'modules', 'network', 'about']
+  const TABS = ['company', 'documents', 'numbering', 'vat', 'appearance', 'fields', 'email', 'modules', 'network', 'about']
   const FORMS = {
     company: [['name', 'text', 2], ['legal_form'], ['capital'], ['siren'], ['siret'], ['vat_number'], ['rcs'], ['ape'],
       ['address_line1', 'text', 2], ['address_line2', 'text', 2], ['postal_code'], ['city'], ['country'], ['email'], ['phone'],
@@ -135,6 +135,24 @@
       toast(t('common.saved'))
     } catch (err) { error = { text: errorText(err), details: [] } } finally { busy = false }
   }
+  // ---- e-mail (SMTP)
+  let testTo = $state(form.email?.from_email || '')
+  async function testEmail() {
+    error = null; busy = true
+    try {
+      await api.put('/api/settings/email', $state.snapshot(form.email))
+      await api.post('/api/system/email/test', { to: testTo })
+      toast(t('settings.email.test_ok', { to: testTo }))
+    } catch (err) { error = { text: errorText(err), details: err.params?.error ? [err.params.error] : [] } }
+    finally { busy = false }
+  }
+  function applyPreset(p) {
+    const presets = { gmail: ['smtp.gmail.com', 587, 'starttls'], outlook: ['smtp-mail.outlook.com', 587, 'starttls'],
+      ovh: ['ssl0.ovh.net', 465, 'ssl'], orange: ['smtp.orange.fr', 465, 'ssl'], free: ['smtp.free.fr', 465, 'ssl'],
+      brevo: ['smtp-relay.brevo.com', 587, 'starttls'] }
+    if (presets[p]) [form.email.smtp_host, form.email.smtp_port, form.email.smtp_security] = presets[p]
+  }
+
   function copy(text) { navigator.clipboard?.writeText(text); toast(t('settings.network.copied')) }
 
   onMount(() => { loadFields(); loadModules(); loadNetwork() })
@@ -354,6 +372,54 @@
           {:else}<div class="empty"><h3>{t('settings.modules.empty_title')}</h3>{t('settings.modules.empty_text')}</div>{/if}
         </section>
 
+      {:else if tab === 'email'}
+        <section class="card card-body stack">
+          <h2>{t('settings.email.server')}</h2>
+          <p class="muted">{t('settings.email.intro')}</p>
+          <div class="row wrap small">
+            <span class="muted">{t('settings.email.presets')}</span>
+            {#each ['gmail', 'outlook', 'ovh', 'orange', 'free', 'brevo'] as p}
+              <button class="btn sm" onclick={() => applyPreset(p)}>{p === 'ovh' ? 'OVH' : p[0].toUpperCase() + p.slice(1)}</button>
+            {/each}
+          </div>
+          <div class="grid-3">
+            <label class="field"><span>{t('settings.email.smtp_host')}</span><input class="input" bind:value={form.email.smtp_host} placeholder="smtp.exemple.fr" /></label>
+            <label class="field"><span>{t('settings.email.smtp_port')}</span><input class="input" type="number" bind:value={form.email.smtp_port} /></label>
+            <label class="field"><span>{t('settings.email.smtp_security')}</span>
+              <select class="input" bind:value={form.email.smtp_security}>
+                <option value="starttls">STARTTLS</option><option value="ssl">SSL/TLS</option><option value="none">{t('settings.email.security_none')}</option>
+              </select></label>
+            <label class="field"><span>{t('settings.email.smtp_user')}</span><input class="input" bind:value={form.email.smtp_user} autocomplete="off" /></label>
+            <label class="field"><span>{t('settings.email.smtp_password')}</span>
+              <input class="input" type="password" bind:value={form.email.smtp_password} autocomplete="new-password" />
+              <small class="hint">{t('settings.email.password_hint')}</small></label>
+            <span></span>
+            <label class="field"><span>{t('settings.email.from_name')}</span><input class="input" bind:value={form.email.from_name} placeholder={form.company.name} /></label>
+            <label class="field"><span>{t('settings.email.from_email')}</span><input class="input" type="email" bind:value={form.email.from_email} /></label>
+            <label class="field"><span>{t('settings.email.reply_to')}</span><input class="input" type="email" bind:value={form.email.reply_to} /></label>
+          </div>
+          <label class="check"><input type="checkbox" bind:checked={form.email.bcc_self} />{t('settings.email.bcc_self')}</label>
+          <div class="row wrap">
+            <input class="input test-to" type="email" bind:value={testTo} placeholder={t('settings.email.test_to')} />
+            <button class="btn" disabled={busy || !testTo} onclick={testEmail}><Icon name="send" size={16} />{t('settings.email.test')}</button>
+            <span class="grow"></span>
+            <button class="btn primary" disabled={busy} onclick={() => save(['email'])}>{t('common.save')}</button>
+          </div>
+        </section>
+        <section class="card card-body stack">
+          <h2>{t('settings.email.templates')}</h2>
+          <p class="muted small">{t('settings.email.templates_hint')}</p>
+          {#each ['quote', 'invoice', 'credit_note'] as k}
+            <div class="grid-2">
+              <label class="field span-2"><span>{t(`doc.types.${k}`)} — {t('settings.email.subject')}</span>
+                <input class="input" bind:value={form.email.templates[k].subject} placeholder={t(`email_default.${k}.subject`)} /></label>
+              <label class="field span-2"><span>{t('settings.email.body')}</span>
+                <textarea class="input" rows="5" bind:value={form.email.templates[k].body} placeholder={t(`email_default.${k}.body`)}></textarea></label>
+            </div>
+          {/each}
+          <div class="row"><span class="grow"></span><button class="btn primary" disabled={busy} onclick={() => save(['email'])}>{t('common.save')}</button></div>
+        </section>
+
       {:else if tab === 'network'}
         {#if !net}
           <div class="alert">{t('errors.admin_only')}</div>
@@ -486,6 +552,7 @@
   .url code { font-size: 14px; color: var(--primary-strong); word-break: break-all; }
   :global([data-mode='dark']) .url code { color: var(--primary); }
   .suffix { display: flex; align-items: center; gap: 6px; }
+  .test-to { max-width: 280px; }
   .suffix span { color: var(--muted); white-space: nowrap; font-family: ui-monospace, monospace; }
   .about dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; }
   .about dt { color: var(--muted); }

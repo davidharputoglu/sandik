@@ -151,6 +151,20 @@ class DocumentLine(Base):
     document: Mapped[Document] = relationship(back_populates="lines")
 
 
+class EmailLog(Base):
+    """Historique des envois d'un document par e-mail."""
+
+    __tablename__ = "email_log"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    recipients: Mapped[str] = mapped_column(String(1000))
+    subject: Mapped[str] = mapped_column(String(500), default="")
+    attachment: Mapped[str] = mapped_column(String(255), default="")
+    status: Mapped[str] = mapped_column(String(16), default="sent")  # sent | error
+    error: Mapped[str] = mapped_column(Text, default="")
+    sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class NumberSequence(Base):
     """Compteur de numérotation : continu, sans trou, par type et par période."""
 

@@ -30,6 +30,32 @@
   let picker = $state(false)
   let pickerQ = $state('')
   let issuing = $state(false)
+  let mailing = $state(null)
+  let mails = $state([])
+  async function loadMails() { if (doc?.id) mails = await api.get(`/api/documents/${doc.id}/emails`) }
+
+  function fill(text) {
+    const vars = { numero: doc.number || '', client: client?.name || '', objet: doc.title || '',
+      montant: money(doc.total_ttc), echeance: doc.due_date ? date(doc.due_date) : '', date: date(doc.issue_date),
+      entreprise: app.settings.company.name || '' }
+    return text.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m)
+  }
+  async function openMail() {
+    if (doc.editable && (dirty || !doc.id) && !(await save())) return
+    const tpl = app.settings.email?.templates?.[doc.type] || {}
+    mailing = { to: client?.email || '', cc: '', attach_pdf: true,
+      subject: fill(tpl.subject || t(`email_default.${doc.type}.subject`)),
+      body: fill(tpl.body || t(`email_default.${doc.type}.body`)) }
+  }
+  async function sendMail() {
+    error = null
+    try {
+      const res = await api.post(`/api/documents/${doc.id}/email`, { ...$state.snapshot(mailing), lang: i18n.lang })
+      doc = res.document; mailing = null
+      toast(t('doc.email.sent', { to: res.log.recipients }))
+      loadMails()
+    } catch (err) { mailing = null; showError(err); loadMails() }
+  }
   let issueDate = $state(today())
 
   const newLine = (kind = 'item') => ({
@@ -55,6 +81,7 @@
     ])
     doc = id ? await api.get(`/api/documents/${id}`) : blank(newType, route.query.client)
     app.currentDocType = doc.type
+    loadMails()
   })
 
   const ro = $derived(!doc?.editable)
@@ -146,7 +173,7 @@
 <div class="page">
   <div class="page-head">
     <a class="btn ghost icon" href={'#' + LIST[doc.type]} aria-label={t('common.back')}><Icon name="back" class="flip" /></a>
-    <div class="grow">
+    <div class="grow title-block">
       <div class="row"><h1>{heading}</h1>{#if doc.id}<StatusBadge {doc} />{/if}</div>
       {#if doc.title}<div class="sub">{doc.title}</div>{/if}
     </div>
@@ -154,6 +181,9 @@
       <a class="btn" href={`#/documents/${doc.id}/print`}><Icon name="print" />{t('doc.print')}</a>
       <a class="btn" href={`/api/documents/${doc.id}/pdf?lang=${i18n.lang}&download=1`} download
         title={isFacturx ? t('doc.facturx_hint') : ''}><Icon name="download" />{isFacturx ? t('doc.download_facturx') : t('doc.download_pdf')}</a>
+    {/if}
+    {#if doc.id || doc.editable}
+      <button class="btn" onclick={openMail}><Icon name="mail" />{t('doc.email.button')}</button>
     {/if}
     {#each (doc.actions || []).filter((a) => ACTION_UI[a]) as a}
       <button class="btn" class:primary={ACTION_UI[a].primary} onclick={() => act(a)}><Icon name={ACTION_UI[a].icon} size={16} />{t(`actions.${a}`)}</button>
@@ -211,6 +241,20 @@
         {#if doc.vat_exemption_text}<div class="muted small exempt">{doc.vat_exemption_text}</div>{/if}
       </section>
 
+
+      {#if mails.length}
+        <section class="card card-body stack small">
+          <strong>{t('doc.email.history')}</strong>
+          {#each mails as m}
+            <div class="mail-row">
+              <span class="badge {m.status === 'sent' ? 'success' : 'danger'}">{m.status === 'sent' ? t('doc.email.ok') : t('doc.email.failed')}</span>
+              <span class="muted">{new Date(m.sent_at).toLocaleString()}</span>
+              <div>{m.recipients}</div>
+              {#if m.error}<div class="muted">{m.error}</div>{/if}
+            </div>
+          {/each}
+        </section>
+      {/if}
 
       {#if doc.id && (doc.actions.includes('delete') || doc.integrity_hash)}
         <section class="card card-body stack small">
@@ -320,6 +364,25 @@
   </Modal>
 {/if}
 
+{#if mailing}
+  <Modal title={t('doc.email.title', { doc: heading })} onclose={() => (mailing = null)} width="640px">
+    {#if !app.settings.email?.smtp_host}
+      <div class="alert">{t('errors.email.not_configured')} <a href="#/parametres/email">{t('settings.tabs.email')}</a></div>
+    {/if}
+    <form class="stack" id="mail-form" onsubmit={(e) => { e.preventDefault(); sendMail() }}>
+      <label class="field"><span>{t('doc.email.to')}</span><input class="input" bind:value={mailing.to} required placeholder="client@exemple.fr" /></label>
+      <label class="field"><span>{t('doc.email.cc')}</span><input class="input" bind:value={mailing.cc} /></label>
+      <label class="field"><span>{t('settings.email.subject')}</span><input class="input" bind:value={mailing.subject} required /></label>
+      <label class="field"><span>{t('settings.email.body')}</span><textarea class="input" rows="9" bind:value={mailing.body}></textarea></label>
+      <label class="check"><input type="checkbox" bind:checked={mailing.attach_pdf} />{isFacturx ? t('doc.email.attach_facturx') : t('doc.email.attach_pdf')}</label>
+    </form>
+    {#snippet footer()}
+      <button class="btn" onclick={() => (mailing = null)}>{t('common.cancel')}</button>
+      <button class="btn primary" type="submit" form="mail-form"><Icon name="send" size={16} />{t('doc.email.send')}</button>
+    {/snippet}
+  </Modal>
+{/if}
+
 {#if issuing}
   <Modal title={t(`doc.issue_title.${doc.type}`)} onclose={() => (issuing = false)} width="480px">
     <div class="stack">
@@ -336,6 +399,9 @@
 
 <style>
   .block { margin-bottom: 16px; }
+  /* le titre garde sa ligne ; les boutons passent dessous quand la place manque */
+  .title-block { min-width: min(100%, 360px); }
+  .title-block h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
   .full { grid-column: 1 / -1; }
   .info { align-self: stretch; }
@@ -367,6 +433,9 @@
   .t-row.ttc { font-family: var(--font-head); font-size: 20px; font-weight: 700; padding-top: 10px; border-top: 1px solid var(--border); }
   .exempt { font-style: italic; }
   .hash { font-family: ui-monospace, monospace; font-size: 11px; word-break: break-all; }
+  .mail-row { display: grid; gap: 3px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .mail-row:first-of-type { border-top: 0; padding-top: 0; }
+  .mail-row .badge { justify-self: start; }
   .pick { display: grid; margin-top: 12px; max-height: 50vh; overflow-y: auto; }
   .pick-row { all: unset; display: flex; gap: 12px; align-items: center; padding: 10px 8px; border-radius: 8px; cursor: pointer; }
   .pick-row:hover { background: var(--surface-2); }

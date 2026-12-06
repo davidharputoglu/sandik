@@ -17,7 +17,11 @@ interface personnalisable (thèmes, champs, modules métiers).
 - Devis → facture en un clic ; factures et avoirs **figés à l'émission** (numéro définitif, empreinte d'intégrité chaînée).
 - Numérotation **continue et sans trou**, format personnalisable (`FAC-{YYYY}-{N:4}`…).
 - TVA par taux, autoliquidation, **franchise en base** (art. 293 B du CGI), TVA sur les débits.
-- Impression A4 / PDF avec toutes les mentions (pénalités de retard, indemnité de 40 €, assurance…).
+- PDF A4 avec toutes les mentions (pénalités de retard, indemnité de 40 €, assurance…), produit par le serveur.
+- **Factur-X** : factures et avoirs émis en PDF/A-3 avec données XML (profil EN 16931, réforme française de la
+  facture électronique : SIREN, cadre de facturation, TVA sur les débits, autoliquidation, franchise).
+- **Envoi par e-mail** depuis l'application (serveur SMTP de l'entreprise), PDF ou Factur-X joint, modèles
+  de messages personnalisables, historique des envois ; un devis envoyé passe automatiquement « Envoyé ».
 - Thèmes **Turquoise**, **Sombre**, **Noir** + éditeur de thèmes personnalisés ; densité d'affichage.
 - Langues : français, anglais, turc (arabe, espagnol, portugais, italien et langues turciques en cours).
 - **Modules** importables (BTP, commerce, services…) : voir le dépôt des modules.

@@ -57,7 +57,7 @@ def test_invoice_facturx(client):
                                               "lines": LINES, "vat_on_debits": True}).json()
     draft = client.get(f"/api/documents/{inv['id']}/pdf").content
     assert "BROUILLON" in text_of(draft)
-    assert b"factur-x.xml" not in draft  # un brouillon n'est pas une facture électronique
+    assert not any(facturx.get_xml_from_pdf(io.BytesIO(draft), check_xsd=False))  # brouillon : pas de Factur-X
 
     inv = client.post(f"/api/documents/{inv['id']}/actions/issue").json()
     r = client.get(f"/api/documents/{inv['id']}/pdf?download=1")

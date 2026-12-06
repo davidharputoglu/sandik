@@ -80,7 +80,7 @@ def _network_status(app) -> dict:
         "mdns_available": network.mdns_available(),
         "mdns_active": ann.active,
         "mdns_error": ann.error,
-        "duckdns_token": "•" * 8 if cfg.get("duckdns_token") else "",  # jamais renvoyé en clair
+        "duckdns_token": "••••••••" if cfg.get("duckdns_token") else "",  # jamais renvoyé en clair
         "dyndns_url": "(…)" if cfg.get("dyndns_url") else "",
         "dyndns_active": app.state.dyndns.active,
         "dyndns_last_result": app.state.dyndns.last_result,
@@ -138,6 +138,27 @@ def update_network(data: NetworkIn, request: Request, db: Session = Depends(get_
     apply_local_name(request.app)  # appliqué tout de suite, sans redémarrage
     apply_dyndns(request.app)
     return _network_status(request.app)
+
+
+class EmailTestIn(BaseModel):
+    to: str
+
+
+@router.post("/email/test")
+def email_test(data: EmailTestIn, request: Request, db: Session = Depends(get_db), _=Depends(require_admin)):
+    """Envoie un e-mail de test avec les réglages enregistrés (Paramètres → E-mail)."""
+    from ..services import mailer
+
+    cfg = get_setting(db, request.app.state.edition, "email")
+    name = request.app.state.edition.name
+    try:
+        mailer.send(cfg, to=mailer.parse_addresses(data.to), subject=f"{name} — e-mail de test / test email",
+                    body=f"Cet e-mail confirme que l'envoi depuis {name} fonctionne.\n"
+                         f"This email confirms that sending from {name} works.\n")
+    except mailer.MailError as exc:
+        raise HTTPException(status_code=422, detail={"code": exc.code, "message": exc.message, "details": [],
+                                                     "params": {"error": exc.message}}) from exc
+    return {"ok": True}
 
 
 class LocationIn(BaseModel):

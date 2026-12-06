@@ -220,7 +220,20 @@
     },
     "download_pdf": "PDF indir",
     "download_facturx": "Factur-X PDF",
-    "facturx_hint": "Factur-X biçiminde e-fatura (XML verili PDF/A-3, EN 16931 profili)."
+    "facturx_hint": "Factur-X biçiminde e-fatura (XML verili PDF/A-3, EN 16931 profili).",
+    "email": {
+      "button": "E-postayla gönder",
+      "title": "{doc} gönder",
+      "to": "Alıcı(lar)",
+      "cc": "Bilgi (isteğe bağlı)",
+      "send": "Gönder",
+      "attach_pdf": "PDF'yi ekle",
+      "attach_facturx": "E-faturayı ekle (Factur-X PDF)",
+      "sent": "E-posta {to} adresine gönderildi",
+      "history": "Gönderilen e-postalar",
+      "ok": "Gönderildi",
+      "failed": "Başarısız"
+    }
   },
   "actions": {
     "send": "Gönderildi olarak işaretle",
@@ -297,7 +310,8 @@
       "fields": "Özel alanlar",
       "modules": "Modüller",
       "about": "Hakkında",
-      "network": "Ağ"
+      "network": "Ağ",
+      "email": "E-posta"
     },
     "company": {
       "logo": "Şirket logosu",
@@ -464,6 +478,29 @@
       "custom_url": "Güncelleme adresi",
       "custom_hint": "Hizmetiniz tarafından verilir (deSEC, FreeDNS, dynv6…). Anahtarınızı içerir: burada bir daha gösterilmez.",
       "last_update": "Son güncelleme ({time}): {result}"
+    },
+    "email": {
+      "server": "Gönderim sunucusu (SMTP)",
+      "intro": "Teklif ve faturaları doğrudan uygulamadan göndermek için şirketinizin e-posta ayarları. E-posta sağlayıcınız bunları yardım sayfalarında (SMTP bölümü) belirtir.",
+      "presets": "Hazır ayarlar:",
+      "smtp_host": "SMTP sunucusu",
+      "smtp_port": "Port",
+      "smtp_security": "Güvenlik",
+      "security_none": "Yok (önerilmez)",
+      "smtp_user": "Kullanıcı adı",
+      "smtp_password": "Şifre",
+      "password_hint": "Gmail veya Outlook için “uygulama şifresi” kullanın. Bir daha gösterilmez.",
+      "from_name": "Gönderen adı",
+      "from_email": "Gönderen adresi",
+      "reply_to": "Yanıt adresi (isteğe bağlı)",
+      "bcc_self": "Her e-postanın bir kopyasını bana gönder",
+      "test": "Deneme e-postası gönder",
+      "test_to": "Deneme adresi",
+      "test_ok": "Deneme e-postası {to} adresine gönderildi",
+      "templates": "E-posta şablonları",
+      "templates_hint": "Varsayılan şablonu kullanmak için boş bırakın. Otomatik değiştirilen kodlar: {numero}, {client}, {objet}, {montant}, {echeance}, {date}, {entreprise}.",
+      "subject": "Konu",
+      "body": "Mesaj"
     }
   },
   "errors": {
@@ -515,6 +552,13 @@
       "doc": {
         "no_lines": "Belgede fiyatlandırılmış satır yok."
       }
+    },
+    "email": {
+      "not_configured": "E-posta gönderimi henüz ayarlanmadı.",
+      "bad_address": "Geçersiz e-posta adresi.",
+      "no_recipient": "En az bir alıcı girin.",
+      "auth_failed": "SMTP kullanıcı adı veya şifresi reddedildi.",
+      "failed": "E-posta gönderilemedi: {error}"
     }
   },
   "wizard": {
@@ -533,5 +577,19 @@
     "skip": "Atla",
     "restart_title": "Yeniden başlatma gerekli",
     "restart_text": "Yeni veri klasörü kaydedildi. Devam etmek için uygulamayı kapatıp yeniden açın."
+  },
+  "email_default": {
+    "quote": {
+      "subject": "Teklif {numero} — {entreprise}",
+      "body": "Merhaba,\n\n{objet} konulu {numero} numaralı teklifimizi ekte bulabilirsiniz; tutarı KDV dahil {montant}.\n\nHer türlü sorunuz için hizmetinizdeyiz.\n\nSaygılarımızla,\n{entreprise}"
+    },
+    "invoice": {
+      "subject": "Fatura {numero} — {entreprise}",
+      "body": "Merhaba,\n\nKDV dahil {montant} tutarındaki {numero} numaralı faturamızı ekte bulabilirsiniz; son ödeme tarihi {echeance}.\n\nGüveniniz için teşekkür ederiz.\n\nSaygılarımızla,\n{entreprise}"
+    },
+    "credit_note": {
+      "subject": "İade faturası {numero} — {entreprise}",
+      "body": "Merhaba,\n\nKDV dahil {montant} tutarındaki {numero} numaralı iade faturamızı ekte bulabilirsiniz.\n\nSaygılarımızla,\n{entreprise}"
+    }
   }
 }
