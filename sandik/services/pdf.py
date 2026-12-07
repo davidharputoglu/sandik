@@ -448,7 +448,7 @@ def render_pdf(doc: dict[str, Any], company: dict[str, Any], settings: dict[str,
     lines = doc.get("lines") or []
     has_disc = any(ln["kind"] == "item" and _dec(ln.get("discount_percent")) > 0 for ln in lines)
     cols = [t("print.description"), t("print.qty"), t("print.unit"), t("print.unit_price")]
-    widths = [None, 16 * mm, 18 * mm, 24 * mm]
+    widths = [None, 16 * mm, 20 * mm, 24 * mm]
     if has_disc:
         cols.append(t("print.discount"))
         widths.append(16 * mm)

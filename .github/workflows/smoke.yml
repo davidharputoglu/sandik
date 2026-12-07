@@ -1,0 +1,168 @@
+# Essais en conditions réelles des fichiers d'installation publiés (après chaque fabrication, ou à la demande) :
+# installation silencieuse Windows, paquets Linux (.deb, .rpm, .AppImage, .sh) en x86_64 et ARM64,
+# image Docker avec PostgreSQL, Raspberry Pi (armv7, émulé). Sur chaque installation : facture émise,
+# PDF en plusieurs langues, Factur-X validé (XSD EN 16931), e-mail réel reçu par Mailpit.
+name: Essais réels
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # lecture de la version brouillon (draft)
+  packages: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  windows:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.workflow_run.head_sha || github.sha }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install facturx pypdf
+      - name: Télécharger l'installateur
+        shell: bash
+        run: |
+          V=$(python -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          gh release download "v$V" -R "$GITHUB_REPOSITORY" -p "*windows-x64-setup.exe" -D dl
+      - name: Installation silencieuse
+        shell: pwsh
+        run: |
+          $exe = (Get-ChildItem dl\*.exe | Select-Object -First 1).FullName
+          Start-Process $exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', '/DIR=C:\sandik-essai', '/LOG=install.log' -Wait
+          if (-not (Test-Path C:\sandik-essai\sandik.exe)) { Get-Content install.log -Tail 50; exit 1 }
+          Get-ChildItem C:\sandik-essai | Select-Object -First 15
+      - name: Démarrage en mode serveur
+        shell: pwsh
+        run: Start-Process C:\sandik-essai\sandik.exe -ArgumentList '--server', '--port', '8461', '--data-dir', 'C:\sandik-donnees'
+      - name: Parcours complet
+        run: python packaging/smoke/e2e.py http://127.0.0.1:8461 --wait 240
+      - name: Désinstallation silencieuse
+        shell: pwsh
+        run: |
+          Stop-Process -Name sandik -Force -ErrorAction SilentlyContinue
+          Start-Sleep 3
+          Start-Process C:\sandik-essai\unins000.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+          Start-Sleep 3
+          if (Test-Path C:\sandik-essai\sandik.exe) { Write-Error "désinstallation incomplète"; exit 1 }
+          if (-not (Test-Path C:\sandik-donnees)) { Write-Error "les données doivent être conservées"; exit 1 }
+      - if: failure()
+        shell: pwsh
+        run: Get-ChildItem -Recurse C:\sandik-donnees -ErrorAction SilentlyContinue | Select-Object -First 40
+
+  linux:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { kind: deb, runner: ubuntu-latest, pattern: "*_amd64.deb" }
+          - { kind: deb, runner: ubuntu-24.04-arm, pattern: "*_arm64.deb" }
+          - { kind: rpm, runner: ubuntu-latest, pattern: "*.x86_64.rpm" }
+          - { kind: rpm, runner: ubuntu-24.04-arm, pattern: "*.aarch64.rpm" }
+          - { kind: appimage, runner: ubuntu-latest, pattern: "*-x86_64.AppImage" }
+          - { kind: sh, runner: ubuntu-latest, pattern: "*-linux.sh" }
+          - { kind: sh, runner: ubuntu-24.04-arm, pattern: "*-linux.sh" }
+    name: linux (${{ matrix.kind }}, ${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    services:
+      mailpit:
+        image: axllent/mailpit
+        ports: ["1025:1025", "8025:8025"]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.workflow_run.head_sha || github.sha }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install facturx pypdf
+      - name: Télécharger le fichier d'installation
+        run: |
+          V=$(python -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          gh release download "v$V" -R "$GITHUB_REPOSITORY" -p "${{ matrix.pattern }}" -D dl && ls -la dl
+      - name: Installer et démarrer (.deb)
+        if: matrix.kind == 'deb'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ./dl/*.deb
+          dpkg -L sandik | grep -E '^/usr/bin/sandik$'
+          nohup sandik --server --port 8461 --data-dir "$RUNNER_TEMP/donnees" > "$RUNNER_TEMP/sandik.log" 2>&1 &
+      - name: Installer et démarrer (.rpm, Fedora)
+        if: matrix.kind == 'rpm'
+        run: >
+          docker run -d --name essai --network host -v "$PWD/dl:/dl" fedora:41
+          bash -c "dnf install -y -q /dl/*.rpm && sandik --server --port 8461 --data-dir /tmp/donnees"
+      - name: Démarrer (.AppImage)
+        if: matrix.kind == 'appimage'
+        run: |
+          chmod +x dl/*.AppImage
+          nohup dl/*.AppImage --appimage-extract-and-run --server --port 8461 --data-dir "$RUNNER_TEMP/donnees" > "$RUNNER_TEMP/sandik.log" 2>&1 &
+      - name: Installer et démarrer (.sh)
+        if: matrix.kind == 'sh'
+        run: |
+          bash dl/*-linux.sh -- --yes --user --no-menu --prefix "$RUNNER_TEMP/app" --data-dir "$RUNNER_TEMP/donnees"
+          nohup "$RUNNER_TEMP/app/venv/bin/sandik" --server --port 8461 --data-dir "$RUNNER_TEMP/donnees" > "$RUNNER_TEMP/sandik.log" 2>&1 &
+      - name: Parcours complet (avec e-mail réel vers Mailpit)
+        run: python packaging/smoke/e2e.py http://127.0.0.1:8461 --wait 420 --mailpit http://127.0.0.1:8025 --smtp 127.0.0.1:1025
+      - name: Journal
+        if: failure()
+        run: cat "$RUNNER_TEMP/sandik.log" 2>/dev/null || docker logs essai 2>&1 | tail -80
+
+  docker:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "amd64 + PostgreSQL", runner: ubuntu-latest, platform: linux/amd64, db: postgres }
+          - { name: "arm64", runner: ubuntu-24.04-arm, platform: linux/arm64, db: sqlite }
+          - { name: "armv7 (Raspberry Pi, émulé)", runner: ubuntu-latest, platform: linux/arm/v7, db: sqlite }
+    name: docker (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.workflow_run.head_sha || github.sha }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install facturx pypdf
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ github.token }}" }
+      - if: matrix.platform == 'linux/arm/v7'
+        uses: docker/setup-qemu-action@v3
+      - name: Image
+        run: |
+          V=$(python -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:$V" >> "$GITHUB_ENV"
+      - name: Démarrer avec PostgreSQL et Mailpit (fichier compose publié)
+        if: matrix.db == 'postgres'
+        run: |
+          cat > essai.override.yml <<'YML'
+          services:
+            sandik:
+              image: ${IMAGE}
+            mailpit:
+              image: axllent/mailpit
+              ports: ["8025:8025"]
+          YML
+          PORT=8462 POSTGRES_PASSWORD=essai docker compose -f docker/docker-compose.yml -f essai.override.yml up -d
+      - name: Démarrer (SQLite)
+        if: matrix.db == 'sqlite'
+        run: docker run -d --name essai --platform ${{ matrix.platform }} -p 8462:8462 -e SANDIK_PORT=8462 -v essai:/data "$IMAGE"
+      - name: Parcours complet
+        run: |
+          if [ "${{ matrix.db }}" = postgres ]; then
+            python packaging/smoke/e2e.py http://127.0.0.1:8462 --wait 300 --mailpit http://127.0.0.1:8025 --smtp mailpit:1025
+            docker compose -f docker/docker-compose.yml -f essai.override.yml exec -T db psql -U sandik -d sandik -tAc "select count(*) from documents" | grep -qE '^[1-9]'
+            echo "✔ données enregistrées dans PostgreSQL"
+          else
+            python packaging/smoke/e2e.py http://127.0.0.1:8462 --wait 900
+          fi
+      - name: Journal
+        if: failure()
+        run: |
+          if docker ps -a --format '{{.Names}}' | grep -qx essai; then docker logs essai 2>&1 | tail -80
+          else docker compose -f docker/docker-compose.yml -f essai.override.yml logs --tail 80; fi
