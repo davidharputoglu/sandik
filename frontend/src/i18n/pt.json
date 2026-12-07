@@ -920,7 +920,8 @@
       "unreachable": "GitHub inacessível (ligação à Internet, ou falta o token de um repositório privado).",
       "checksum": "Ficheiro descarregado danificado: instalação cancelada.",
       "nothing": "Nenhuma atualização para instalar.",
-      "failed": "A atualização falhou."
+      "failed": "A atualização falhou.",
+      "no_release": "Ainda não há nenhuma versão publicada no GitHub (ou repositório privado sem token)."
     }
   }
 }

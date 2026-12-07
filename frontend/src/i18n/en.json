@@ -920,7 +920,8 @@
       "unreachable": "GitHub unreachable (Internet connection, or token missing for a private repository).",
       "checksum": "Corrupted download: installation cancelled.",
       "nothing": "No update to install.",
-      "failed": "The update failed."
+      "failed": "The update failed.",
+      "no_release": "No version published on GitHub yet (or private repository without a token)."
     }
   }
 }

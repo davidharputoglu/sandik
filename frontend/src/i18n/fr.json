@@ -920,7 +920,8 @@
       "unreachable": "GitHub injoignable (connexion Internet, ou jeton manquant pour un dépôt privé).",
       "checksum": "Fichier téléchargé corrompu : installation annulée.",
       "nothing": "Aucune mise à jour à installer.",
-      "failed": "La mise à jour a échoué."
+      "failed": "La mise à jour a échoué.",
+      "no_release": "Aucune version publiée pour l'instant sur GitHub (ou dépôt privé sans jeton)."
     }
   }
 }

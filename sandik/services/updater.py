@@ -28,6 +28,7 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -138,6 +139,11 @@ class Updater:
             return self.public()
         try:
             data = json.loads(self._get(API.format(repo=repo), cfg.get("token", "")))
+        except urllib.error.HTTPError as exc:
+            # 404 : aucune version publiée (ou dépôt privé sans jeton)
+            self.state.update(error="updates.no_release" if exc.code == 404 else f"updates.unreachable: {exc}",
+                              available=False)
+            return self.public()
         except Exception as exc:
             self.state.update(error=f"updates.unreachable: {exc}", available=False)
             return self.public()
