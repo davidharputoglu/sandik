@@ -1,0 +1,11 @@
+[module]
+id = "relances"
+name = "Relances des impayés"
+version = "1.0.0"
+description = "Factures en retard de paiement, relances par e-mail en trois niveaux (rappel, relance, mise en demeure), automatiques ou manuelles, avec historique."
+entry = "module:Relances"
+categories = ["general", "finance"]
+license = "AGPL-3.0-or-later"
+author = "David HARPUTOGLU"
+names = { en = "Payment reminders", tr = "Ödeme hatırlatmaları" }
+descriptions = { en = "Overdue invoices, three-level email reminders (reminder, follow-up, formal notice), automatic or manual, with history.", tr = "Vadesi geçmiş faturalar, üç aşamalı e-posta hatırlatmaları (hatırlatma, takip, ihtar), otomatik veya elle, geçmişiyle." }

@@ -766,7 +766,7 @@
   },
   "catalog": {
     "title": "Catalogue des modules",
-    "intro": "Modules gratuits publiés sur le dépôt GitHub sandik-modules : installation en un clic, puis redémarrage.",
+    "intro": "Modules gratuits publiés sur le dépôt GitHub de sandik (dossier modules) : installation en un clic, puis redémarrage.",
     "show": "Afficher le catalogue",
     "refresh": "Actualiser",
     "all": "Tous les métiers",

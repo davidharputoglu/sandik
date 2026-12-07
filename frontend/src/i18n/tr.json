@@ -766,7 +766,7 @@
   },
   "catalog": {
     "title": "Modül kataloğu",
-    "intro": "sandik-modules GitHub deposunda yayımlanan ücretsiz modüller: tek tıkla kurulum, ardından yeniden başlatma.",
+    "intro": "sandik GitHub deposunda (modules klasörü) yayımlanan ücretsiz modüller: tek tıkla kurulum, ardından yeniden başlatma.",
     "show": "Kataloğu göster",
     "refresh": "Yenile",
     "all": "Tüm meslekler",

@@ -1,0 +1,11 @@
+[module]
+id = "recurrence"
+name = "Factures récurrentes"
+version = "1.0.0"
+description = "Abonnements, contrats d'entretien, loyers : factures créées automatiquement chaque semaine, mois, trimestre ou année, émises et envoyées par e-mail si vous le souhaitez."
+entry = "module:Recurrence"
+categories = ["abonnements", "general", "services"]
+license = "AGPL-3.0-or-later"
+author = "David HARPUTOGLU"
+names = { en = "Recurring invoices", tr = "Tekrarlayan faturalar" }
+descriptions = { en = "Subscriptions, maintenance contracts, rents: invoices created automatically every week, month, quarter or year, issued and emailed if you wish.", tr = "Abonelikler, bakım sözleşmeleri, kiralar: her hafta, ay, çeyrek veya yıl otomatik oluşturulan, isterseniz kesilip e-postayla gönderilen faturalar." }

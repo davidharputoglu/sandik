@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later — Copyright (C) 2026 David HARPUTOGLU -->
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factures récurrentes</title>
+<link rel="stylesheet" href="/sdk/module.css">
+<script src="/sdk/module.js"></script>
+<style>.lines td { padding: 4px 6px; height: auto; } .lines input, .lines select { height: 32px; } .mod-dialog { width: min(860px, calc(100vw - 32px)); }</style>
+</head>
+<body>
+<div class="page stack">
+  <div class="mod-head"><div class="grow"><h1 data-t="title"></h1><p data-t="subtitle"></p></div>
+    <button class="btn primary" id="new" data-t="new"></button></div>
+  <section class="card"><div class="table-wrap"><table class="table">
+    <thead><tr><th data-t="name"></th><th data-t="client"></th><th data-t="frequency"></th><th data-t="next"></th><th data-t="mode"></th><th class="num" data-t="amount"></th><th></th></tr></thead>
+    <tbody id="list"></tbody></table></div></section>
+  <p class="muted small" data-t="help"></p>
+</div>
+<dialog class="mod-dialog" id="dlg">
+  <form method="dialog" id="form">
+    <h2 data-t="template"></h2>
+    <label class="field"><span data-t="copy_from"></span><select class="input" id="copy"></select></label>
+    <div class="grid-3">
+      <label class="field"><span data-t="name"></span><input class="input" name="name" required></label>
+      <label class="field"><span data-t="client"></span><select class="input" name="client_id" required></select></label>
+      <label class="field"><span data-t="doc_title"></span><input class="input" name="title"></label>
+      <label class="field"><span data-t="frequency"></span><select class="input" name="frequency">
+        <option value="weekly" data-t="weekly"></option><option value="monthly" data-t="monthly" selected></option><option value="quarterly" data-t="quarterly"></option>
+        <option value="semiannual" data-t="semiannual"></option><option value="yearly" data-t="yearly"></option></select></label>
+      <label class="field"><span data-t="next"></span><input class="input" type="date" name="next_date" required></label>
+      <label class="field"><span data-t="end"></span><input class="input" type="date" name="end_date"></label>
+      <label class="field span-2"><span data-t="mode"></span><select class="input" name="mode">
+        <option value="draft" data-t="m_draft"></option><option value="issue" data-t="m_issue"></option><option value="email" data-t="m_email"></option></select></label>
+      <div class="field"><span>&nbsp;</span><label class="check"><input type="checkbox" name="active" checked><span data-t="active"></span></label>
+        <label class="check"><input type="checkbox" name="period_label" checked><span data-t="period_label"></span></label></div>
+    </div>
+    <div class="table-wrap"><table class="table lines"><thead><tr><th data-t="label"></th><th class="num" data-t="qty"></th><th data-t="unit"></th><th class="num" data-t="price"></th><th data-t="vat"></th><th></th></tr></thead><tbody id="lines"></tbody></table></div>
+    <div class="row"><button type="button" class="btn sm" id="add-line" data-t="add_line"></button><span class="grow"></span></div>
+    <div class="actions"><button type="button" class="btn" id="cancel" data-t="cancel"></button><button class="btn primary" data-t="save"></button></div>
+  </form>
+</dialog>
+<script>
+const T = sandik.i18n({
+  fr: { title: 'Factures récurrentes', subtitle: 'Abonnements, contrats d’entretien, loyers : vos factures se créent toutes seules à chaque échéance.', new: 'Nouveau modèle',
+    name: 'Nom', client: 'Client', frequency: 'Fréquence', next: 'Prochaine échéance', end: 'Fin (facultatif)', mode: 'À l’échéance', amount: 'Montant HT',
+    template: 'Modèle de facture récurrente', copy_from: 'Reprendre les lignes d’une facture existante (facultatif)', none: '—', doc_title: 'Objet de la facture',
+    weekly: 'Chaque semaine', monthly: 'Chaque mois', quarterly: 'Chaque trimestre', semiannual: 'Chaque semestre', yearly: 'Chaque année',
+    m_draft: 'Créer une facture en brouillon (à vérifier et émettre)', m_issue: 'Créer et émettre la facture', m_email: 'Créer, émettre et envoyer la facture par e-mail au client',
+    active: 'Actif', period_label: 'Ajouter la période à l’objet (ex. « décembre 2026 »)', label: 'Désignation', qty: 'Qté', unit: 'Unité', price: 'Prix unitaire HT', vat: 'TVA %',
+    add_line: 'Ajouter une ligne', save: 'Enregistrer', cancel: 'Annuler', edit: 'Modifier', delete: 'Supprimer', run: 'Générer maintenant', inactive: 'arrêté',
+    saved: 'Modèle enregistré', created: '{n} facture(s) créée(s)', confirm_delete: 'Supprimer ce modèle ? Les factures déjà créées sont conservées.', empty: 'Aucun modèle pour le moment.',
+    help: 'Les factures échues sont créées automatiquement toutes les heures, tant que l’application est en marche (sinon, au prochain démarrage). Les factures émises restent soumises aux règles habituelles : numérotation continue, pas de modification.' },
+  en: { title: 'Recurring invoices', subtitle: 'Subscriptions, maintenance contracts, rents: your invoices are created automatically at each due date.', new: 'New template',
+    name: 'Name', client: 'Client', frequency: 'Frequency', next: 'Next due date', end: 'End (optional)', mode: 'At due date', amount: 'Amount excl. VAT',
+    template: 'Recurring invoice template', copy_from: 'Copy the lines of an existing invoice (optional)', none: '—', doc_title: 'Invoice subject',
+    weekly: 'Every week', monthly: 'Every month', quarterly: 'Every quarter', semiannual: 'Every six months', yearly: 'Every year',
+    m_draft: 'Create a draft invoice (to check and issue)', m_issue: 'Create and issue the invoice', m_email: 'Create, issue and email the invoice to the client',
+    active: 'Active', period_label: 'Add the period to the subject (e.g. “December 2026”)', label: 'Description', qty: 'Qty', unit: 'Unit', price: 'Unit price excl. VAT', vat: 'VAT %',
+    add_line: 'Add a line', save: 'Save', cancel: 'Cancel', edit: 'Edit', delete: 'Delete', run: 'Generate now', inactive: 'stopped',
+    saved: 'Template saved', created: '{n} invoice(s) created', confirm_delete: 'Delete this template? Invoices already created are kept.', empty: 'No template yet.',
+    help: 'Due invoices are created automatically every hour while the application is running (otherwise at next start). Issued invoices follow the usual rules: continuous numbering, no changes.' },
+  tr: { title: 'Tekrarlayan faturalar', subtitle: 'Abonelikler, bakım sözleşmeleri, kiralar: faturalarınız her vadede kendiliğinden oluşturulur.', new: 'Yeni şablon',
+    name: 'Ad', client: 'Müşteri', frequency: 'Sıklık', next: 'Sonraki vade', end: 'Bitiş (isteğe bağlı)', mode: 'Vadede', amount: 'Tutar (KDV hariç)',
+    template: 'Tekrarlayan fatura şablonu', copy_from: 'Mevcut bir faturanın satırlarını kopyala (isteğe bağlı)', none: '—', doc_title: 'Fatura konusu',
+    weekly: 'Her hafta', monthly: 'Her ay', quarterly: 'Her çeyrek', semiannual: 'Her altı ay', yearly: 'Her yıl',
+    m_draft: 'Taslak fatura oluştur (kontrol edip kesmek için)', m_issue: 'Faturayı oluştur ve kes', m_email: 'Faturayı oluştur, kes ve müşteriye e-postayla gönder',
+    active: 'Etkin', period_label: 'Dönemi konuya ekle (ör. “Aralık 2026”)', label: 'Açıklama', qty: 'Mik.', unit: 'Birim', price: 'Birim fiyat (KDV hariç)', vat: 'KDV %',
+    add_line: 'Satır ekle', save: 'Kaydet', cancel: 'İptal', edit: 'Düzenle', delete: 'Sil', run: 'Şimdi oluştur', inactive: 'durduruldu',
+    saved: 'Şablon kaydedildi', created: '{n} fatura oluşturuldu', confirm_delete: 'Bu şablon silinsin mi? Oluşturulmuş faturalar korunur.', empty: 'Henüz şablon yok.',
+    help: 'Vadesi gelen faturalar, uygulama çalıştığı sürece her saat otomatik oluşturulur (aksi halde bir sonraki açılışta). Kesilen faturalar olağan kurallara tabidir: kesintisiz numaralandırma, değişiklik yok.' },
+})
+const $ = (s) => document.querySelector(s)
+const esc = sandik.escape
+const api = (p) => sandik.moduleApi(p)
+document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t) })
+document.title = T('title')
+let templates = []
+let editing = null
+function fail (err) { sandik.toast(sandik.errorText(err), 'error') }
+async function load () {
+  templates = await sandik.get(api('/templates'))
+  $('#list').innerHTML = templates.length ? templates.map((t) => `<tr>
+    <td><strong>${esc(t.name)}</strong>${t.active ? '' : ` <span class="badge">${T('inactive')}</span>`}</td><td>${esc(t.client_name)}</td><td>${T(t.frequency)}</td>
+    <td>${sandik.date(t.next_date)}</td><td class="small">${T('m_' + t.mode)}</td><td class="num">${sandik.money(t.total_ht)}</td>
+    <td class="num"><button class="btn sm" data-run="${t.id}">${T('run')}</button> <button class="btn sm ghost" data-edit="${t.id}">${T('edit')}</button> <button class="btn sm ghost danger" data-del="${t.id}">✕</button></td></tr>`).join('')
+    : `<tr><td colspan="7" class="empty">${T('empty')}</td></tr>`
+}
+function lineRow (l = { label: '', quantity: '1', unit: 'u', unit_price: '0', vat_rate: '20' }) {
+  const tr = document.createElement('tr')
+  tr.innerHTML = `<td><input class="input" data-k="label" value="${esc(l.label)}" required></td><td><input class="input num" data-k="quantity" type="number" step="0.001" value="${esc(l.quantity)}" style="width:80px"></td>
+    <td><input class="input" data-k="unit" value="${esc(l.unit)}" style="width:70px"></td><td><input class="input num" data-k="unit_price" type="number" step="0.01" value="${esc(l.unit_price)}"></td>
+    <td><select class="input" data-k="vat_rate">${['20', '10', '5.5', '2.1', '0'].map((v) => `<option ${Number(v) === Number(l.vat_rate) ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
+    <td><button type="button" class="btn sm ghost danger" data-rm>✕</button></td>`
+  $('#lines').appendChild(tr)
+}
+async function open (t) {
+  editing = t || null
+  const ch = await sandik.get(api('/choices'))
+  const f = $('#form'); f.reset()
+  f.client_id.innerHTML = ch.clients.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')
+  $('#copy').innerHTML = `<option value="">${T('none')}</option>` + ch.invoices.map((d) => `<option value="${d.id}">${esc(d.number || '—')} · ${esc(d.client)} · ${esc(d.title || '')}</option>`).join('')
+  $('#lines').innerHTML = ''
+  if (t) {
+    for (const k of ['name', 'title', 'frequency', 'next_date', 'mode']) f[k].value = t[k] || ''
+    f.client_id.value = t.client_id; f.end_date.value = t.end_date || ''; f.active.checked = t.active; f.period_label.checked = t.period_label !== false
+    t.lines.forEach(lineRow)
+  } else {
+    f.next_date.value = sandik.today(); lineRow()
+  }
+  $('#dlg').showModal()
+}
+$('#copy').onchange = async (e) => {
+  if (!e.target.value) return
+  const d = await sandik.get(api(`/from-invoice/${e.target.value}`))
+  const f = $('#form'); f.client_id.value = d.client_id; if (!f.title.value) f.title.value = d.title
+  $('#lines').innerHTML = ''; d.lines.filter((l) => l.kind === 'item').forEach(lineRow)
+}
+$('#new').onclick = () => open(null).catch(fail)
+$('#add-line').onclick = () => lineRow()
+$('#lines').onclick = (e) => { if (e.target.dataset.rm !== undefined) e.target.closest('tr').remove() }
+$('#cancel').onclick = () => $('#dlg').close()
+$('#list').onclick = async (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  try {
+    if (b.dataset.edit) await open(templates.find((t) => t.id === Number(b.dataset.edit)))
+    if (b.dataset.del && confirm(T('confirm_delete'))) { await sandik.del(api(`/templates/${b.dataset.del}`)); load() }
+    if (b.dataset.run) { const r = await sandik.post(api(`/templates/${b.dataset.run}/run`)); sandik.toast(T('created', { n: r.created.length })); load() }
+  } catch (err) { fail(err) }
+}
+$('#form').addEventListener('submit', async (e) => {
+  e.preventDefault()
+  const f = e.target
+  const lines = [...$('#lines').children].map((tr) => Object.fromEntries([...tr.querySelectorAll('[data-k]')].map((i) => [i.dataset.k, i.value])))
+  const body = { name: f.name.value, client_id: Number(f.client_id.value), title: f.title.value, frequency: f.frequency.value, next_date: f.next_date.value,
+    end_date: f.end_date.value || null, mode: f.mode.value, active: f.active.checked, period_label: f.period_label.checked, lines }
+  try {
+    if (editing) await sandik.put(api(`/templates/${editing.id}`), body); else await sandik.post(api('/templates'), body)
+    $('#dlg').close(); sandik.toast(T('saved')); load()
+  } catch (err) { fail(err) }
+})
+load().catch(fail)
+</script>
+</body>
+</html>

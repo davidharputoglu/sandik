@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later — Copyright (C) 2026 David HARPUTOGLU -->
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi du temps</title>
+<link rel="stylesheet" href="/sdk/module.css">
+<script src="/sdk/module.js"></script>
+<style>.hidden { display: none !important; } td input[type=checkbox] { width: 16px; height: 16px; }</style>
+</head>
+<body>
+<div class="page stack">
+  <div class="mod-head"><div class="grow"><h1 data-t="title"></h1><p data-t="subtitle"></p></div></div>
+  <div class="mod-grid">
+    <div class="card mod-stat"><span class="muted small" data-t="to_bill"></span><strong id="s-hours"></strong></div>
+    <div class="card mod-stat"><span class="muted small" data-t="to_bill_amount"></span><strong id="s-amount"></strong></div>
+    <div class="card mod-stat"><span class="muted small" data-t="this_month"></span><strong id="s-month"></strong></div>
+  </div>
+  <form class="card card-body stack" id="add">
+    <h2 data-t="new_entry"></h2>
+    <div class="grid-3">
+      <label class="field"><span data-t="date"></span><input class="input" type="date" name="date" required></label>
+      <label class="field"><span data-t="client"></span><select class="input" name="client_id" required></select></label>
+      <label class="field"><span data-t="project"></span><input class="input" name="project" list="projects"></label>
+      <label class="field span-2"><span data-t="description"></span><input class="input" name="description" required></label>
+      <label class="field"><span data-t="hours"></span><input class="input num" type="number" name="hours" step="0.25" min="0.25" max="24" required></label>
+      <label class="field"><span data-t="rate"></span><input class="input num" type="number" name="rate" step="0.01" min="0" required></label>
+      <label class="field"><span data-t="vat"></span><select class="input" name="vat_rate"><option>20</option><option>10</option><option>5.5</option><option>0</option></select></label>
+      <div class="field"><span>&nbsp;</span><button class="btn primary" data-t="add"></button></div>
+    </div>
+    <datalist id="projects"></datalist>
+  </form>
+  <section class="card">
+    <div class="card-head row wrap">
+      <select class="input" id="f-client" style="width:auto"></select>
+      <label class="check"><input type="checkbox" id="f-unbilled" checked><span data-t="only_unbilled"></span></label>
+      <span class="grow"></span>
+      <label class="check"><input type="checkbox" id="group"><span data-t="group"></span></label>
+      <button class="btn primary" id="bill" data-t="bill"></button>
+    </div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th></th><th data-t="date"></th><th data-t="client"></th><th data-t="description"></th><th class="num" data-t="hours"></th><th class="num" data-t="amount"></th><th data-t="status"></th><th></th></tr></thead>
+      <tbody id="list"></tbody></table></div>
+  </section>
+</div>
+<script>
+const T = sandik.i18n({
+  fr: { title: 'Suivi du temps', subtitle: 'Notez vos heures par client, puis facturez-les en un clic.', to_bill: 'Heures à facturer', to_bill_amount: 'Montant à facturer (HT)',
+    this_month: 'Heures ce mois-ci', new_entry: 'Nouvelle saisie', date: 'Date', client: 'Client', project: 'Projet (facultatif)', description: 'Travail effectué',
+    hours: 'Heures', rate: 'Taux horaire HT', vat: 'TVA %', add: 'Ajouter', all_clients: 'Tous les clients', only_unbilled: 'Non facturé seulement',
+    group: 'Regrouper par projet', bill: 'Facturer la sélection', amount: 'Montant HT', status: 'État', billed: 'Facturé {n}', unbilled: 'À facturer',
+    empty: 'Aucune saisie.', select: 'Cochez les temps à facturer (un seul client).', created: 'Facture brouillon créée', added: 'Temps ajouté', confirm_delete: 'Supprimer cette saisie ?' },
+  en: { title: 'Time tracking', subtitle: 'Record your hours per client, then invoice them in one click.', to_bill: 'Hours to invoice', to_bill_amount: 'Amount to invoice (excl. VAT)',
+    this_month: 'Hours this month', new_entry: 'New entry', date: 'Date', client: 'Client', project: 'Project (optional)', description: 'Work done',
+    hours: 'Hours', rate: 'Hourly rate excl. VAT', vat: 'VAT %', add: 'Add', all_clients: 'All clients', only_unbilled: 'Unbilled only',
+    group: 'Group by project', bill: 'Invoice selection', amount: 'Amount excl. VAT', status: 'Status', billed: 'Invoiced {n}', unbilled: 'To invoice',
+    empty: 'No entries.', select: 'Tick the entries to invoice (one client).', created: 'Draft invoice created', added: 'Time added', confirm_delete: 'Delete this entry?' },
+  tr: { title: 'Zaman takibi', subtitle: 'Saatlerinizi müşteri bazında kaydedin, ardından tek tıkla faturalayın.', to_bill: 'Faturalanacak saat', to_bill_amount: 'Faturalanacak tutar (KDV hariç)',
+    this_month: 'Bu ayki saatler', new_entry: 'Yeni kayıt', date: 'Tarih', client: 'Müşteri', project: 'Proje (isteğe bağlı)', description: 'Yapılan iş',
+    hours: 'Saat', rate: 'Saatlik ücret (KDV hariç)', vat: 'KDV %', add: 'Ekle', all_clients: 'Tüm müşteriler', only_unbilled: 'Yalnızca faturalanmamış',
+    group: 'Projeye göre grupla', bill: 'Seçimi faturala', amount: 'Tutar (KDV hariç)', status: 'Durum', billed: 'Faturalandı {n}', unbilled: 'Faturalanacak',
+    empty: 'Kayıt yok.', select: 'Faturalanacak kayıtları işaretleyin (tek müşteri).', created: 'Taslak fatura oluşturuldu', added: 'Süre eklendi', confirm_delete: 'Bu kayıt silinsin mi?' },
+})
+const $ = (s) => document.querySelector(s)
+const esc = sandik.escape
+const api = (p) => sandik.moduleApi(p)
+document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t) })
+document.title = T('title')
+let entries = []
+function fail (err) { sandik.toast(sandik.errorText(err), 'error') }
+
+async function init () {
+  const clients = await sandik.get(api('/clients'))
+  const opts = clients.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')
+  $('#add').client_id.innerHTML = opts
+  $('#f-client').innerHTML = `<option value="">${T('all_clients')}</option>` + opts
+  $('#add').date.value = sandik.today()
+  try { $('#add').rate.value = localStorage.getItem('temps.rate') || '' } catch {}
+  await load()
+}
+async function load () {
+  entries = await sandik.get(api('/entries'))
+  const open = entries.filter((e) => !e.invoice_id)
+  $('#s-hours').textContent = sandik.number(open.reduce((s, e) => s + Number(e.hours), 0)) + ' h'
+  $('#s-amount').textContent = sandik.money(open.reduce((s, e) => s + Number(e.amount), 0))
+  const month = sandik.today().slice(0, 7)
+  $('#s-month').textContent = sandik.number(entries.filter((e) => e.date.startsWith(month)).reduce((s, e) => s + Number(e.hours), 0)) + ' h'
+  $('#projects').innerHTML = [...new Set(entries.map((e) => e.project).filter(Boolean))].map((p) => `<option value="${esc(p)}">`).join('')
+  render()
+}
+function render () {
+  const c = $('#f-client').value
+  const rows = entries.filter((e) => (!c || String(e.client_id) === c) && (!$('#f-unbilled').checked || !e.invoice_id))
+  $('#list').innerHTML = rows.length ? rows.map((e) => `<tr>
+    <td>${e.invoice_id ? '' : `<input type="checkbox" data-sel="${e.id}">`}</td><td>${sandik.date(e.date)}</td><td>${esc(e.client_name)}</td>
+    <td>${esc(e.description)}${e.project ? ` <span class="badge">${esc(e.project)}</span>` : ''}</td><td class="num">${sandik.number(e.hours)}</td>
+    <td class="num">${sandik.money(e.amount)}</td>
+    <td>${e.invoice_id ? `<a href="#" data-doc="${e.invoice_id}" class="badge success">${T('billed', { n: esc(e.invoice_number || '') })}</a>` : `<span class="badge info">${T('unbilled')}</span>`}</td>
+    <td class="num">${e.invoice_id ? '' : `<button class="btn sm ghost danger" data-del="${e.id}">✕</button>`}</td></tr>`).join('')
+    : `<tr><td colspan="8" class="empty">${T('empty')}</td></tr>`
+}
+$('#f-client').onchange = render
+$('#f-unbilled').onchange = render
+$('#list').addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-del],[data-doc]'); if (!t) return
+  e.preventDefault()
+  if (t.dataset.doc) return sandik.openDocument(t.dataset.doc)
+  if (confirm(T('confirm_delete'))) { try { await sandik.del(api(`/entries/${t.dataset.del}`)); load() } catch (err) { fail(err) } }
+})
+$('#add').addEventListener('submit', async (e) => {
+  e.preventDefault()
+  const f = e.target
+  const body = Object.fromEntries(new FormData(f))
+  body.client_id = Number(body.client_id)
+  try {
+    await sandik.post(api('/entries'), body)
+    try { localStorage.setItem('temps.rate', body.rate) } catch {}
+    f.description.value = ''; f.hours.value = ''
+    sandik.toast(T('added')); load()
+  } catch (err) { fail(err) }
+})
+$('#bill').onclick = async () => {
+  const ids = [...document.querySelectorAll('[data-sel]:checked')].map((i) => Number(i.dataset.sel))
+  if (!ids.length) return sandik.toast(T('select'), 'error')
+  try {
+    const r = await sandik.post(api('/invoice'), { entry_ids: ids, group: $('#group').checked })
+    sandik.toast(T('created')); sandik.openDocument(r.invoice_id)
+  } catch (err) { fail(err) }
+}
+init().catch(fail)
+</script>
+</body>
+</html>

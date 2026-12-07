@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later — Copyright (C) 2026 David HARPUTOGLU -->
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock</title>
+<link rel="stylesheet" href="/sdk/module.css">
+<script src="/sdk/module.js"></script>
+<style>.hidden { display: none !important; } .low td { background: color-mix(in srgb, var(--warning) 10%, transparent); }</style>
+</head>
+<body>
+<div class="page stack">
+  <div class="mod-head"><div class="grow"><h1 data-t="title"></h1><p data-t="subtitle"></p></div></div>
+  <div class="mod-grid">
+    <div class="card mod-stat"><span class="muted small" data-t="tracked"></span><strong id="s-count"></strong></div>
+    <div class="card mod-stat"><span class="muted small" data-t="value"></span><strong id="s-value"></strong></div>
+    <div class="card mod-stat"><span class="muted small" data-t="alerts"></span><strong id="s-low"></strong></div>
+  </div>
+  <nav class="mod-tabs" id="tabs"></nav>
+  <section id="tab-articles" class="card">
+    <div class="card-head row wrap"><input class="input" id="q" style="max-width:280px"><label class="check"><input type="checkbox" id="only"><span data-t="only_tracked"></span></label></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th data-t="article"></th><th data-t="location"></th><th class="num" data-t="quantity"></th><th class="num" data-t="min"></th><th class="num" data-t="value"></th><th></th></tr></thead>
+      <tbody id="list"></tbody></table></div>
+  </section>
+  <section id="tab-moves" class="card hidden">
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th data-t="date"></th><th data-t="article"></th><th class="num" data-t="delta"></th><th class="num" data-t="after"></th><th data-t="reason"></th></tr></thead>
+      <tbody id="moves"></tbody></table></div>
+  </section>
+</div>
+<dialog class="mod-dialog" id="dlg">
+  <form method="dialog" id="form">
+    <h2 id="dlg-title"></h2>
+    <div class="grid-2">
+      <label class="field"><span data-t="operation"></span><select class="input" name="kind">
+        <option value="in" data-t="in"></option><option value="out" data-t="out"></option><option value="count" data-t="count"></option></select></label>
+      <label class="field"><span data-t="quantity"></span><input class="input num" type="number" step="0.001" name="quantity" required></label>
+      <label class="field span-2"><span data-t="reason"></span><input class="input" name="reason"></label>
+      <label class="field"><span data-t="min"></span><input class="input num" type="number" step="0.001" min="0" name="min_qty"></label>
+      <label class="field"><span data-t="location"></span><input class="input" name="location"></label>
+    </div>
+    <div class="actions"><button type="button" class="btn" id="cancel" data-t="cancel"></button><button class="btn primary" data-t="save"></button></div>
+  </form>
+</dialog>
+<script>
+const T = sandik.i18n({
+  fr: { title: 'Stock', subtitle: 'Quantités en stock, entrées, sorties et inventaires. Les factures émises sortent automatiquement les quantités vendues ; les avoirs les remettent en stock.',
+    tracked: 'Articles suivis', value: 'Valeur du stock (prix de vente HT)', alerts: 'Sous le seuil', t_articles: 'Articles', t_moves: 'Mouvements', search: 'Rechercher…',
+    only_tracked: 'Articles suivis seulement', article: 'Article', location: 'Emplacement', quantity: 'Quantité', min: 'Seuil d’alerte', manage: 'Gérer', start: 'Suivre le stock',
+    date: 'Date', delta: 'Mouvement', after: 'Stock après', reason: 'Motif', operation: 'Opération', in: 'Entrée (réception, achat)', out: 'Sortie (casse, usage interne)',
+    count: 'Inventaire (quantité constatée)', save: 'Enregistrer', cancel: 'Annuler', saved: 'Stock mis à jour', empty: 'Aucun article. Créez vos articles dans Catalogue.', low: 'à réapprovisionner' },
+  en: { title: 'Stock', subtitle: 'Stock quantities, receipts, issues and stocktaking. Issued invoices automatically remove the quantities sold; credit notes put them back.',
+    tracked: 'Tracked items', value: 'Stock value (sale price excl. VAT)', alerts: 'Below threshold', t_articles: 'Items', t_moves: 'Movements', search: 'Search…',
+    only_tracked: 'Tracked items only', article: 'Item', location: 'Location', quantity: 'Quantity', min: 'Alert threshold', manage: 'Manage', start: 'Track stock',
+    date: 'Date', delta: 'Movement', after: 'Stock after', reason: 'Reason', operation: 'Operation', in: 'Receipt (delivery, purchase)', out: 'Issue (breakage, internal use)',
+    count: 'Stocktaking (counted quantity)', save: 'Save', cancel: 'Cancel', saved: 'Stock updated', empty: 'No items. Create your items in Catalogue.', low: 'to restock' },
+  tr: { title: 'Stok', subtitle: 'Stok miktarları, girişler, çıkışlar ve sayımlar. Kesilen faturalar satılan miktarları otomatik düşer; iade faturaları stoka geri ekler.',
+    tracked: 'Takip edilen ürünler', value: 'Stok değeri (KDV hariç satış fiyatı)', alerts: 'Eşiğin altında', t_articles: 'Ürünler', t_moves: 'Hareketler', search: 'Ara…',
+    only_tracked: 'Yalnızca takip edilenler', article: 'Ürün', location: 'Konum', quantity: 'Miktar', min: 'Uyarı eşiği', manage: 'Yönet', start: 'Stoku takip et',
+    date: 'Tarih', delta: 'Hareket', after: 'Sonraki stok', reason: 'Neden', operation: 'İşlem', in: 'Giriş (teslimat, alım)', out: 'Çıkış (kırılma, iç kullanım)',
+    count: 'Sayım (sayılan miktar)', save: 'Kaydet', cancel: 'İptal', saved: 'Stok güncellendi', empty: 'Ürün yok. Ürünlerinizi Katalog bölümünde oluşturun.', low: 'yeniden sipariş' },
+})
+const $ = (s) => document.querySelector(s)
+const esc = sandik.escape
+const api = (p) => sandik.moduleApi(p)
+document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t) })
+$('#q').placeholder = T('search')
+document.title = T('title')
+let items = []
+let current = null
+function fail (err) { sandik.toast(sandik.errorText(err), 'error') }
+function tab (name) {
+  ;['articles', 'moves'].forEach((t) => $(`#tab-${t}`).classList.toggle('hidden', t !== name))
+  $('#tabs').innerHTML = ['articles', 'moves'].map((t) => `<button class="${t === name ? 'on' : ''}" data-tab="${t}">${T('t_' + t)}</button>`).join('')
+  if (name === 'moves') loadMoves()
+}
+$('#tabs').onclick = (e) => { if (e.target.dataset.tab) tab(e.target.dataset.tab) }
+async function load () {
+  items = await sandik.get(api('/articles'))
+  const tr = items.filter((a) => a.tracked)
+  $('#s-count').textContent = tr.length
+  $('#s-value').textContent = sandik.money(tr.reduce((s, a) => s + Number(a.value), 0))
+  $('#s-low').textContent = tr.filter((a) => a.low).length
+  render()
+}
+function render () {
+  const q = $('#q').value.toLowerCase()
+  const rows = items.filter((a) => (!$('#only').checked || a.tracked) && (!q || (a.label + ' ' + a.reference).toLowerCase().includes(q)))
+  $('#list').innerHTML = rows.length ? rows.map((a) => `<tr class="${a.low ? 'low' : ''}">
+    <td><strong>${esc(a.label)}</strong> <span class="muted small">${esc(a.reference)}</span>${a.low ? ` <span class="badge warning">${T('low')}</span>` : ''}</td>
+    <td>${esc(a.location)}</td><td class="num">${a.tracked ? sandik.number(a.quantity, 3) + ' ' + esc(a.unit) : '—'}</td>
+    <td class="num">${a.tracked ? sandik.number(a.min_qty, 3) : ''}</td><td class="num">${a.tracked ? sandik.money(a.value) : ''}</td>
+    <td class="num"><button class="btn sm ${a.tracked ? '' : 'primary'}" data-id="${a.id}">${a.tracked ? T('manage') : T('start')}</button></td></tr>`).join('')
+    : `<tr><td colspan="6" class="empty">${T('empty')}</td></tr>`
+}
+$('#q').oninput = render
+$('#only').onchange = render
+$('#list').onclick = (e) => {
+  const id = Number(e.target.dataset.id); if (!id) return
+  current = items.find((a) => a.id === id)
+  const f = $('#form'); f.reset()
+  $('#dlg-title').textContent = current.label
+  f.kind.value = current.tracked ? 'in' : 'count'
+  f.min_qty.value = current.min_qty; f.location.value = current.location
+  $('#dlg').showModal()
+}
+$('#cancel').onclick = () => $('#dlg').close()
+$('#form').addEventListener('submit', async (e) => {
+  e.preventDefault()
+  const f = e.target
+  try {
+    await sandik.put(api(`/articles/${current.id}`), { min_qty: f.min_qty.value || '0', location: f.location.value })
+    if (f.quantity.value !== '') await sandik.post(api('/moves'), { article_id: current.id, kind: f.kind.value, quantity: f.quantity.value, reason: f.reason.value })
+    $('#dlg').close(); sandik.toast(T('saved')); load()
+  } catch (err) { fail(err) }
+})
+async function loadMoves () {
+  const moves = await sandik.get(api('/moves'))
+  $('#moves').innerHTML = moves.map((m) => `<tr><td>${sandik.date(m.date)}</td><td>${esc(m.article)}</td>
+    <td class="num">${Number(m.delta) > 0 ? '+' : ''}${sandik.number(m.delta, 3)}</td><td class="num">${sandik.number(m.after, 3)}</td><td>${esc(m.reason)}</td></tr>`).join('')
+}
+tab('articles')
+load().catch(fail)
+</script>
+</body>
+</html>

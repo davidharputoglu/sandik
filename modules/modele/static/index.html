@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later — Copyright (C) 2026 David HARPUTOGLU -->
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module modèle</title>
+<link rel="stylesheet" href="/sdk/module.css">
+<script src="/sdk/module.js"></script>
+</head>
+<body>
+<div class="page stack">
+  <div class="mod-head"><div class="grow"><h1 data-t="title"></h1><p id="infos"></p></div></div>
+  <form class="card card-body row" id="form"><input class="input grow" name="text" required><button class="btn primary" data-t="add"></button></form>
+  <ul class="card card-body" id="notes"></ul>
+</div>
+<script>
+// Textes traduits : la langue suit celle de l'application (fr, en, tr…, repli sur l'anglais).
+const T = sandik.i18n({ fr: { title: 'Module modèle', add: 'Ajouter', edition: 'Édition : {name}' },
+  en: { title: 'Template module', add: 'Add', edition: 'Edition: {name}' }, tr: { title: 'Şablon modül', add: 'Ekle', edition: 'Sürüm: {name}' } })
+document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t) })
+async function load () {
+  const infos = await sandik.get(sandik.moduleApi('/infos'))
+  document.querySelector('#infos').textContent = T('edition', { name: infos.edition })
+  const notes = await sandik.get(sandik.moduleApi('/notes'))
+  document.querySelector('#notes').innerHTML = notes.map((n) => `<li>${sandik.escape(n.text)}</li>`).join('')
+}
+document.querySelector('#form').addEventListener('submit', async (e) => {
+  e.preventDefault()
+  await sandik.post(sandik.moduleApi('/notes'), { text: e.target.text.value })
+  e.target.reset(); sandik.toast('OK'); load()
+})
+load()
+</script>
+</body>
+</html>

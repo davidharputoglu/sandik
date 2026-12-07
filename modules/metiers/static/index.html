@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later — Copyright (C) 2026 David HARPUTOGLU -->
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packs métiers</title>
+<link rel="stylesheet" href="/sdk/module.css">
+<script src="/sdk/module.js"></script>
+<style>
+  .packs { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .pack { display: grid; gap: 10px; align-content: start; }
+  .pack ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .pack li { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+  .pack li span.grow { min-width: 0; }
+  .done { opacity: .55; }
+</style>
+</head>
+<body>
+<div class="page stack">
+  <div class="mod-head"><div class="grow"><h1 data-t="title"></h1><p data-t="subtitle"></p></div>
+    <select class="input" id="cat" style="width:auto"></select></div>
+  <div class="packs" id="packs"></div>
+  <section class="card card-body stack">
+    <h2 data-t="exemption_title"></h2>
+    <p class="muted small" data-t="exemption_hint"></p>
+    <input class="input" id="exemption">
+    <div class="row"><span class="grow"></span><button class="btn" id="save" data-t="save"></button></div>
+  </section>
+</div>
+<script>
+const T = sandik.i18n({
+  fr: { title: 'Packs métiers', subtitle: 'Remplissez votre catalogue en un clic avec les prestations types de votre métier. Les prix sont indicatifs : adaptez-les ensuite dans Catalogue.',
+    all: 'Tous les métiers', import: 'Importer la sélection', imported: '{n} article(s) ajouté(s), {s} déjà présent(s)', exists: 'déjà au catalogue',
+    franchise: 'Passe aussi en franchise en base de TVA (art. 293 B du CGI).', exemption: 'Propose la mention d’exonération de TVA de la formation.',
+    exemption_title: 'Mention d’exonération par défaut', exemption_hint: 'Ajoutée automatiquement aux devis et factures dont toutes les lignes sont à 0 % de TVA (ex. organisme de formation). Laissez vide pour ne rien ajouter.',
+    save: 'Enregistrer', saved: 'Enregistré', confirm_franchise: 'Ce pack passe votre entreprise en franchise en base de TVA (pas de TVA facturée). Continuer ?' },
+  en: { title: 'Trade packs', subtitle: 'Fill your catalogue in one click with the typical services of your trade. Prices are indicative: adjust them in Catalogue.',
+    all: 'All trades', import: 'Import selection', imported: '{n} item(s) added, {s} already present', exists: 'already in catalogue',
+    franchise: 'Also switches to the French VAT exemption scheme (art. 293 B).', exemption: 'Suggests the training VAT exemption notice.',
+    exemption_title: 'Default exemption notice', exemption_hint: 'Added automatically to quotes and invoices whose lines are all at 0% VAT (e.g. training body). Leave empty to add nothing.',
+    save: 'Save', saved: 'Saved', confirm_franchise: 'This pack switches your company to the VAT exemption scheme (no VAT charged). Continue?' },
+  tr: { title: 'Meslek paketleri', subtitle: 'Mesleğinizin tipik hizmetleriyle kataloğunuzu tek tıkla doldurun. Fiyatlar gösterge niteliğindedir: Katalog bölümünden uyarlayın.',
+    all: 'Tüm meslekler', import: 'Seçimi içe aktar', imported: '{n} ürün eklendi, {s} zaten vardı', exists: 'katalogda var',
+    franchise: 'Ayrıca KDV muafiyeti rejimine geçer (Fransız Vergi Kanunu md. 293 B).', exemption: 'Eğitim KDV muafiyeti ibaresini önerir.',
+    exemption_title: 'Varsayılan muafiyet ibaresi', exemption_hint: 'Tüm satırları %0 KDV olan teklif ve faturalara otomatik eklenir (ör. eğitim kurumu). Hiçbir şey eklememek için boş bırakın.',
+    save: 'Kaydet', saved: 'Kaydedildi', confirm_franchise: 'Bu paket işletmenizi KDV muafiyeti rejimine geçirir (KDV faturalanmaz). Devam edilsin mi?' },
+})
+const $ = (s) => document.querySelector(s)
+const esc = sandik.escape
+const api = (p) => sandik.moduleApi(p)
+document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t) })
+document.title = T('title')
+let packs = []
+function fail (err) { sandik.toast(sandik.errorText(err), 'error') }
+async function load () {
+  packs = await sandik.get(api(`/packs?lang=${sandik.lang}`))
+  const cats = [...new Set(packs.map((p) => p.category))]
+  const labels = catDict()
+  $('#cat').innerHTML = `<option value="">${T('all')}</option>` + cats.map((c) => `<option value="${c}">${esc(labels[c] || c)}</option>`).join('')
+  render()
+}
+function catDict () {
+  const dicts = { fr: { btp: 'Bâtiment & travaux', artisanat: 'Artisanat', services: 'Services', conseil: 'Conseil & formation', commerce: 'Commerce', general: 'Tous métiers' },
+    en: { btp: 'Construction', artisanat: 'Crafts', services: 'Services', conseil: 'Consulting & training', commerce: 'Retail', general: 'All trades' },
+    tr: { btp: 'İnşaat', artisanat: 'Zanaat', services: 'Hizmetler', conseil: 'Danışmanlık ve eğitim', commerce: 'Ticaret', general: 'Tüm meslekler' } }
+  return dicts[sandik.lang] || dicts.en
+}
+function render () {
+  const c = $('#cat').value
+  $('#packs').innerHTML = packs.filter((p) => !c || p.category === c).map((p) => `<article class="card card-body pack" data-pack="${p.id}">
+    <div class="row"><h3 class="grow">${esc(p.name)}</h3></div>
+    ${p.settings.map((s) => `<p class="small muted">${T(s)}</p>`).join('')}
+    <ul>${p.items.map((i) => `<li class="${i.exists ? 'done' : ''}"><input type="checkbox" value="${esc(i.reference)}" ${i.exists ? 'disabled' : 'checked'}>
+      <span class="grow">${esc(i.label)}${i.exists ? ` <em class="muted">(${T('exists')})</em>` : ''}</span>
+      <span class="muted">${sandik.money(i.price)} / ${esc(i.unit)} · ${sandik.number(i.vat_rate)} %</span></li>`).join('')}</ul>
+    <div class="row"><span class="grow"></span><button class="btn primary sm" data-import="${p.id}">${T('import')}</button></div></article>`).join('')
+}
+$('#cat').onchange = render
+$('#packs').onclick = async (e) => {
+  const id = e.target.dataset.import; if (!id) return
+  const card = e.target.closest('[data-pack]')
+  const pack = packs.find((p) => p.id === id)
+  if (pack.settings.includes('franchise') && !confirm(T('confirm_franchise'))) return
+  const items = [...card.querySelectorAll('input:checked')].map((i) => i.value)
+  try {
+    const r = await sandik.post(api(`/packs/${id}/import`), { lang: sandik.lang, items, apply_settings: true })
+    sandik.toast(T('imported', { n: r.created, s: r.skipped }))
+    await load(); loadConfig()
+  } catch (err) { fail(err) }
+}
+async function loadConfig () { $('#exemption').value = (await sandik.get(api('/config'))).exemption || '' }
+$('#save').onclick = async () => { try { await sandik.put(api('/config'), { exemption: $('#exemption').value }); sandik.toast(T('saved')) } catch (err) { fail(err) } }
+load().catch(fail)
+loadConfig().catch(fail)
+</script>
+</body>
+</html>

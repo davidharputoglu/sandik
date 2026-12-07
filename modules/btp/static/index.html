@@ -1,0 +1,361 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later — Copyright (C) 2026 David HARPUTOGLU -->
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bâtiment & travaux</title>
+<link rel="stylesheet" href="/sdk/module.css">
+<script src="/sdk/module.js"></script>
+<style>
+  .comp td { padding: 4px 6px; height: auto; }
+  .comp input, .comp select { height: 32px; }
+  .metre td { padding: 4px 6px; height: auto; }
+  .metre input { height: 32px; }
+  .pct { width: 90px; }
+  .total-line { display: flex; gap: 18px; justify-content: flex-end; flex-wrap: wrap; font-weight: 600; }
+  .hidden { display: none !important; }
+  details summary { cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="mod-head"><div class="grow"><h1 data-t="title"></h1><p data-t="subtitle"></p></div></div>
+  <nav class="mod-tabs" id="tabs"></nav>
+
+  <!-- Ouvrages -->
+  <section id="tab-ouvrages" class="stack">
+    <div class="row"><p class="muted grow" data-t="ouv_intro"></p><button class="btn primary" id="ouv-new" data-t="ouv_new"></button></div>
+    <div class="card"><div class="table-wrap"><table class="table">
+      <thead><tr><th data-t="code"></th><th data-t="label"></th><th data-t="unit"></th><th class="num" data-t="cost"></th><th class="num" data-t="coef"></th><th class="num" data-t="price"></th><th></th></tr></thead>
+      <tbody id="ouv-list"></tbody></table></div></div>
+  </section>
+
+  <!-- Situations -->
+  <section id="tab-situations" class="stack hidden">
+    <p class="muted" data-t="sit_intro"></p>
+    <div class="card"><div class="table-wrap"><table class="table">
+      <thead><tr><th data-t="quote"></th><th data-t="client"></th><th class="num" data-t="amount_ht"></th><th class="num" data-t="progress"></th><th></th></tr></thead>
+      <tbody id="sit-quotes"></tbody></table></div></div>
+    <div id="sit-detail" class="card card-body stack hidden"></div>
+  </section>
+
+  <!-- Métré -->
+  <section id="tab-metre" class="stack hidden">
+    <p class="muted" data-t="metre_intro"></p>
+    <div class="card card-body stack">
+      <div class="grid-3">
+        <label class="field span-2"><span data-t="label"></span><input class="input" id="m-label"></label>
+        <label class="field"><span data-t="unit"></span><select class="input" id="m-unit"><option>m²</option><option>m³</option><option>ml</option><option>m</option><option>u</option><option>kg</option></select></label>
+      </div>
+      <div class="table-wrap"><table class="table metre"><thead><tr><th data-t="detail"></th><th class="num" data-t="nb"></th><th class="num" data-t="length"></th><th class="num" data-t="width"></th><th class="num" data-t="height"></th><th class="num" data-t="subtotal"></th><th></th></tr></thead>
+        <tbody id="m-rows"></tbody></table></div>
+      <div class="row wrap"><button class="btn sm" id="m-add" data-t="add_row"></button><button class="btn sm" id="m-deduct" data-t="add_deduction"></button><span class="grow"></span><strong id="m-total"></strong></div>
+      <div class="grid-3">
+        <label class="field"><span data-t="unit_price"></span><input class="input num" id="m-price" type="number" step="0.01" value="0"></label>
+        <label class="field"><span data-t="vat"></span><select class="input" id="m-vat"><option>20</option><option selected>10</option><option>5.5</option><option>0</option></select></label>
+        <label class="field"><span data-t="target"></span><select class="input" id="m-doc"></select></label>
+      </div>
+      <div class="row"><span class="grow"></span><button class="btn primary" id="m-apply" data-t="add_to_doc"></button></div>
+    </div>
+  </section>
+
+  <!-- Réglages -->
+  <section id="tab-config" class="stack hidden">
+    <div class="card card-body stack">
+      <h2 data-t="decennale"></h2>
+      <p class="muted small" data-t="decennale_hint"></p>
+      <div class="grid-3">
+        <label class="field"><span data-t="insurer"></span><input class="input" name="decennale_insurer"></label>
+        <label class="field"><span data-t="policy"></span><input class="input" name="decennale_policy"></label>
+        <label class="field"><span data-t="area"></span><input class="input" name="decennale_area"></label>
+      </div>
+      <div class="row wrap">
+        <label class="check"><input type="checkbox" name="decennale_on_quotes"><span data-t="on_quotes"></span></label>
+        <label class="check"><input type="checkbox" name="decennale_on_invoices"><span data-t="on_invoices"></span></label>
+      </div>
+      <h2 data-t="reduced_vat"></h2>
+      <label class="check"><input type="checkbox" name="reduced_vat_mention"><span data-t="reduced_vat_on"></span></label>
+      <label class="field"><span data-t="reduced_vat_text"></span><textarea class="input" rows="4" name="reduced_vat_text"></textarea></label>
+      <h2 data-t="other"></h2>
+      <div class="grid-3">
+        <label class="field"><span data-t="retention_default"></span><input class="input num" type="number" step="0.5" min="0" max="10" name="retention_percent"></label>
+        <label class="field"><span data-t="coef_default"></span><input class="input num" type="number" step="0.01" min="0" name="default_coefficient"></label>
+      </div>
+      <label class="field"><span data-t="autoliq_text"></span><input class="input" name="autoliquidation_text"></label>
+      <p class="muted small" data-t="autoliq_hint"></p>
+      <div class="row"><span class="grow"></span><button class="btn primary" id="cfg-save" data-t="save"></button></div>
+    </div>
+  </section>
+</div>
+
+<dialog class="mod-dialog" id="ouv-dialog">
+  <form method="dialog" id="ouv-form">
+    <h2 data-t="ouv_edit"></h2>
+    <div class="grid-3">
+      <label class="field"><span data-t="code"></span><input class="input" name="code"></label>
+      <label class="field span-2"><span data-t="label"></span><input class="input" name="label" required></label>
+      <label class="field"><span data-t="unit"></span><input class="input" name="unit" value="m²"></label>
+      <label class="field"><span data-t="vat"></span><select class="input" name="vat_rate"><option>20</option><option>10</option><option>5.5</option><option>0</option></select></label>
+      <label class="field"><span data-t="coef"></span><input class="input num" name="coefficient" type="number" step="0.01" min="0"></label>
+    </div>
+    <div class="table-wrap"><table class="table comp"><thead><tr><th data-t="component"></th><th data-t="kind"></th><th class="num" data-t="qty"></th><th data-t="unit"></th><th class="num" data-t="unit_cost"></th><th></th></tr></thead><tbody id="comp-rows"></tbody></table></div>
+    <div class="row wrap"><button type="button" class="btn sm" id="comp-add" data-t="add_component"></button><span class="grow"></span><span id="ouv-preview" class="small"></span></div>
+    <label class="field"><span data-t="description"></span><textarea class="input" rows="2" name="description"></textarea></label>
+    <div class="actions"><button type="button" class="btn" id="ouv-cancel" data-t="cancel"></button><button class="btn primary" value="ok" data-t="save"></button></div>
+  </form>
+</dialog>
+
+<script>
+const T = sandik.i18n({
+  fr: { title: 'Bâtiment & travaux', subtitle: 'Ouvrages à prix composés, situations de travaux, métrés et mentions du BTP.',
+    t_ouvrages: 'Ouvrages', t_situations: 'Situations de travaux', t_metre: 'Métré', t_config: 'Réglages',
+    ouv_intro: 'Composez vos prix : fournitures, main-d’œuvre et matériel, multipliés par votre coefficient de vente. Ajoutez ensuite l’ouvrage au catalogue pour l’utiliser dans vos devis.',
+    ouv_new: 'Nouvel ouvrage', ouv_edit: 'Ouvrage', code: 'Code', label: 'Désignation', unit: 'Unité', cost: 'Déboursé sec', coef: 'Coefficient', price: 'Prix de vente HT',
+    vat: 'TVA %', component: 'Composant', kind: 'Nature', qty: 'Quantité', unit_cost: 'Coût unitaire HT', add_component: 'Ajouter un composant', description: 'Description (facultatif)',
+    fourniture: 'Fourniture', main_oeuvre: 'Main-d’œuvre', materiel: 'Matériel', to_catalog: 'Au catalogue', in_catalog: 'Ajouté au catalogue', edit: 'Modifier', delete: 'Supprimer',
+    confirm_delete: 'Supprimer cet ouvrage ?', empty: 'Aucun élément pour le moment.', margin: 'marge',
+    sit_intro: 'Facturez l’avancement d’un chantier à partir d’un devis accepté : indiquez le pourcentage cumulé de chaque ligne, la facture de situation reprend la différence avec la situation précédente.',
+    quote: 'Devis', client: 'Client', amount_ht: 'Montant HT', progress: 'Avancement', open: 'Ouvrir', new_situation: 'Nouvelle situation',
+    previous: 'Précédent', cumul: 'Cumul %', history: 'Situations déjà établies', situation_n: 'Situation n° {n}', retention: 'Retenue de garantie %',
+    create_situation: 'Créer la facture de situation', created: 'Facture de situation créée', all_100: 'Tout à 100 %', no_quote: 'Aucun devis accepté.',
+    metre_intro: 'Calculez une quantité (nombre × longueur × largeur × hauteur ; laissez vide ce qui ne sert pas) et ajoutez la ligne à un devis ou une facture en brouillon.',
+    detail: 'Détail', nb: 'Nombre', length: 'Long.', width: 'Larg.', height: 'Haut.', subtotal: 'Sous-total', add_row: 'Ajouter une ligne', add_deduction: 'Déduction (ouverture…)',
+    unit_price: 'Prix unitaire HT', target: 'Ajouter au document', add_to_doc: 'Ajouter la ligne au document', added: 'Ligne ajoutée au document', total: 'Quantité : {q} {u}',
+    no_draft: 'Aucun devis ou facture en brouillon', deduction: 'à déduire',
+    decennale: 'Assurance décennale', decennale_hint: 'Mention obligatoire sur les devis et factures des entreprises du bâtiment (art. L243-2 du Code des assurances).',
+    insurer: 'Assureur', policy: 'N° de contrat', area: 'Couverture géographique', on_quotes: 'Sur les devis', on_invoices: 'Sur les factures',
+    reduced_vat: 'TVA à taux réduit (10 % et 5,5 %)', reduced_vat_on: 'Ajouter l’attestation du client sur les devis et factures concernés (remplace le formulaire depuis 2025)',
+    reduced_vat_text: 'Texte de l’attestation', other: 'Autres réglages', retention_default: 'Retenue de garantie par défaut (%)', coef_default: 'Coefficient de vente par défaut',
+    autoliq_text: 'Mention d’autoliquidation (sous-traitance)', autoliq_hint: 'Cochez « Sous-traitance BTP : autoliquidation de la TVA » sur la fiche d’un client donneur d’ordre : ses devis et factures passent à 0 % de TVA avec cette mention.',
+    save: 'Enregistrer', cancel: 'Annuler', saved: 'Enregistré' },
+  en: { title: 'Construction', subtitle: 'Composite-price works, progress billing, measurements and construction notices.',
+    t_ouvrages: 'Works', t_situations: 'Progress billing', t_metre: 'Measurements', t_config: 'Settings',
+    ouv_intro: 'Build your prices from materials, labour and equipment, multiplied by your sales coefficient. Then add the item to the catalogue to use it in quotes.',
+    ouv_new: 'New work item', ouv_edit: 'Work item', code: 'Code', label: 'Description', unit: 'Unit', cost: 'Direct cost', coef: 'Coefficient', price: 'Sale price excl. VAT',
+    vat: 'VAT %', component: 'Component', kind: 'Type', qty: 'Quantity', unit_cost: 'Unit cost', add_component: 'Add a component', description: 'Description (optional)',
+    fourniture: 'Material', main_oeuvre: 'Labour', materiel: 'Equipment', to_catalog: 'To catalogue', in_catalog: 'Added to the catalogue', edit: 'Edit', delete: 'Delete',
+    confirm_delete: 'Delete this work item?', empty: 'Nothing yet.', margin: 'margin',
+    sit_intro: 'Invoice the progress of a job from an accepted quote: enter the cumulative percentage of each line; the progress invoice bills the difference with the previous one.',
+    quote: 'Quote', client: 'Client', amount_ht: 'Amount excl. VAT', progress: 'Progress', open: 'Open', new_situation: 'New progress invoice',
+    previous: 'Previous', cumul: 'Cumulative %', history: 'Progress invoices so far', situation_n: 'Progress invoice no. {n}', retention: 'Retention %',
+    create_situation: 'Create the progress invoice', created: 'Progress invoice created', all_100: 'All at 100%', no_quote: 'No accepted quote.',
+    metre_intro: 'Compute a quantity (number × length × width × height; leave unused fields empty) and add the line to a draft quote or invoice.',
+    detail: 'Detail', nb: 'Number', length: 'Length', width: 'Width', height: 'Height', subtotal: 'Subtotal', add_row: 'Add a row', add_deduction: 'Deduction (opening…)',
+    unit_price: 'Unit price excl. VAT', target: 'Add to document', add_to_doc: 'Add the line to the document', added: 'Line added to the document', total: 'Quantity: {q} {u}',
+    no_draft: 'No draft quote or invoice', deduction: 'to deduct',
+    decennale: 'Ten-year liability insurance', decennale_hint: 'Mandatory notice on quotes and invoices of French construction companies (art. L243-2, Insurance Code).',
+    insurer: 'Insurer', policy: 'Policy no.', area: 'Geographic coverage', on_quotes: 'On quotes', on_invoices: 'On invoices',
+    reduced_vat: 'Reduced VAT (10% and 5.5%)', reduced_vat_on: 'Add the client’s statement on the quotes and invoices concerned (replaces the form since 2025)',
+    reduced_vat_text: 'Statement text', other: 'Other settings', retention_default: 'Default retention (%)', coef_default: 'Default sales coefficient',
+    autoliq_text: 'Reverse-charge notice (subcontracting)', autoliq_hint: 'Tick “Construction subcontracting: VAT reverse charge” on a main contractor’s client record: their quotes and invoices switch to 0% VAT with this notice.',
+    save: 'Save', cancel: 'Cancel', saved: 'Saved' },
+  tr: { title: 'İnşaat ve yapı', subtitle: 'Bileşik fiyatlı iş kalemleri, hakediş faturaları, metraj ve inşaat ibareleri.',
+    t_ouvrages: 'İş kalemleri', t_situations: 'Hakedişler', t_metre: 'Metraj', t_config: 'Ayarlar',
+    ouv_intro: 'Fiyatlarınızı malzeme, işçilik ve ekipmandan oluşturun, satış katsayınızla çarpın. Ardından tekliflerde kullanmak için kalemi kataloğa ekleyin.',
+    ouv_new: 'Yeni iş kalemi', ouv_edit: 'İş kalemi', code: 'Kod', label: 'Açıklama', unit: 'Birim', cost: 'Maliyet', coef: 'Katsayı', price: 'Satış fiyatı (KDV hariç)',
+    vat: 'KDV %', component: 'Bileşen', kind: 'Tür', qty: 'Miktar', unit_cost: 'Birim maliyet', add_component: 'Bileşen ekle', description: 'Açıklama (isteğe bağlı)',
+    fourniture: 'Malzeme', main_oeuvre: 'İşçilik', materiel: 'Ekipman', to_catalog: 'Kataloğa ekle', in_catalog: 'Kataloğa eklendi', edit: 'Düzenle', delete: 'Sil',
+    confirm_delete: 'Bu iş kalemi silinsin mi?', empty: 'Henüz kayıt yok.', margin: 'kâr',
+    sit_intro: 'Kabul edilmiş bir tekliften şantiyenin ilerlemesini faturalayın: her satırın kümülatif yüzdesini girin; hakediş faturası bir öncekiyle olan farkı faturalar.',
+    quote: 'Teklif', client: 'Müşteri', amount_ht: 'Tutar (KDV hariç)', progress: 'İlerleme', open: 'Aç', new_situation: 'Yeni hakediş',
+    previous: 'Önceki', cumul: 'Kümülatif %', history: 'Kesilmiş hakedişler', situation_n: 'Hakediş no. {n}', retention: 'Teminat kesintisi %',
+    create_situation: 'Hakediş faturasını oluştur', created: 'Hakediş faturası oluşturuldu', all_100: 'Tümü %100', no_quote: 'Kabul edilmiş teklif yok.',
+    metre_intro: 'Bir miktar hesaplayın (adet × uzunluk × genişlik × yükseklik; kullanılmayanları boş bırakın) ve satırı taslak bir teklife veya faturaya ekleyin.',
+    detail: 'Ayrıntı', nb: 'Adet', length: 'Uzunluk', width: 'Genişlik', height: 'Yükseklik', subtotal: 'Ara toplam', add_row: 'Satır ekle', add_deduction: 'Düşüm (boşluk…)',
+    unit_price: 'Birim fiyat (KDV hariç)', target: 'Eklenecek belge', add_to_doc: 'Satırı belgeye ekle', added: 'Satır belgeye eklendi', total: 'Miktar: {q} {u}',
+    no_draft: 'Taslak teklif veya fatura yok', deduction: 'düşülecek',
+    decennale: 'On yıllık sorumluluk sigortası', decennale_hint: 'Fransız inşaat firmalarının teklif ve faturalarında zorunlu ibare (Sigorta Kanunu md. L243-2).',
+    insurer: 'Sigortacı', policy: 'Poliçe no.', area: 'Coğrafi kapsam', on_quotes: 'Tekliflerde', on_invoices: 'Faturalarda',
+    reduced_vat: 'İndirimli KDV (%10 ve %5,5)', reduced_vat_on: 'İlgili teklif ve faturalara müşteri beyanını ekle (2025’ten beri formun yerine geçer)',
+    reduced_vat_text: 'Beyan metni', other: 'Diğer ayarlar', retention_default: 'Varsayılan teminat kesintisi (%)', coef_default: 'Varsayılan satış katsayısı',
+    autoliq_text: 'Tersine yükleme ibaresi (taşeronluk)', autoliq_hint: 'Ana yüklenici müşterinin kartında “İnşaat taşeronluğu: KDV tersine yükleme” kutusunu işaretleyin: teklif ve faturaları bu ibareyle %0 KDV’ye geçer.',
+    save: 'Kaydet', cancel: 'İptal', saved: 'Kaydedildi' },
+})
+const $ = (s) => document.querySelector(s)
+const esc = sandik.escape
+const api = (p) => sandik.moduleApi(p)
+function translate () {
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t) })
+  document.title = T('title')
+}
+translate()
+
+// ---------- onglets
+const TABS = ['ouvrages', 'situations', 'metre', 'config']
+function showTab (name) {
+  TABS.forEach((t) => $(`#tab-${t}`).classList.toggle('hidden', t !== name))
+  $('#tabs').innerHTML = TABS.map((t) => `<button class="${t === name ? 'on' : ''}" data-tab="${t}">${T('t_' + t)}</button>`).join('')
+  try { localStorage.setItem('btp.tab', name) } catch {}
+  ;({ ouvrages: loadOuvrages, situations: loadSituations, metre: loadDrafts, config: loadConfig })[name]()
+}
+$('#tabs').addEventListener('click', (e) => { if (e.target.dataset.tab) showTab(e.target.dataset.tab) })
+function fail (err) { sandik.toast(sandik.errorText(err), 'error') }
+
+// ---------- ouvrages
+let ouvrages = []
+let editing = null
+async function loadOuvrages () {
+  ouvrages = await sandik.get(api('/ouvrages'))
+  $('#ouv-list').innerHTML = ouvrages.length ? ouvrages.map((o) => `<tr>
+    <td>${esc(o.code)}</td><td><strong>${esc(o.label)}</strong>${o.article_id ? ` <span class="badge success">${T('in_catalog')}</span>` : ''}</td><td>${esc(o.unit)}</td>
+    <td class="num">${sandik.money(o.cost)}</td><td class="num">${sandik.number(o.coefficient)}</td><td class="num"><strong>${sandik.money(o.price)}</strong></td>
+    <td class="num"><button class="btn sm" data-cat="${o.id}">${T('to_catalog')}</button> <button class="btn sm ghost" data-edit="${o.id}">${T('edit')}</button> <button class="btn sm ghost danger" data-del="${o.id}">${T('delete')}</button></td></tr>`).join('')
+    : `<tr><td colspan="7" class="empty">${T('empty')}</td></tr>`
+}
+$('#ouv-list').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  try {
+    if (b.dataset.cat) { await sandik.post(api(`/ouvrages/${b.dataset.cat}/catalogue`)); sandik.toast(T('in_catalog')); loadOuvrages() }
+    if (b.dataset.edit) openOuvrage(ouvrages.find((o) => o.id === Number(b.dataset.edit)))
+    if (b.dataset.del && confirm(T('confirm_delete'))) { await sandik.del(api(`/ouvrages/${b.dataset.del}`)); loadOuvrages() }
+  } catch (err) { fail(err) }
+})
+let defaultCoef = '1.35'
+function compRow (c = { label: '', kind: 'fourniture', qty: '1', unit: '', cost: '0' }) {
+  const tr = document.createElement('tr')
+  tr.innerHTML = `<td><input class="input" data-k="label" value="${esc(c.label)}"></td>
+    <td><select class="input" data-k="kind">${['fourniture', 'main_oeuvre', 'materiel'].map((k) => `<option value="${k}" ${k === c.kind ? 'selected' : ''}>${T(k)}</option>`).join('')}</select></td>
+    <td><input class="input num" data-k="qty" type="number" step="0.001" value="${esc(c.qty)}"></td><td><input class="input" data-k="unit" value="${esc(c.unit)}" style="width:70px"></td>
+    <td><input class="input num" data-k="cost" type="number" step="0.01" value="${esc(c.cost)}"></td><td><button type="button" class="btn sm ghost danger" data-rm>✕</button></td>`
+  $('#comp-rows').appendChild(tr)
+}
+function readComponents () {
+  return [...$('#comp-rows').children].map((tr) => Object.fromEntries([...tr.querySelectorAll('[data-k]')].map((i) => [i.dataset.k, i.value])))
+    .filter((c) => c.label || Number(c.cost))
+}
+function preview () {
+  const f = $('#ouv-form')
+  const cost = readComponents().reduce((s, c) => s + Number(c.qty || 0) * Number(c.cost || 0), 0)
+  const price = cost * Number(f.coefficient.value || 1)
+  $('#ouv-preview').textContent = `${T('cost')} ${sandik.money(cost)} → ${T('price')} ${sandik.money(price)} (${T('margin')} ${sandik.money(price - cost)})`
+}
+function openOuvrage (o) {
+  editing = o || null
+  const f = $('#ouv-form')
+  f.reset()
+  f.code.value = o?.code || ''; f.label.value = o?.label || ''; f.unit.value = o?.unit || 'm²'
+  f.vat_rate.value = o?.vat_rate || '10'; f.coefficient.value = o?.coefficient || defaultCoef; f.description.value = o?.description || ''
+  $('#comp-rows').innerHTML = ''
+  ;(o?.components?.length ? o.components : [{ label: '', kind: 'fourniture', qty: '1', unit: '', cost: '0' }, { label: '', kind: 'main_oeuvre', qty: '1', unit: 'h', cost: '0' }]).forEach(compRow)
+  preview()
+  $('#ouv-dialog').showModal()
+}
+$('#ouv-new').addEventListener('click', () => openOuvrage(null))
+$('#comp-add').addEventListener('click', () => { compRow(); preview() })
+$('#comp-rows').addEventListener('click', (e) => { if (e.target.dataset.rm !== undefined) { e.target.closest('tr').remove(); preview() } })
+$('#ouv-form').addEventListener('input', preview)
+$('#ouv-cancel').addEventListener('click', () => $('#ouv-dialog').close())
+$('#ouv-form').addEventListener('submit', async (e) => {
+  e.preventDefault()
+  const f = e.target
+  const body = { code: f.code.value, label: f.label.value, unit: f.unit.value, vat_rate: f.vat_rate.value, coefficient: f.coefficient.value || '1',
+    description: f.description.value, components: readComponents() }
+  try {
+    if (editing) await sandik.put(api(`/ouvrages/${editing.id}`), body); else await sandik.post(api('/ouvrages'), body)
+    $('#ouv-dialog').close(); sandik.toast(T('saved')); loadOuvrages()
+  } catch (err) { fail(err) }
+})
+
+// ---------- situations
+async function loadSituations () {
+  const quotes = await sandik.get(api('/situations'))
+  $('#sit-quotes').innerHTML = quotes.length ? quotes.map((q) => `<tr>
+    <td><strong>${esc(q.number)}</strong> <span class="muted small">${esc(q.title || '')}</span></td><td>${esc(q.client_name)}</td>
+    <td class="num">${sandik.money(q.total_ht)}</td><td class="num">${sandik.number(q.progress, 1)} %</td>
+    <td class="num"><button class="btn sm primary" data-q="${q.id}">${T('new_situation')}</button></td></tr>`).join('')
+    : `<tr><td colspan="5" class="empty">${T('no_quote')}</td></tr>`
+}
+$('#sit-quotes').addEventListener('click', (e) => { if (e.target.dataset.q) openSituation(Number(e.target.dataset.q)) })
+async function openSituation (id) {
+  const s = await sandik.get(api(`/situations/${id}`))
+  const box = $('#sit-detail')
+  box.classList.remove('hidden')
+  box.innerHTML = `<div class="row"><h2 class="grow">${T('quote')} ${esc(s.quote.number)} — ${T('situation_n', { n: s.history.length + 1 })}</h2>
+      <button class="btn sm" id="sit-all">${T('all_100')}</button></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>${T('label')}</th><th class="num">${T('amount_ht')}</th><th class="num">${T('previous')}</th><th class="num">${T('cumul')}</th></tr></thead><tbody>
+    ${s.lines.map((l) => l.kind === 'section' ? `<tr><td colspan="4"><strong>${esc(l.label)}</strong></td></tr>` : l.kind !== 'item' ? '' : `<tr>
+      <td>${esc(l.label)}</td><td class="num">${sandik.money(l.total_ht)}</td><td class="num">${sandik.number(l.previous, 2)} %</td>
+      <td class="num"><input class="input num pct" type="number" min="${l.previous}" max="100" step="1" data-line="${l.id}" value="${l.previous}"></td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="row wrap"><label class="field"><span>${T('retention')}</span><input class="input num pct" id="sit-ret" type="number" min="0" max="10" step="0.5" value="${esc(s.retention_percent)}"></label>
+      <span class="grow"></span><button class="btn primary" id="sit-create">${T('create_situation')}</button></div>
+    ${s.history.length ? `<details><summary class="small">${T('history')}</summary><ul class="small">${s.history.map((h) => `<li>${T('situation_n', { n: h.number })} — ${esc(h.invoice_number || '—')} — ${sandik.date(h.date)} — ${sandik.number(h.progress, 1)} % — ${sandik.money(h.total_ttc)}</li>`).join('')}</ul></details>` : ''}`
+  $('#sit-all').onclick = () => box.querySelectorAll('[data-line]').forEach((i) => { i.value = 100 })
+  $('#sit-create').onclick = async () => {
+    const percents = Object.fromEntries([...box.querySelectorAll('[data-line]')].map((i) => [i.dataset.line, i.value || '0']))
+    try {
+      const r = await sandik.post(api(`/situations/${id}`), { percents, retention_percent: $('#sit-ret').value || '0' })
+      sandik.toast(T('created')); sandik.openDocument(r.invoice_id)
+    } catch (err) { fail(err) }
+  }
+  box.scrollIntoView({ behavior: 'smooth' })
+}
+
+// ---------- métré
+function metreRow (sign = 1) {
+  const tr = document.createElement('tr')
+  tr.dataset.sign = sign
+  tr.innerHTML = `<td><input class="input" data-k="detail" placeholder="${sign < 0 ? T('deduction') : ''}"></td>` +
+    ['nb', 'l', 'w', 'h'].map((k) => `<td><input class="input num" data-k="${k}" type="number" step="0.001" style="width:90px"></td>`).join('') +
+    '<td class="num" data-sub></td><td><button class="btn sm ghost danger" data-rm>✕</button></td>'
+  $('#m-rows').appendChild(tr)
+}
+function metreRows () {
+  return [...$('#m-rows').children].map((tr) => {
+    const v = Object.fromEntries([...tr.querySelectorAll('[data-k]')].map((i) => [i.dataset.k, i.value]))
+    const nums = ['nb', 'l', 'w', 'h'].map((k) => v[k]).filter((x) => x !== '' && x !== undefined).map(Number)
+    const sub = (nums.length ? nums.reduce((a, b) => a * b, 1) : 0) * Number(tr.dataset.sign)
+    tr.querySelector('[data-sub]').textContent = sandik.number(sub, 3)
+    return { ...v, sub }
+  })
+}
+function metreTotal () {
+  const rows = metreRows()
+  const q = rows.reduce((s, r) => s + r.sub, 0)
+  $('#m-total').textContent = T('total', { q: sandik.number(q, 3), u: $('#m-unit').value })
+  return { q, rows }
+}
+$('#m-add').onclick = () => metreRow(1)
+$('#m-deduct').onclick = () => metreRow(-1)
+$('#m-rows').addEventListener('input', metreTotal)
+$('#m-unit').addEventListener('change', metreTotal)
+$('#m-rows').addEventListener('click', (e) => { if (e.target.dataset.rm !== undefined) { e.target.closest('tr').remove(); metreTotal() } })
+async function loadDrafts () {
+  if (!$('#m-rows').children.length) { metreRow(1); metreRow(1) }
+  const docs = await sandik.get(api('/drafts'))
+  $('#m-doc').innerHTML = docs.length ? docs.map((d) => `<option value="${d.id}">${esc(d.number || '—')} · ${esc(d.client_name)} ${d.title ? '· ' + esc(d.title) : ''}</option>`).join('')
+    : `<option value="">${T('no_draft')}</option>`
+  metreTotal()
+}
+$('#m-apply').onclick = async () => {
+  const { q, rows } = metreTotal()
+  if (!$('#m-doc').value || !$('#m-label').value) return
+  const detail = rows.filter((r) => r.sub).map((r) => `${r.detail || ''} ${['nb', 'l', 'w', 'h'].map((k) => r[k]).filter(Boolean).join(' × ')} = ${sandik.number(r.sub, 3)}`.trim()).join('\n')
+  try {
+    await sandik.post(api('/metre'), { document_id: Number($('#m-doc').value), label: $('#m-label').value, unit: $('#m-unit').value,
+      quantity: q.toFixed(3), unit_price: $('#m-price').value || '0', vat_rate: $('#m-vat').value, detail })
+    sandik.toast(T('added')); sandik.openDocument($('#m-doc').value)
+  } catch (err) { fail(err) }
+}
+
+// ---------- réglages
+async function loadConfig () {
+  const c = await sandik.get(api('/config'))
+  defaultCoef = c.default_coefficient || '1.35'
+  for (const el of document.querySelectorAll('#tab-config [name]')) {
+    if (el.type === 'checkbox') el.checked = !!c[el.name]; else el.value = c[el.name] ?? ''
+  }
+}
+$('#cfg-save').onclick = async () => {
+  const data = {}
+  for (const el of document.querySelectorAll('#tab-config [name]')) data[el.name] = el.type === 'checkbox' ? el.checked : el.value
+  try { await sandik.put(api('/config'), data); sandik.toast(T('saved')) } catch (err) { fail(err) }
+}
+
+sandik.get(api('/config')).then((c) => { defaultCoef = c.default_coefficient || '1.35' }).catch(() => {})
+let first = 'ouvrages'
+try { first = localStorage.getItem('btp.tab') || first } catch {}
+showTab(TABS.includes(first) ? first : 'ouvrages')
+</script>
+</body>
+</html>

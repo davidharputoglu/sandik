@@ -1,0 +1,11 @@
+[module]
+id = "stock"
+name = "Stock"
+version = "1.0.0"
+description = "Quantités en stock des articles, entrées et sorties, inventaire, alertes de seuil ; sortie automatique à l'émission des factures."
+entry = "module:Stock"
+categories = ["commerce", "artisanat"]
+license = "AGPL-3.0-or-later"
+author = "David HARPUTOGLU"
+names = { en = "Stock", tr = "Stok" }
+descriptions = { en = "Stock quantities for items, receipts and issues, stocktaking, low-stock alerts; automatic issue when invoices are issued.", tr = "Ürün stok miktarları, giriş ve çıkışlar, sayım, eşik uyarıları; faturalar kesildiğinde otomatik çıkış." }

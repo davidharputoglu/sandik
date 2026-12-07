@@ -1,0 +1,11 @@
+[module]
+id = "btp"
+name = "Bâtiment & travaux"
+version = "1.0.0"
+description = "Ouvrages à prix composés, situations de travaux, métrés, retenue de garantie, autoliquidation en sous-traitance, mentions décennale et TVA à taux réduit."
+entry = "module:Btp"
+categories = ["btp", "artisanat"]
+license = "AGPL-3.0-or-later"
+author = "David HARPUTOGLU"
+names = { en = "Construction", tr = "İnşaat ve yapı" }
+descriptions = { en = "Composite-price works, progress billing, measurements, retention, reverse charge for subcontracting, ten-year insurance and reduced-VAT notices.", tr = "Bileşik fiyatlı iş kalemleri, hakediş faturaları, metrajlar, teminat kesintisi, taşeronlukta KDV tersine yükleme, sigorta ve indirimli KDV ibareleri." }

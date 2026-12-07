@@ -766,7 +766,7 @@
   },
   "catalog": {
     "title": "Module catalogue",
-    "intro": "Free modules published on the sandik-modules GitHub repository: one-click install, then restart.",
+    "intro": "Free modules published on the sandik GitHub repository (modules folder): one-click install, then restart.",
     "show": "Show the catalogue",
     "refresh": "Refresh",
     "all": "All trades",

@@ -18,7 +18,7 @@ LATE_PENALTY = (
 )
 
 
-CATALOG_URL = "https://raw.githubusercontent.com/davidharputoglu/sandik-modules/main/dist/catalog.json"
+CATALOG_URL = "https://raw.githubusercontent.com/davidharputoglu/sandik/main/modules/dist/catalog.json"
 
 
 def defaults(edition: Edition) -> dict[str, Any]:

@@ -1,0 +1,11 @@
+[module]
+id = "temps"
+name = "Suivi du temps"
+version = "1.0.0"
+description = "Notez le temps passé par client et facturez-le en un clic : prestataires, consultants, freelances, artisans."
+entry = "module:Temps"
+categories = ["services", "conseil", "general"]
+license = "AGPL-3.0-or-later"
+author = "David HARPUTOGLU"
+names = { en = "Time tracking", tr = "Zaman takibi" }
+descriptions = { en = "Record time spent per client and invoice it in one click: service providers, consultants, freelancers, tradespeople.", tr = "Müşteri başına harcanan zamanı kaydedin ve tek tıkla faturalayın: hizmet sağlayıcılar, danışmanlar, serbest çalışanlar, ustalar." }

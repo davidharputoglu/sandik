@@ -1,0 +1,11 @@
+[module]
+id = "metiers"
+name = "Packs métiers"
+version = "1.0.0"
+description = "Catalogues prêts à l'emploi pour 15 métiers (maçonnerie, plomberie, électricité, coiffure, conseil, formation, traiteur, garage, micro-entreprise…) avec unités, TVA et prix indicatifs."
+entry = "module:Metiers"
+categories = ["general", "btp", "services", "commerce", "artisanat", "conseil"]
+license = "AGPL-3.0-or-later"
+author = "David HARPUTOGLU"
+names = { en = "Trade packs", tr = "Meslek paketleri" }
+descriptions = { en = "Ready-made catalogues for 15 trades (masonry, plumbing, electrical, hairdressing, consulting, training, catering, car repair, micro-enterprise…) with units, VAT and indicative prices.", tr = "15 meslek için hazır kataloglar (duvarcılık, tesisat, elektrik, kuaförlük, danışmanlık, eğitim, ikram, oto tamir, mikro işletme…): birimler, KDV ve gösterge fiyatlar." }

@@ -1,0 +1,11 @@
+[module]
+id = "modele"
+name = "Module modèle"
+version = "1.0.0"
+description = "Point de départ pour écrire un module : page, API, données, champ personnalisé, événement, mention PDF et tâche de fond."
+entry = "module:Modele"
+categories = ["exemple"]
+license = "AGPL-3.0-or-later"
+author = "David HARPUTOGLU"
+names = { en = "Template module", tr = "Şablon modül" }
+descriptions = { en = "Starting point to write a module: page, API, data, custom field, event, PDF notice and background job.", tr = "Modül yazmak için başlangıç noktası: sayfa, API, veri, özel alan, olay, PDF ibaresi ve arka plan görevi." }
