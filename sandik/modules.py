@@ -170,6 +170,33 @@ class ModuleStore:
         return True
 
 
+class ModuleScope:
+    """Contexte remis à ``Module.setup`` : celui de l'application, lié au module.
+
+    Les réglages et données (``store``, ``get_config``, ``set_config``) restent ceux du module même
+    quand ils sont appelés plus tard, depuis une route, un événement ou une tâche de fond.
+    """
+
+    def __init__(self, ctx: "ModuleContext", module: "Module"):
+        self._ctx, self._module = ctx, module
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._ctx, name)
+
+    @property
+    def module_id(self) -> str:
+        return self._module.id
+
+    def store(self, collection: str) -> "ModuleStore":
+        return ModuleStore(self._module.id, collection)
+
+    def get_config(self, db, module_id: str | None = None) -> dict[str, Any]:
+        return self._ctx.get_config(db, module_id or self._module.id)
+
+    def set_config(self, db, data: dict[str, Any], module_id: str | None = None) -> dict[str, Any]:
+        return self._ctx.set_config(db, data, module_id or self._module.id)
+
+
 class ModuleContext:
     def __init__(self, app: FastAPI, edition: Edition):
         self.app = app
@@ -215,7 +242,7 @@ class ModuleContext:
         else:
             row.value = {**(row.value or {}), **data}
         db.commit()
-        return self.get_config(db, module_id or key.split(":", 1)[1])
+        return self.get_config(db, key.split(":", 1)[1])
 
     # --- API offerte aux modules -------------------------------------------------
     def add_router(self, router: APIRouter) -> None:
@@ -457,7 +484,7 @@ def load_modules(app: FastAPI, edition: Edition, modules_dir: Path | None = None
             continue
         ctx._current = module
         try:
-            module.setup(ctx)
+            module.setup(ModuleScope(ctx, module))
             ctx.loaded.append(module)
             log.info("Module chargé : %s", module.id)
         except Exception:
