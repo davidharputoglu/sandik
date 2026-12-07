@@ -9,7 +9,11 @@
   import StatusBadge from '../components/StatusBadge.svelte'
 
   let data = $state(null)
-  onMount(async () => { data = await api.get('/api/dashboard') })
+  let update = $state(null)
+  onMount(async () => {
+    data = await api.get('/api/dashboard')
+    if (!app.auth?.auth_enabled || app.auth?.user?.role === 'admin') update = await api.get('/api/system/updates').catch(() => null)
+  })
   const company = $derived(app.settings?.company)
 </script>
 
@@ -22,6 +26,12 @@
     <a class="btn" href="#/documents/new?type=quote"><Icon name="plus" />{t('doc.new.quote')}</a>
     <a class="btn primary" href="#/documents/new?type=invoice"><Icon name="plus" />{t('doc.new.invoice')}</a>
   </div>
+
+  {#if update?.available}
+    <a class="alert info setup" href="#/parametres/updates">
+      <strong>{t('updates.available', { version: update.latest.version })}</strong> {t('updates.banner')}
+    </a>
+  {/if}
 
   {#if company && !company.siren}
     <a class="alert info setup" href="#/parametres/company">

@@ -33,6 +33,7 @@ def edition_info(request: Request, db: Session = Depends(get_db)):
         "tagline": ed.tagline,
         "license": ed.license,
         "about": ed.about,
+        "updates_repo": (ed.extra.get("updates") or {}).get("repo", ""),
         "version": __version__,
         "theme": ed.theme,
         "themes": ed.themes,

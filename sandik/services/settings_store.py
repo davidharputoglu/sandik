@@ -44,6 +44,14 @@ def defaults(edition: Edition) -> dict[str, Any]:
             "vat_on_debits": False,
             "deposit_percent": 30,     # acompte proposé par défaut (%)
         },
+        "updates": {
+            "auto_check": True,        # vérifier les nouvelles versions (toutes les 12 h)
+            "auto_install": True,      # installer en silence quand c'est possible (Windows, AppImage, .sh)
+            "modules_auto": True,      # mettre à jour les modules depuis le catalogue
+            "repo": "",                # dépôt GitHub des versions (vide = celui de l'édition)
+            "token": "",               # jeton GitHub en lecture (dépôt privé, ex. BatiPilot)
+        },
+        "business": {"type": "", "modules_installed": []},  # métier choisi au premier lancement
         "signature": {
             "enabled": True,           # signature en ligne des devis par lien envoyé par e-mail
             "validity_days": 30,       # durée de validité du lien
@@ -102,10 +110,10 @@ def defaults(edition: Edition) -> dict[str, Any]:
 
 
 KEYS = {"company", "numbering", "documents", "vat", "units", "appearance", "modules", "setup", "network", "email",
-        "signature"}
+        "signature", "updates", "business"}
 
 #: valeurs secrètes : jamais renvoyées en clair par l'API (remplacées par MASK)
-SECRETS = {"network": {"duckdns_token", "dyndns_url"}, "email": {"smtp_password"}}
+SECRETS = {"network": {"duckdns_token", "dyndns_url"}, "email": {"smtp_password"}, "updates": {"token"}}
 MASK = "••••••••"
 
 

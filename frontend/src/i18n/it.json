@@ -342,7 +342,8 @@
       "network": "Rete",
       "email": "E-mail",
       "signature": "Firma online",
-      "users": "Utenti"
+      "users": "Utenti",
+      "updates": "Aggiornamenti"
     },
     "company": {
       "logo": "Logo dell'azienda",
@@ -643,6 +644,15 @@
       "invalid": "Catalogo illeggibile.",
       "checksum": "Archivio danneggiato: l'impronta non corrisponde.",
       "bad_url": "Indirizzo del catalogo non valido."
+    },
+    "updates": {
+      "nothing": "Nessun aggiornamento da installare.",
+      "checksum": "File scaricato danneggiato: installazione annullata.",
+      "failed": "L'aggiornamento non è riuscito.",
+      "unreachable": "GitHub irraggiungibile.",
+      "manual_package": "Pacchetto .deb/.rpm: installa tu l'aggiornamento (diritti di amministratore).",
+      "manual_docker": "Docker: aggiorna l'immagine del container.",
+      "manual_manual": "Installazione manuale: scarica la nuova versione."
     }
   },
   "wizard": {
@@ -844,5 +854,73 @@
     "state_changed": "Questo preventivo è stato modificato dopo l'invio del link",
     "contact": "Contatti {company} per ricevere un nuovo link.",
     "powered": "Firma online con sandik"
+  },
+  "business": {
+    "title": "La tua attività",
+    "text": "Scegli il tuo mestiere: i moduli utili vengono scaricati e installati subito. Potrai aggiungerne altri in Impostazioni → Moduli.",
+    "installing": "Download e installazione dei moduli del tuo mestiere…",
+    "offline": "Moduli non scaricati (nessuna connessione Internet?): verranno installati automaticamente più tardi.",
+    "btp": "Edilizia e lavori",
+    "btp_hint": "Voci di computo, stati di avanzamento, misurazioni, diciture edili, solleciti, pacchetti di mestiere",
+    "artisan": "Artigiano / riparazioni",
+    "artisan_hint": "Registro ore, magazzino, solleciti, pacchetti di mestiere",
+    "commerce": "Commercio",
+    "commerce_hint": "Magazzino, solleciti, pacchetti di mestiere",
+    "services": "Servizi, consulenza, libero professionista",
+    "services_hint": "Registro ore, fatture ricorrenti, solleciti, pacchetti di mestiere",
+    "location": "Noleggio, abbonamenti, manutenzione",
+    "location_hint": "Fatture ricorrenti, solleciti",
+    "formation": "Formazione",
+    "formation_hint": "Registro ore, solleciti, pacchetti di mestiere (esenzione IVA)",
+    "other": "Altro",
+    "other_hint": "Solleciti di pagamento; il resto più tardi"
+  },
+  "updates": {
+    "title": "Aggiornamenti",
+    "intro": "Ogni 12 ore l'applicazione controlla le nuove versioni pubblicate su GitHub e quelle dei moduli, e le installa per te quando possibile.",
+    "current": "Versione installata",
+    "method": "Tipo di installazione",
+    "checked": "Ultimo controllo",
+    "method_windows": "Windows (programma di installazione)",
+    "method_appimage": "Linux AppImage",
+    "method_pip": "Linux (installer .sh)",
+    "method_package": "Linux (.deb / .rpm)",
+    "method_docker": "Docker",
+    "method_manual": "Manuale",
+    "available": "Nuova versione {version} disponibile",
+    "notes": "Novità",
+    "banner": "Vedi Impostazioni → Aggiornamenti.",
+    "silent_hint": "Può installarsi da sola: download verificato, installazione e riavvio dell'applicazione (dati e impostazioni sono conservati).",
+    "manual_package": "Pacchetto .deb/.rpm: scarica il nuovo pacchetto e aprilo (viene chiesta la password di amministratore).",
+    "manual_docker": "Docker: aggiorna l'immagine (Portainer: «Recreate» con «Pull latest image») o aggiungi docker-compose.autoupdate.yml per gli aggiornamenti automatici.",
+    "manual_manual": "Installazione manuale: scarica la nuova versione da GitHub.",
+    "manual_windows": "Scarica il nuovo programma di installazione da GitHub.",
+    "manual_appimage": "Scarica la nuova AppImage da GitHub.",
+    "manual_pip": "Esegui il nuovo installer .sh da GitHub.",
+    "up_to_date": "L'applicazione è aggiornata.",
+    "check": "Controlla ora",
+    "install": "Installa la versione {version}",
+    "download": "Scarica",
+    "modules_now": "Aggiorna i moduli",
+    "modules_done": "Moduli aggiornati: {list}. Riavvio…",
+    "modules_none": "I moduli sono aggiornati.",
+    "installing": "Installazione in corso: l'applicazione si riavvierà…",
+    "confirm": "Installare ora la versione {version}? L'applicazione si riavvierà.",
+    "settings": "Impostazioni degli aggiornamenti",
+    "auto_check": "Controlla automaticamente le nuove versioni",
+    "auto_install": "Installa automaticamente in silenzio (Windows, AppImage, installer .sh)",
+    "modules_auto": "Aggiorna automaticamente i moduli",
+    "advanced": "Avanzate (repository privato)",
+    "repo": "Repository GitHub delle versioni",
+    "repo_hint": "Vuoto: quello dell'edizione.",
+    "token": "Token GitHub (sola lettura)",
+    "token_hint": "Solo per un repository privato (es. BatiPilot): token «fine-grained» con accesso in lettura a Contents. Non viene mai più mostrato.",
+    "err": {
+      "no_repo": "Nessun repository di aggiornamento configurato.",
+      "unreachable": "GitHub irraggiungibile (connessione Internet, o token mancante per un repository privato).",
+      "checksum": "File scaricato danneggiato: installazione annullata.",
+      "nothing": "Nessun aggiornamento da installare.",
+      "failed": "L'aggiornamento non è riuscito."
+    }
   }
 }

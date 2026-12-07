@@ -4,6 +4,8 @@
 
 from __future__ import annotations
 
+import asyncio
+
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -21,6 +23,7 @@ from .migrations import upgrade
 from .modules import ModuleError, install_bundled, load_modules
 from .services.documents import BusinessError
 from .services.https import HttpsProxy
+from .services.updater import Updater
 from .services.network import DynDnsUpdater, LocalAnnouncer
 from .services.settings_store import get_setting
 
@@ -46,7 +49,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         system.apply_dyndns(app)      # DNS dynamique (si activé)
         system.apply_https(app)       # HTTPS intégré (si activé)
         app.state.modules.start_jobs()
+        app.state.loop = asyncio.get_running_loop()
+        app.state.updater.start()     # nouvelles versions (application et modules)
         yield
+        app.state.updater.stop()
         app.state.modules.stop_jobs()
         app.state.announcer.stop()
         app.state.dyndns.stop()
@@ -59,6 +65,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.announcer = LocalAnnouncer()
     app.state.dyndns = DynDnsUpdater()
     app.state.https = HttpsProxy()
+    app.state.updater = Updater(app)
     app.state.settings = settings
     app.state.edition = ed
     app.state.engine = engine

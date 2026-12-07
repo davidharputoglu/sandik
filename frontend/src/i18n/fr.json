@@ -342,7 +342,8 @@
       "network": "Réseau",
       "email": "E-mail",
       "signature": "Signature en ligne",
-      "users": "Utilisateurs"
+      "users": "Utilisateurs",
+      "updates": "Mises à jour"
     },
     "company": {
       "logo": "Logo de l'entreprise",
@@ -643,6 +644,15 @@
       "invalid": "Catalogue illisible.",
       "checksum": "Archive corrompue : l'empreinte ne correspond pas.",
       "bad_url": "Adresse du catalogue invalide."
+    },
+    "updates": {
+      "nothing": "Aucune mise à jour à installer.",
+      "checksum": "Fichier téléchargé corrompu : installation annulée.",
+      "failed": "La mise à jour a échoué.",
+      "unreachable": "GitHub injoignable.",
+      "manual_package": "Paquet .deb/.rpm : installez la mise à jour vous-même (droits administrateur).",
+      "manual_docker": "Docker : mettez à jour l'image du conteneur.",
+      "manual_manual": "Installation manuelle : téléchargez la nouvelle version."
     }
   },
   "wizard": {
@@ -844,5 +854,73 @@
     "state_changed": "Ce devis a été modifié depuis l'envoi du lien",
     "contact": "Contactez {company} pour recevoir un nouveau lien.",
     "powered": "Signature en ligne propulsée par sandik"
+  },
+  "business": {
+    "title": "Votre activité",
+    "text": "Choisissez votre métier : les modules utiles sont téléchargés et installés tout de suite. Vous pourrez en ajouter d'autres dans Paramètres → Modules.",
+    "installing": "Téléchargement et installation des modules de votre métier…",
+    "offline": "Modules non téléchargés (pas de connexion Internet ?) : ils seront installés automatiquement plus tard.",
+    "btp": "Bâtiment et travaux",
+    "btp_hint": "Ouvrages, situations, métrés, mentions BTP, relances, packs métiers",
+    "artisan": "Artisan / dépannage",
+    "artisan_hint": "Suivi du temps, stock, relances, packs métiers",
+    "commerce": "Commerce",
+    "commerce_hint": "Stock, relances, packs métiers",
+    "services": "Services, conseil, indépendant",
+    "services_hint": "Suivi du temps, factures récurrentes, relances, packs métiers",
+    "location": "Location, abonnements, entretien",
+    "location_hint": "Factures récurrentes, relances",
+    "formation": "Formation",
+    "formation_hint": "Suivi du temps, relances, packs métiers (exonération de TVA)",
+    "other": "Autre",
+    "other_hint": "Relances des impayés ; le reste plus tard"
+  },
+  "updates": {
+    "title": "Mises à jour",
+    "intro": "L'application vérifie toutes les 12 heures les nouvelles versions publiées sur GitHub, ainsi que celles des modules, et les installe pour vous quand c'est possible.",
+    "current": "Version installée",
+    "method": "Type d'installation",
+    "checked": "Dernière vérification",
+    "method_windows": "Windows (installateur)",
+    "method_appimage": "Linux AppImage",
+    "method_pip": "Linux (installateur .sh)",
+    "method_package": "Linux (.deb / .rpm)",
+    "method_docker": "Docker",
+    "method_manual": "Manuelle",
+    "available": "Nouvelle version {version} disponible",
+    "notes": "Nouveautés",
+    "banner": "Voir Paramètres → Mises à jour.",
+    "silent_hint": "Elle peut s'installer toute seule : téléchargement vérifié, installation, puis redémarrage de l'application (vos données et réglages sont conservés).",
+    "manual_package": "Installation par paquet .deb/.rpm : téléchargez le nouveau paquet et ouvrez-le (mot de passe administrateur demandé).",
+    "manual_docker": "Docker : mettez à jour l'image (Portainer : « Recreate » avec « Pull latest image »), ou ajoutez docker-compose.autoupdate.yml pour des mises à jour automatiques.",
+    "manual_manual": "Installation manuelle : téléchargez la nouvelle version depuis GitHub.",
+    "manual_windows": "Téléchargez le nouvel installateur depuis GitHub.",
+    "manual_appimage": "Téléchargez la nouvelle AppImage depuis GitHub.",
+    "manual_pip": "Relancez le nouvel installateur .sh depuis GitHub.",
+    "up_to_date": "L'application est à jour.",
+    "check": "Vérifier maintenant",
+    "install": "Installer la version {version}",
+    "download": "Télécharger",
+    "modules_now": "Mettre à jour les modules",
+    "modules_done": "Modules mis à jour : {list}. Redémarrage…",
+    "modules_none": "Les modules sont à jour.",
+    "installing": "Installation en cours : l'application va redémarrer…",
+    "confirm": "Installer la version {version} maintenant ? L'application redémarrera.",
+    "settings": "Réglages des mises à jour",
+    "auto_check": "Vérifier automatiquement les nouvelles versions",
+    "auto_install": "Installer automatiquement en silence (Windows, AppImage, installateur .sh)",
+    "modules_auto": "Mettre à jour automatiquement les modules",
+    "advanced": "Avancé (dépôt privé)",
+    "repo": "Dépôt GitHub des versions",
+    "repo_hint": "Vide : celui de l'édition.",
+    "token": "Jeton GitHub (lecture seule)",
+    "token_hint": "Seulement pour un dépôt privé (ex. BatiPilot) : jeton « fine-grained » avec l'accès Contents en lecture. Il n'est plus jamais affiché.",
+    "err": {
+      "no_repo": "Aucun dépôt de mises à jour configuré.",
+      "unreachable": "GitHub injoignable (connexion Internet, ou jeton manquant pour un dépôt privé).",
+      "checksum": "Fichier téléchargé corrompu : installation annulée.",
+      "nothing": "Aucune mise à jour à installer.",
+      "failed": "La mise à jour a échoué."
+    }
   }
 }

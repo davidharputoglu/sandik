@@ -38,6 +38,8 @@ class Settings:
     #: nom sur le réseau local (mDNS) imposé par l'environnement ; mdns : None = réglage de l'application
     local_name: str | None = None
     mdns: bool | None = None
+    #: métier choisi dans l'installateur (btp, artisan, commerce…), proposé par l'assistant
+    business: str = ""
 
 
 def config_path(folder_name: str) -> Path:
@@ -109,6 +111,7 @@ def load_settings(
         desktop=desktop,
         cookie_secure=_bool(env.get("SANDIK_COOKIE_SECURE"), default=False),
         language=env.get("SANDIK_LANG") or cfg.get("language") or None,
+        business=env.get("SANDIK_BUSINESS") or cfg.get("business") or "",
         config_file=config_path(folder_name),
         port=port or int(env.get("SANDIK_PORT") or cfg.get("port") or 8460),
         host=host or "127.0.0.1",

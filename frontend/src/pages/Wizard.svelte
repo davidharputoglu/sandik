@@ -7,6 +7,7 @@
   import { app, loadSettings } from '../lib/session.svelte.js'
   import { themes, selectTheme } from '../lib/theme.svelte.js'
   import Icon from '../components/Icon.svelte'
+  import { toast } from '../lib/toast.svelte.js'
 
   let location = $state(null)
   let dataDir = $state('')
@@ -15,12 +16,20 @@
   let company = $state({ ...$state.snapshot(app.settings.company) })
   let regime = $state(app.settings.vat.regime)
 
-  const steps = $derived(['language', ...(location?.can_change && !app.settings.setup.location_done ? ['location'] : []), 'company', 'theme'])
+  // métier : modules conseillés téléchargés depuis le catalogue (sauf édition à métier imposé, ex. BatiPilot)
+  let business = $state(null)
+  let biz = $state('')
+  let installing = $state(false)
+  const BUSINESS_ICONS = { btp: 'hammer', artisan: 'box', commerce: 'stock', services: 'briefcase', location: 'repeat', formation: 'users', other: 'more' }
+
+  const steps = $derived(['language', ...(location?.can_change && !app.settings.setup.location_done ? ['location'] : []), 'company',
+    ...(business && !business.fixed ? ['business'] : []), 'theme'])
   let index = $state(0)
   const step = $derived(steps[index])
 
   onMount(async () => {
     try { location = await api.get('/api/system/location'); dataDir = location.data_dir } catch { location = { can_change: false } }
+    try { business = await api.get('/api/system/business'); biz = business.current || '' } catch { business = null }
   })
 
   async function next() {
@@ -43,6 +52,23 @@
   async function finish() {
     await api.put('/api/settings/appearance', { theme: themes.selected })
     await api.put('/api/settings/setup', { done: true })
+    const type = business?.fixed || biz
+    if (type) {
+      installing = true
+      try {
+        const r = await api.post('/api/system/business', { type })
+        if (r.failed.length) toast(t('business.offline'), 'error')
+        if (r.restart_required) {
+          await api.post('/api/system/restart')
+          for (let i = 0; i < 40; i++) {
+            await new Promise((ok) => setTimeout(ok, 500))
+            try { await api.get('/api/edition'); break } catch { /* redémarrage en cours */ }
+          }
+          window.location.reload()
+          return
+        }
+      } catch (err) { toast(errorText(err), 'error') } finally { installing = false }
+    }
     await loadSettings()
   }
 </script>
@@ -85,6 +111,17 @@
             <option value="normal">{t('settings.vat.regime_normal')}</option><option value="franchise">{t('settings.vat.regime_franchise')}</option>
           </select></label>
       </div>
+    {:else if step === 'business'}
+      <h1>{t('business.title')}</h1>
+      <p class="muted">{t('business.text')}</p>
+      <div class="biz">
+        {#each Object.keys(business.choices) as b}
+          <button class="lang bizcard" class:on={biz === b} onclick={() => (biz = b)}>
+            <Icon name={BUSINESS_ICONS[b] || 'module'} size={20} />
+            <span><strong>{t(`business.${b}`)}</strong><small class="muted">{t(`business.${b}_hint`)}</small></span>
+          </button>
+        {/each}
+      </div>
     {:else if step === 'theme'}
       <h1>{t('wizard.theme_title')}</h1>
       <p class="muted">{t('wizard.theme_text')}</p>
@@ -98,7 +135,8 @@
     {/if}
 
     {#if error}<div class="alert danger">{error}</div>{/if}
-    {#if !restart}
+    {#if installing}<div class="alert info">{t('business.installing')}</div>{/if}
+    {#if !restart && !installing}
       <div class="row">
         {#if index > 0}<button class="btn ghost" onclick={() => index--}><Icon name="back" size={16} class="flip" />{t('common.back')}</button>{/if}
         <span class="grow"></span>
@@ -124,4 +162,8 @@
   .lang:hover { border-color: var(--primary); }
   .lang.on { border-color: var(--primary); background: var(--primary-soft); }
   .chip { width: 16px; height: 16px; border-radius: 5px; border: 3px solid; }
+  .biz { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; max-height: 360px; overflow-y: auto; }
+  .bizcard { align-items: flex-start; }
+  .bizcard span { display: grid; gap: 2px; }
+  .bizcard small { font-weight: 400; font-size: 12px; }
 </style>

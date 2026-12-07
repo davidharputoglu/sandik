@@ -276,3 +276,115 @@ def change_location(data: LocationIn, request: Request, db: Session = Depends(ge
     if values:
         write_config(_folder(request), **values)
     return {"restart_required": restart}
+
+
+# ---------------------------------------------------------------- métier et modules conseillés
+BUSINESS_MODULES: dict[str, list[str]] = {
+    "btp": ["btp", "relances", "metiers"],
+    "artisan": ["temps", "stock", "relances", "metiers"],
+    "commerce": ["stock", "relances", "metiers"],
+    "services": ["temps", "recurrence", "relances", "metiers"],
+    "location": ["recurrence", "relances"],
+    "formation": ["temps", "relances", "metiers"],
+    "other": ["relances"],
+}
+
+
+class BusinessIn(BaseModel):
+    type: str
+
+
+def install_business_modules(app, wanted: list[str]) -> tuple[list[str], list[str]]:
+    """Installe depuis le catalogue les modules d'un métier qui ne sont pas encore là."""
+    import hashlib
+
+    from ..modules import install_archive
+    from .extensions import MAX_SIZE, _catalog, _download
+
+    class _Req:
+        pass
+
+    req = _Req()
+    req.app = app
+    installed, failed = [], []
+    modules_dir = app.state.modules_dir
+    todo = [m for m in wanted if not (modules_dir / m / "module.toml").is_file()]
+    if not todo:
+        return installed, failed
+    try:
+        with app.state.sessionmaker() as db:
+            _, items = _catalog(req, db)
+    except HTTPException:  # catalogue injoignable (pas d'Internet) : nouvel essai plus tard
+        return installed, todo
+    by_id = {i["id"]: i for i in items}
+    for module_id in todo:
+        item = by_id.get(module_id)
+        try:
+            if item is None:
+                raise ValueError("absent du catalogue")
+            data = _download(item["download"], MAX_SIZE)
+            if item.get("sha256") and hashlib.sha256(data).hexdigest() != item["sha256"]:
+                raise ValueError("empreinte incorrecte")
+            install_archive(data, modules_dir, app.state.edition)
+            (modules_dir / f".removed-{module_id}").unlink(missing_ok=True)
+            installed.append(module_id)
+        except Exception:
+            failed.append(module_id)
+    return installed, failed
+
+
+@router.get("/business")
+def business_choices(request: Request, db: Session = Depends(get_db)):
+    ed = request.app.state.edition
+    fixed = (ed.extra.get("business") or {}).get("fixed", "")
+    current = get_setting(db, ed, "business")
+    return {"choices": BUSINESS_MODULES, "fixed": fixed,
+            "current": current.get("type") or fixed or request.app.state.settings.business or ""}
+
+
+@router.post("/business")
+def choose_business(data: BusinessIn, request: Request, db: Session = Depends(get_db), _=Depends(require_admin)):
+    """Métier choisi à l'installation : télécharge et installe les modules correspondants."""
+    if data.type not in BUSINESS_MODULES:
+        raise HTTPException(status_code=422, detail="Métier inconnu.")
+    wanted = BUSINESS_MODULES[data.type]
+    installed, failed = install_business_modules(request.app, wanted)
+    set_setting(db, request.app.state.edition, "business", {"type": data.type, "modules_installed": wanted})
+    db.commit()
+    return {"type": data.type, "modules": wanted, "installed": installed, "failed": failed,
+            "restart_required": bool(installed)}
+
+
+# ---------------------------------------------------------------- mises à jour
+@router.get("/updates")
+def updates_state(request: Request, _=Depends(require_admin)):
+    return request.app.state.updater.public()
+
+
+@router.post("/updates/check")
+def updates_check(request: Request, _=Depends(require_admin)):
+    return request.app.state.updater.check()
+
+
+@router.post("/updates/install")
+def updates_install(request: Request, _=Depends(require_admin)):
+    try:
+        return request.app.state.updater.install()
+    except RuntimeError as exc:
+        code = str(exc).split(":")[0]
+        raise HTTPException(status_code=409, detail={"code": code if code.startswith("updates.") else "updates.failed",
+                                                     "message": str(exc), "details": [], "params": {}}) from exc
+
+
+@router.post("/updates/modules")
+async def updates_modules(request: Request, _=Depends(require_admin)):
+    import asyncio
+
+    try:
+        done = await asyncio.to_thread(request.app.state.updater.update_modules)
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail={"code": "updates.unreachable", "message": str(exc),
+                                                     "details": [], "params": {}}) from exc
+    return {"updated": done, "restart_required": bool(done)}

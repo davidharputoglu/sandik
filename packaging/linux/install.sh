@@ -9,7 +9,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 . "$HERE/meta.env"   # APP_NAME APP_ID EDITION VERSION LANGS DEFAULT_LANG PORT
 
 # ------------------------------------------------------------------ options
-LANG_CODE=""; SCOPE=""; PREFIX=""; DATA_DIR=""; MENU=""; AUTOSTART=""; SERVICE=""; YES=0; UNINSTALL=0
+LANG_CODE=""; SCOPE=""; PREFIX=""; DATA_DIR=""; MENU=""; AUTOSTART=""; SERVICE=""; YES=0; UNINSTALL=0; BUSINESS=""
 usage() {
   cat <<USAGE
 $APP_NAME $VERSION — installation Linux / Linux installer
@@ -31,6 +31,7 @@ while [[ $# -gt 0 ]]; do
     --lang) LANG_CODE="$2"; shift ;; --user) SCOPE=user ;; --system) SCOPE=system ;;
     --prefix) PREFIX="$2"; shift ;; --data-dir) DATA_DIR="$2"; shift ;;
     --menu) MENU=1 ;; --no-menu) MENU=0 ;; --autostart) AUTOSTART=1 ;; --service) SERVICE=1 ;;
+    --business=*) BUSINESS="${1#*=}" ;;
     --port) PORT="$2"; shift ;; --yes|-y) YES=1 ;; --uninstall) UNINSTALL=1 ;;
     -h|--help) usage; exit 0 ;; *) echo "Option inconnue : $1" >&2; usage; exit 1 ;;
   esac
@@ -51,6 +52,14 @@ T() { # T clé
     fr:menu) echo "Ajouter un raccourci dans le menu des applications ?" ;; en:menu) echo "Add a shortcut to the applications menu?" ;; tr:menu) echo "Uygulama menüsüne kısayol eklensin mi?" ;;
     fr:autostart) echo "Lancer à l'ouverture de session ?" ;; en:autostart) echo "Start when you log in?" ;; tr:autostart) echo "Oturum açılışında başlatılsın mı?" ;;
     fr:service) echo "Démarrer comme service réseau (serveur, accessible depuis les autres appareils, avec connexion) ?" ;; en:service) echo "Run as a network service (server, reachable from other devices, with sign-in)?" ;; tr:service) echo "Ağ hizmeti olarak çalıştırılsın mı (sunucu, diğer cihazlardan erişilebilir, girişli)?" ;;
+    fr:biz) echo "Type d'entreprise (modules téléchargés au premier lancement) :" ;; en:biz) echo "Type of business (modules downloaded at first start):" ;; tr:biz) echo "İşletme türü (modüller ilk açılışta indirilir):" ;;
+    fr:b_btp) echo "Bâtiment et travaux" ;; en:b_btp) echo "Construction" ;; tr:b_btp) echo "İnşaat ve yapı" ;;
+    fr:b_artisan) echo "Artisan / dépannage" ;; en:b_artisan) echo "Craftsman / repairs" ;; tr:b_artisan) echo "Usta / tamir" ;;
+    fr:b_commerce) echo "Commerce" ;; en:b_commerce) echo "Retail" ;; tr:b_commerce) echo "Ticaret" ;;
+    fr:b_services) echo "Services, conseil, indépendant" ;; en:b_services) echo "Services, consulting, freelance" ;; tr:b_services) echo "Hizmet, danışmanlık" ;;
+    fr:b_location) echo "Location, abonnements" ;; en:b_location) echo "Rentals, subscriptions" ;; tr:b_location) echo "Kiralama, abonelik" ;;
+    fr:b_formation) echo "Formation" ;; en:b_formation) echo "Training" ;; tr:b_formation) echo "Eğitim" ;;
+    fr:b_other) echo "Autre / plus tard" ;; en:b_other) echo "Other / later" ;; tr:b_other) echo "Diğer / daha sonra" ;;
     fr:python) echo "Python 3.10 ou plus récent (avec venv) est nécessaire." ;; en:python) echo "Python 3.10 or newer (with venv) is required." ;; tr:python) echo "Python 3.10 veya üzeri (venv ile) gereklidir." ;;
     fr:installing) echo "Installation en cours (connexion Internet nécessaire)…" ;; en:installing) echo "Installing (Internet connection required)…" ;; tr:installing) echo "Kuruluyor (İnternet bağlantısı gerekli)…" ;;
     fr:done) echo "Installation terminée." ;; en:done) echo "Installation complete." ;; tr:done) echo "Kurulum tamamlandı." ;;
@@ -114,6 +123,10 @@ if [[ "$SCOPE" == system ]]; then DEF_PREFIX="/opt/$APP_ID"; DEF_DATA="/var/lib/
 else DEF_PREFIX="$HOME/.local/share/$APP_ID"; DEF_DATA="${XDG_DATA_HOME:-$HOME/.local/share}/$APP_ID-data"; fi
 [[ -n "$PREFIX" ]] || PREFIX="$(ask_input "$(T prefix)" "$DEF_PREFIX")"
 [[ -n "$DATA_DIR" ]] || DATA_DIR="$(ask_input "$(T data)" "$DEF_DATA")"
+if [[ -z "$BUSINESS" && -z "${FIXED_BUSINESS:-}" ]]; then
+  BUSINESS="$(ask_menu "$(T biz)" other btp "$(T b_btp)" artisan "$(T b_artisan)" commerce "$(T b_commerce)" \
+    services "$(T b_services)" location "$(T b_location)" formation "$(T b_formation)" other "$(T b_other)")"
+fi
 [[ -n "$MENU" ]] || MENU="$(ask_yesno "$(T menu)" 1)"
 [[ -n "$SERVICE" ]] || SERVICE="$(ask_yesno "$(T service)" 0)"
 if [[ "$SERVICE" == 1 ]]; then AUTOSTART=0; else [[ -n "$AUTOSTART" ]] || AUTOSTART="$(ask_yesno "$(T autostart)" 0)"; fi
@@ -146,6 +159,9 @@ SANDIK_LANG=$LANG_CODE
 ENV
 # service réseau : annonce du nom http://<id>.local:<port> sur le réseau local
 [[ "$SERVICE" == 1 ]] && printf 'SANDIK_PORT=%s\nSANDIK_MDNS=1\nSANDIK_LOCAL_NAME=%s\n' "$PORT" "$APP_ID" >> "$PREFIX/install.env"
+# métier choisi : l'assistant de premier lancement installe les modules correspondants
+BUSINESS="${FIXED_BUSINESS:-$BUSINESS}"
+[[ -n "$BUSINESS" && "$BUSINESS" != other ]] && echo "SANDIK_BUSINESS=$BUSINESS" >> "$PREFIX/install.env"
 # relais HTTPS intégré (Caddy, Apache 2.0) pour le mode serveur : téléchargé depuis la version publiée de sandik
 if [[ "$SERVICE" == 1 ]]; then
   case "$(uname -m)" in

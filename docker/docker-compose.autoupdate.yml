@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Mises à jour automatiques sous Docker / Portainer : à ajouter à votre fichier habituel, par exemple
+#   docker compose -f docker-compose.yml -f docker-compose.autoupdate.yml up -d
+# Watchtower vérifie chaque nuit s'il existe une nouvelle image « latest » de sandik, la télécharge et
+# relance le conteneur (les données, dans les volumes, sont conservées). Seul le conteneur sandik est suivi.
+services:
+  sandik:
+    image: ghcr.io/davidharputoglu/sandik:latest
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+
+  watchtower:
+    image: containrrr/watchtower:latest
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      WATCHTOWER_LABEL_ENABLE: "true"     # uniquement les conteneurs marqués (sandik)
+      WATCHTOWER_CLEANUP: "true"          # supprime les anciennes images
+      WATCHTOWER_SCHEDULE: "0 0 3 * * *"  # chaque nuit à 3 h
+      TZ: Europe/Paris

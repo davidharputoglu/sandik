@@ -108,6 +108,16 @@ PortText=Other devices will open http://<this computer>:<port>. HTTPS (secure co
 PortLabel=Port (1024 to 65535):
 BadPort=Enter a port between 1024 and 65535.
 OpenInBrowser=Open {#AppName} in the browser
+BizTitle=Your business
+BizSubtitle=What kind of business do you run?
+BizText=The matching modules will be downloaded and installed at first start (Internet connection needed). You can add others later in Settings → Modules.
+BizBtp=Construction (building trades, renovation)
+BizArtisan=Craftsman / repairs
+BizCommerce=Retail / sales of goods
+BizServices=Services, consulting, freelance
+BizLocation=Rentals, subscriptions, maintenance contracts
+BizFormation=Training
+BizOther=Other / I will choose later
 DataDirTitle=Data folder
 DataDirSubtitle=Where should {#AppName} store its database and files?
 DataDirText=Choose the data folder. A synced folder or a network drive makes backups easier.
@@ -125,6 +135,16 @@ fr.PortText=Les autres appareils ouvriront http://<cet ordinateur>:<port>. Le HT
 fr.PortLabel=Port (1024 à 65535) :
 fr.BadPort=Indiquez un port entre 1024 et 65535.
 fr.OpenInBrowser=Ouvrir {#AppName} dans le navigateur
+fr.BizTitle=Votre activité
+fr.BizSubtitle=Quel est le type de votre entreprise ?
+fr.BizText=Les modules correspondants seront téléchargés et installés au premier lancement (connexion Internet nécessaire). Vous pourrez en ajouter d'autres dans Paramètres → Modules.
+fr.BizBtp=Bâtiment et travaux (BTP, rénovation)
+fr.BizArtisan=Artisan / dépannage
+fr.BizCommerce=Commerce / vente de marchandises
+fr.BizServices=Services, conseil, indépendant
+fr.BizLocation=Location, abonnements, contrats d'entretien
+fr.BizFormation=Formation
+fr.BizOther=Autre / je choisirai plus tard
 fr.DataDirTitle=Dossier des données
 fr.DataDirSubtitle=Où {#AppName} doit-il enregistrer sa base et ses fichiers ?
 fr.DataDirText=Choisissez le dossier des données. Un dossier synchronisé ou un disque réseau facilite les sauvegardes.
@@ -142,6 +162,16 @@ tr.PortText=Diğer cihazlar http://<bu bilgisayar>:<port> adresini açacak. HTTP
 tr.PortLabel=Port (1024 - 65535):
 tr.BadPort=1024 ile 65535 arasında bir port girin.
 tr.OpenInBrowser={#AppName} uygulamasını tarayıcıda aç
+tr.BizTitle=Faaliyetiniz
+tr.BizSubtitle=İşletmenizin türü nedir?
+tr.BizText=İlgili modüller ilk açılışta indirilip kurulacak (İnternet bağlantısı gerekir). Diğerlerini daha sonra Ayarlar → Modüller bölümünden ekleyebilirsiniz.
+tr.BizBtp=İnşaat ve yapı işleri (tadilat)
+tr.BizArtisan=Usta / tamir
+tr.BizCommerce=Ticaret / mal satışı
+tr.BizServices=Hizmet, danışmanlık, serbest çalışma
+tr.BizLocation=Kiralama, abonelik, bakım sözleşmeleri
+tr.BizFormation=Eğitim
+tr.BizOther=Diğer / daha sonra seçeceğim
 tr.DataDirTitle=Veri klasörü
 tr.DataDirSubtitle={#AppName} veritabanını ve dosyalarını nereye kaydetsin?
 tr.DataDirText=Veri klasörünü seçin. Eşitlenen bir klasör veya ağ sürücüsü yedeklemeyi kolaylaştırır.
@@ -165,6 +195,7 @@ Filename: "{app}\install.ini"; Section: "app"; Key: "language"; String: "{langua
 Filename: "{app}\install.ini"; Section: "app"; Key: "data_dir"; String: "{code:GetDataDir}"
 Filename: "{app}\install.ini"; Section: "app"; Key: "mode"; String: "{code:GetMode}"
 Filename: "{app}\install.ini"; Section: "app"; Key: "port"; String: "{code:GetPort}"; Check: IsServer
+Filename: "{app}\install.ini"; Section: "app"; Key: "business"; String: "{code:GetBusiness}"; Check: HasBusiness
 ; mode serveur : raccourcis vers l'adresse de l'application (le serveur tourne en tâche de fond)
 Filename: "{group}\{#AppName}.url"; Section: "InternetShortcut"; Key: "URL"; String: "http://localhost:{code:GetPort}/"; Check: IsServer
 Filename: "{autodesktop}\{#AppName}.url"; Section: "InternetShortcut"; Key: "URL"; String: "http://localhost:{code:GetPort}/"; Tasks: desktopicon; Check: IsServer
@@ -186,6 +217,8 @@ Filename: "{sys}\schtasks.exe"; Parameters: "/Run /TN ""{#AppName}"""; Flags: ru
 Filename: "http://localhost:{code:GetPort}/"; Description: "{cm:OpenInBrowser}"; Flags: shellexec postinstall nowait skipifsilent; Check: IsServer
 ; --- poste de travail
 Filename: "{app}\{#ExeName}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent; Check: not IsServer
+; --- mise à jour automatique (installation silencieuse lancée par l'application) : relancer la fenêtre
+Filename: "{app}\{#ExeName}"; Flags: nowait runasoriginaluser; Check: IsRelaunch
 
 [UninstallRun]
 Filename: "{sys}\schtasks.exe"; Parameters: "/End /TN ""{#AppName}"""; Flags: runhidden; RunOnceId: "EndTask"
@@ -202,6 +235,7 @@ Type: filesandordirs; Name: "{app}\caddy"
 
 [Code]
 var
+  BizPage: TInputOptionWizardPage;
   ModePage: TInputOptionWizardPage;
   PortPage: TInputQueryWizardPage;
   DataDirPage: TInputDirWizardPage;
@@ -215,6 +249,35 @@ end;
 function GetMode(Param: String): String;
 begin
   if IsServer then Result := 'server' else Result := 'desktop';
+end;
+
+function IsRelaunch(): Boolean;
+begin
+  Result := (ExpandConstant('{param:RELAUNCH|0}') = '1') and not IsServer;
+end;
+
+const
+  BizIds = 'btp,artisan,commerce,services,location,formation,other';
+
+function GetBusiness(Param: String): String;
+var
+  Rest: String;
+  I, P: Integer;
+begin
+  Result := '';
+  if BizPage = nil then Exit;
+  Rest := BizIds + ',';
+  for I := 0 to BizPage.SelectedValueIndex do
+  begin
+    P := Pos(',', Rest);
+    Result := Copy(Rest, 1, P - 1);
+    Rest := Copy(Rest, P + 1, Length(Rest));
+  end;
+end;
+
+function HasBusiness(): Boolean;
+begin
+  Result := (BizPage <> nil) and (GetBusiness('') <> 'other');
 end;
 
 function GetPort(Param: String): String;
@@ -284,6 +347,20 @@ begin
   PortPage.Values[0] := GetPreviousData('Port', '8460');
   DataDirPage := CreateInputDirPage(PortPage.ID, CustomMessage('DataDirTitle'), CustomMessage('DataDirSubtitle'),
     CustomMessage('DataDirText'), False, '');
+  // métier (sauf édition à métier imposé) : modules téléchargés au premier lancement
+  if '{#Edition}' <> 'batipilot' then
+  begin
+    BizPage := CreateInputOptionPage(DataDirPage.ID, CustomMessage('BizTitle'), CustomMessage('BizSubtitle'),
+      CustomMessage('BizText'), True, False);
+    BizPage.Add(CustomMessage('BizBtp'));
+    BizPage.Add(CustomMessage('BizArtisan'));
+    BizPage.Add(CustomMessage('BizCommerce'));
+    BizPage.Add(CustomMessage('BizServices'));
+    BizPage.Add(CustomMessage('BizLocation'));
+    BizPage.Add(CustomMessage('BizFormation'));
+    BizPage.Add(CustomMessage('BizOther'));
+    BizPage.SelectedValueIndex := StrToIntDef(GetPreviousData('Business', '6'), 6);
+  end;
   DataDirPage.Add('');
   DataDirPage.Values[0] := GetPreviousData('DataDir', DefaultDataDir());
 end;
@@ -292,6 +369,7 @@ procedure RegisterPreviousData(PreviousDataKey: Integer);
 begin
   SetPreviousData(PreviousDataKey, 'DataDir', DataDirPage.Values[0]);
   SetPreviousData(PreviousDataKey, 'Mode', IntToStr(ModePage.SelectedValueIndex));
+  if BizPage <> nil then SetPreviousData(PreviousDataKey, 'Business', IntToStr(BizPage.SelectedValueIndex));
   SetPreviousData(PreviousDataKey, 'Port', Trim(PortPage.Values[0]));
 end;
 

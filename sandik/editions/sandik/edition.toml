@@ -112,3 +112,7 @@ sidebar = "#000000"
 sidebar_text = "#d0d0d0"
 sidebar_mode = "dark"
 accent = "#3fe0d4"
+
+# Mises à jour automatiques : versions publiées sur ce dépôt GitHub (Releases)
+[updates]
+repo = "davidharputoglu/sandik"

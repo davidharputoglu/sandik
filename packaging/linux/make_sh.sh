@@ -20,5 +20,6 @@ VERSION="$VERSION"
 LANGS="$LANGS"
 DEFAULT_LANG="$DEF"
 PORT=8460
+FIXED_BUSINESS="${FIXED_BUSINESS:-}"
 META
 makeself --gzip --nox11 "$STAGE" "$OUT/${ID}-${VERSION}-linux.sh" "$NAME $VERSION" ./install.sh

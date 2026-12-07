@@ -115,8 +115,10 @@ jobs:
           packaging/linux/make_sh.sh sandik sandik sandik ${{ needs.meta.outputs.version }}
           "$(python3 -c "import tomllib;print(' '.join(tomllib.load(open('sandik/editions/sandik/edition.toml','rb'))['i18n']['languages']))")"
           fr sandik/editions/sandik/icon.png dist/wheels/*.whl
-      - name: Code source
-        run: git archive --format=tar.gz --prefix=sandik-${{ needs.meta.outputs.version }}/ -o dist/release/sandik-${{ needs.meta.outputs.version }}-source.tar.gz HEAD
+      - name: Code source et paquet Python (mises à jour automatiques des installations .sh)
+        run: |
+          git archive --format=tar.gz --prefix=sandik-${{ needs.meta.outputs.version }}/ -o dist/release/sandik-${{ needs.meta.outputs.version }}-source.tar.gz HEAD
+          cp dist/wheels/*.whl dist/release/
       - uses: actions/upload-artifact@v4
         with: { name: release-sh-source, path: "dist/release/*" }
 

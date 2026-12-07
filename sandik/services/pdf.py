@@ -86,12 +86,24 @@ def _group(digits: str, sep: str) -> str:
     return sep.join(out)
 
 
+TURKIC = {"tr", "az", "kk", "uz", "tk", "ky", "tt", "ba", "ug", "cv", "crh", "gag", "sah", "kaa"}
+DOT_GROUP = {"tr", "az", "uz", "tk", "crh", "gag", "kaa", "es", "it"}   # 1.234,56
+POINT_DECIMAL = {"en", "ar", "ug"}                                    # 1,234.56
+
+
 class Fmt:
-    NBSP = " "
+    """Nombres, montants, pourcentages et dates à la manière de chaque langue."""
+
+    NBSP = "\u00a0"
 
     def __init__(self, lang: str):
         self.lang = lang
-        self.group, self.decimal = {"en": (",", "."), "tr": (".", ",")}.get(lang, (self.NBSP, ","))
+        if lang in POINT_DECIMAL:
+            self.group, self.decimal = ",", "."
+        elif lang in DOT_GROUP:
+            self.group, self.decimal = ".", ","
+        else:
+            self.group, self.decimal = self.NBSP, ","
 
     def number(self, value: Any, places: int | None = 2, trim: bool = False) -> str:
         d = _dec(value)
@@ -122,7 +134,7 @@ class Fmt:
         if not value:
             return ""
         d = value if isinstance(value, date) else date.fromisoformat(str(value)[:10])
-        return d.strftime("%d.%m.%Y" if self.lang == "tr" else "%d/%m/%Y")
+        return d.strftime("%d.%m.%Y" if self.lang in TURKIC - {"ug"} else "%d/%m/%Y")
 
 
 def _p(text: Any, style: ParagraphStyle) -> Paragraph:

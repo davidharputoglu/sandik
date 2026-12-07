@@ -342,7 +342,8 @@
       "network": "Network",
       "email": "Email",
       "signature": "Online signature",
-      "users": "Users"
+      "users": "Users",
+      "updates": "Updates"
     },
     "company": {
       "logo": "Company logo",
@@ -643,6 +644,15 @@
       "invalid": "Unreadable catalogue.",
       "checksum": "Corrupted archive: fingerprint mismatch.",
       "bad_url": "Invalid catalogue address."
+    },
+    "updates": {
+      "nothing": "No update to install.",
+      "checksum": "Corrupted download: installation cancelled.",
+      "failed": "The update failed.",
+      "unreachable": "GitHub unreachable.",
+      "manual_package": ".deb/.rpm package: install the update yourself (administrator rights).",
+      "manual_docker": "Docker: update the container image.",
+      "manual_manual": "Manual installation: download the new version."
     }
   },
   "wizard": {
@@ -844,5 +854,73 @@
     "state_changed": "This quote has changed since the link was sent",
     "contact": "Contact {company} to receive a new link.",
     "powered": "Online signature powered by sandik"
+  },
+  "business": {
+    "title": "Your business",
+    "text": "Choose your trade: the useful modules are downloaded and installed right away. You can add others in Settings → Modules.",
+    "installing": "Downloading and installing the modules for your trade…",
+    "offline": "Modules not downloaded (no Internet connection?): they will be installed automatically later.",
+    "btp": "Construction",
+    "btp_hint": "Works, progress billing, measurements, construction notices, reminders, trade packs",
+    "artisan": "Craftsman / repairs",
+    "artisan_hint": "Time tracking, stock, reminders, trade packs",
+    "commerce": "Retail",
+    "commerce_hint": "Stock, reminders, trade packs",
+    "services": "Services, consulting, freelance",
+    "services_hint": "Time tracking, recurring invoices, reminders, trade packs",
+    "location": "Rentals, subscriptions, maintenance",
+    "location_hint": "Recurring invoices, reminders",
+    "formation": "Training",
+    "formation_hint": "Time tracking, reminders, trade packs (VAT exemption)",
+    "other": "Other",
+    "other_hint": "Payment reminders; the rest later"
+  },
+  "updates": {
+    "title": "Updates",
+    "intro": "Every 12 hours the application checks for new versions published on GitHub, and for module updates, and installs them for you when possible.",
+    "current": "Installed version",
+    "method": "Installation type",
+    "checked": "Last check",
+    "method_windows": "Windows (installer)",
+    "method_appimage": "Linux AppImage",
+    "method_pip": "Linux (.sh installer)",
+    "method_package": "Linux (.deb / .rpm)",
+    "method_docker": "Docker",
+    "method_manual": "Manual",
+    "available": "New version {version} available",
+    "notes": "What's new",
+    "banner": "See Settings → Updates.",
+    "silent_hint": "It can install itself: verified download, installation, then the application restarts (your data and settings are kept).",
+    "manual_package": ".deb/.rpm package: download the new package and open it (administrator password required).",
+    "manual_docker": "Docker: update the image (Portainer: “Recreate” with “Pull latest image”), or add docker-compose.autoupdate.yml for automatic updates.",
+    "manual_manual": "Manual installation: download the new version from GitHub.",
+    "manual_windows": "Download the new installer from GitHub.",
+    "manual_appimage": "Download the new AppImage from GitHub.",
+    "manual_pip": "Run the new .sh installer from GitHub.",
+    "up_to_date": "The application is up to date.",
+    "check": "Check now",
+    "install": "Install version {version}",
+    "download": "Download",
+    "modules_now": "Update modules",
+    "modules_done": "Modules updated: {list}. Restarting…",
+    "modules_none": "Modules are up to date.",
+    "installing": "Installing: the application will restart…",
+    "confirm": "Install version {version} now? The application will restart.",
+    "settings": "Update settings",
+    "auto_check": "Check for new versions automatically",
+    "auto_install": "Install silently and automatically (Windows, AppImage, .sh installer)",
+    "modules_auto": "Update modules automatically",
+    "advanced": "Advanced (private repository)",
+    "repo": "GitHub repository of releases",
+    "repo_hint": "Empty: the edition's repository.",
+    "token": "GitHub token (read only)",
+    "token_hint": "Only for a private repository (e.g. BatiPilot): fine-grained token with read access to Contents. It is never displayed again.",
+    "err": {
+      "no_repo": "No update repository configured.",
+      "unreachable": "GitHub unreachable (Internet connection, or token missing for a private repository).",
+      "checksum": "Corrupted download: installation cancelled.",
+      "nothing": "No update to install.",
+      "failed": "The update failed."
+    }
   }
 }

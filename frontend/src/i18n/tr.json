@@ -342,7 +342,8 @@
       "network": "Ağ",
       "email": "E-posta",
       "signature": "Çevrim içi imza",
-      "users": "Kullanıcılar"
+      "users": "Kullanıcılar",
+      "updates": "Güncellemeler"
     },
     "company": {
       "logo": "Şirket logosu",
@@ -643,6 +644,15 @@
       "invalid": "Katalog okunamıyor.",
       "checksum": "Bozuk arşiv: parmak izi uyuşmuyor.",
       "bad_url": "Geçersiz katalog adresi."
+    },
+    "updates": {
+      "nothing": "Kurulacak güncelleme yok.",
+      "checksum": "İndirilen dosya bozuk: kurulum iptal edildi.",
+      "failed": "Güncelleme başarısız oldu.",
+      "unreachable": "GitHub'a ulaşılamıyor.",
+      "manual_package": ".deb/.rpm paketi: güncellemeyi kendiniz kurun (yönetici hakları).",
+      "manual_docker": "Docker: konteyner imajını güncelleyin.",
+      "manual_manual": "Elle kurulum: yeni sürümü indirin."
     }
   },
   "wizard": {
@@ -844,5 +854,73 @@
     "state_changed": "Bu teklif, bağlantı gönderildikten sonra değiştirildi",
     "contact": "Yeni bir bağlantı için {company} ile iletişime geçin.",
     "powered": "Çevrim içi imza: sandik"
+  },
+  "business": {
+    "title": "Faaliyetiniz",
+    "text": "Mesleğinizi seçin: işinize yarayan modüller hemen indirilip kurulur. Diğerlerini Ayarlar → Modüller bölümünden ekleyebilirsiniz.",
+    "installing": "Mesleğinize uygun modüller indirilip kuruluyor…",
+    "offline": "Modüller indirilemedi (İnternet bağlantısı yok mu?): daha sonra otomatik olarak kurulacaklar.",
+    "btp": "İnşaat ve yapı",
+    "btp_hint": "İş kalemleri, hakedişler, metraj, inşaat ibareleri, hatırlatmalar, meslek paketleri",
+    "artisan": "Usta / tamir",
+    "artisan_hint": "Zaman takibi, stok, hatırlatmalar, meslek paketleri",
+    "commerce": "Ticaret",
+    "commerce_hint": "Stok, hatırlatmalar, meslek paketleri",
+    "services": "Hizmet, danışmanlık, serbest çalışma",
+    "services_hint": "Zaman takibi, tekrarlayan faturalar, hatırlatmalar, meslek paketleri",
+    "location": "Kiralama, abonelik, bakım",
+    "location_hint": "Tekrarlayan faturalar, hatırlatmalar",
+    "formation": "Eğitim",
+    "formation_hint": "Zaman takibi, hatırlatmalar, meslek paketleri (KDV muafiyeti)",
+    "other": "Diğer",
+    "other_hint": "Ödeme hatırlatmaları; gerisi daha sonra"
+  },
+  "updates": {
+    "title": "Güncellemeler",
+    "intro": "Uygulama her 12 saatte bir GitHub'da yayımlanan yeni sürümleri ve modül güncellemelerini kontrol eder ve mümkün olduğunda sizin için kurar.",
+    "current": "Kurulu sürüm",
+    "method": "Kurulum türü",
+    "checked": "Son kontrol",
+    "method_windows": "Windows (yükleyici)",
+    "method_appimage": "Linux AppImage",
+    "method_pip": "Linux (.sh yükleyici)",
+    "method_package": "Linux (.deb / .rpm)",
+    "method_docker": "Docker",
+    "method_manual": "Elle",
+    "available": "Yeni sürüm {version} mevcut",
+    "notes": "Yenilikler",
+    "banner": "Ayarlar → Güncellemeler bölümüne bakın.",
+    "silent_hint": "Kendiliğinden kurulabilir: doğrulanmış indirme, kurulum, ardından uygulama yeniden başlar (verileriniz ve ayarlarınız korunur).",
+    "manual_package": ".deb/.rpm paketi: yeni paketi indirip açın (yönetici parolası istenir).",
+    "manual_docker": "Docker: imajı güncelleyin (Portainer: “Pull latest image” ile “Recreate”) veya otomatik güncellemeler için docker-compose.autoupdate.yml ekleyin.",
+    "manual_manual": "Elle kurulum: yeni sürümü GitHub'dan indirin.",
+    "manual_windows": "Yeni yükleyiciyi GitHub'dan indirin.",
+    "manual_appimage": "Yeni AppImage dosyasını GitHub'dan indirin.",
+    "manual_pip": "Yeni .sh yükleyicisini GitHub'dan çalıştırın.",
+    "up_to_date": "Uygulama güncel.",
+    "check": "Şimdi kontrol et",
+    "install": "{version} sürümünü kur",
+    "download": "İndir",
+    "modules_now": "Modülleri güncelle",
+    "modules_done": "Güncellenen modüller: {list}. Yeniden başlatılıyor…",
+    "modules_none": "Modüller güncel.",
+    "installing": "Kuruluyor: uygulama yeniden başlayacak…",
+    "confirm": "{version} sürümü şimdi kurulsun mu? Uygulama yeniden başlayacak.",
+    "settings": "Güncelleme ayarları",
+    "auto_check": "Yeni sürümleri otomatik kontrol et",
+    "auto_install": "Sessizce ve otomatik kur (Windows, AppImage, .sh yükleyici)",
+    "modules_auto": "Modülleri otomatik güncelle",
+    "advanced": "Gelişmiş (özel depo)",
+    "repo": "Sürümlerin GitHub deposu",
+    "repo_hint": "Boş: sürümün kendi deposu.",
+    "token": "GitHub anahtarı (salt okunur)",
+    "token_hint": "Yalnızca özel bir depo için (ör. BatiPilot): Contents okuma erişimli “fine-grained” anahtar. Bir daha gösterilmez.",
+    "err": {
+      "no_repo": "Güncelleme deposu yapılandırılmamış.",
+      "unreachable": "GitHub'a ulaşılamıyor (İnternet bağlantısı veya özel depo için eksik anahtar).",
+      "checksum": "İndirilen dosya bozuk: kurulum iptal edildi.",
+      "nothing": "Kurulacak güncelleme yok.",
+      "failed": "Güncelleme başarısız oldu."
+    }
   }
 }

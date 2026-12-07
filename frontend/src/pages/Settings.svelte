@@ -11,9 +11,10 @@
   import UsersTab from '../components/settings/UsersTab.svelte'
   import HttpsSection from '../components/settings/HttpsSection.svelte'
   import ModuleCatalog from '../components/settings/ModuleCatalog.svelte'
+  import UpdatesTab from '../components/settings/UpdatesTab.svelte'
 
   let { tab = 'company' } = $props()
-  const TABS = ['company', 'documents', 'numbering', 'vat', 'appearance', 'fields', 'email', 'signature', 'users', 'modules', 'network', 'about']
+  const TABS = ['company', 'documents', 'numbering', 'vat', 'appearance', 'fields', 'email', 'signature', 'users', 'modules', 'updates', 'network', 'about']
   const FORMS = {
     company: [['name', 'text', 2], ['legal_form'], ['capital'], ['siren'], ['siret'], ['vat_number'], ['rcs'], ['ape'],
       ['address_line1', 'text', 2], ['address_line2', 'text', 2], ['postal_code'], ['city'], ['country'], ['email'], ['phone'],
@@ -454,6 +455,9 @@
 
       {:else if tab === 'users'}
         <UsersTab />
+
+      {:else if tab === 'updates'}
+        <UpdatesTab />
 
       {:else if tab === 'network'}
         {#if !net}
