@@ -4,6 +4,8 @@
 id = "sandik"
 name = "sandik"
 tagline = "CRM · Devis · Factures"
+# Slogan écrit sous le logo dans la langue de l'utilisateur (texte : brand.tagline des traductions)
+logo_tagline = true
 license = "AGPL-3.0-or-later"
 author = "David HARPUTOGLU"
 contact = "kasparof57@gmail.com"

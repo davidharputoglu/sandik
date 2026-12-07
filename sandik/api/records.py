@@ -44,7 +44,7 @@ def create_client(data: ClientIn, request: Request, db: Session = Depends(get_db
 def get_client(client_id: int, db: Session = Depends(get_db)):
     client = db.get(Client, client_id)
     if not client:
-        raise HTTPException(status_code=404, detail="Client introuvable.")
+        raise HTTPException(status_code=404, detail={"code": "client.not_found", "message": "Client introuvable."})
     return dump_client(client)
 
 
@@ -52,7 +52,7 @@ def get_client(client_id: int, db: Session = Depends(get_db)):
 def update_client(client_id: int, data: ClientIn, request: Request, db: Session = Depends(get_db)):
     client = db.get(Client, client_id)
     if not client:
-        raise HTTPException(status_code=404, detail="Client introuvable.")
+        raise HTTPException(status_code=404, detail={"code": "client.not_found", "message": "Client introuvable."})
     for k, v in data.model_dump().items():
         setattr(client, k, v)
     request.app.state.modules.emit("client.saved", db=db, client=client)
@@ -96,7 +96,7 @@ def create_article(data: ArticleIn, db: Session = Depends(get_db)):
 def update_article(article_id: int, data: ArticleIn, db: Session = Depends(get_db)):
     article = db.get(Article, article_id)
     if not article:
-        raise HTTPException(status_code=404, detail="Article introuvable.")
+        raise HTTPException(status_code=404, detail={"code": "not_found", "message": "Article introuvable."})
     for k, v in data.model_dump().items():
         setattr(article, k, v)
     db.commit()

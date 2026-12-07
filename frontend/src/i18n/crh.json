@@ -177,9 +177,9 @@
       "goods": "Mal teslim etmek",
       "mixed": "Mal ve hızmet"
     },
-    "vat_on_debits": "QDV fatura çıqarılğanda ödene (option pour les débits)",
+    "vat_on_debits": "QDV fatura çıqarılğanda ödene",
     "vat_exemption": "QDV-den azat etüv notu",
-    "vat_exemption_placeholder": "meselâ, Ters ödeme (autoliquidation)",
+    "vat_exemption_placeholder": "meselâ, Ters ödeme",
     "delivery_address": "Teslim ya da iş adresi",
     "terms": "Ödeme şartları",
     "terms_auto": "Sazlamalardaki standart şartlar içün boş qaldırıñız.",
@@ -300,7 +300,7 @@
     "total_credit": "Qaytarma cemi (QDV ile)",
     "vat_line": "{base} içün QDV {rate}",
     "operation": "Operatsiyalarnıñ türü",
-    "vat_debits": "QDV fatura çıqarılğanda ödene (option pour les débits)",
+    "vat_debits": "QDV fatura çıqarılğanda ödene",
     "insurance": "Kesbiy sığorta",
     "bank": "Bank rekvizitleri",
     "signature": "Razılıq — tarih, imza, «oqudım, tasdiqleyim»",
@@ -399,7 +399,7 @@
     "vat": {
       "regime": "QDV rejimi",
       "regime_normal": "QDV ödeyici",
-      "regime_franchise": "QDV-den azat (franchise en base)",
+      "regime_franchise": "QDV-den azat",
       "default_rate": "Standart derece (%)",
       "rates": "Mevcut dereceler (%)",
       "rates_hint": "Virgülnen ayırıñız.",
@@ -570,7 +570,8 @@
       "date_before_last": "Tarih soñki çıqarılğan vesiqadan ({date}) evel olıp olamay.",
       "action_not_allowed": "Vesiqanıñ şimdiki alında bu areket mümkün degil.",
       "deposit_percent": "Avans yüzdesi 0 ile 100 arasında olmalı.",
-      "deposit_empty": "Teklifniñ meblâğı yoq."
+      "deposit_empty": "Teklifniñ meblâğı yoq.",
+      "not_deletable": "Çıqarılğan vesiqa silinip olamay."
     },
     "client": {
       "not_found": "Müşteri tapılmadı."
@@ -653,6 +654,21 @@
       "manual_package": ".deb/.rpm paketi: yañartmanı özüñiz qurıñız (administrator uquqları).",
       "manual_docker": "Docker: konteynerniñ obrazını yañartıñız.",
       "manual_manual": "Elnen qurulış: yañı versiyanı yükleñiz."
+    },
+    "not_found": "Element tapılmadı (silingen ola).",
+    "auth_required": "Kirmek kerek.",
+    "conflict": "Şimdiki alda bu areket mümkün degil.",
+    "auth_disabled": "Masaüstü versiyasında esaplar yoq: kiriş söndürilgen.",
+    "not_desktop": "Tek masaüstü versiyasında bar.",
+    "facturx": {
+      "not_issued": "Factur-X faylı tek çıqarılğan faturalar ve qaytarma faturaları içün bar."
+    },
+    "location": {
+      "invalid": "Bu papkanı qullanıp olmay.",
+      "not_desktop": "Tek masaüstü versiyasında bar."
+    },
+    "fields": {
+      "key_taken": "Bu anahtarlı saa endi bar."
     }
   },
   "wizard": {
@@ -924,5 +940,13 @@
       "no_release": "GitHub-ta daa neşir etilgen versiya yoq (ya da tokensiz gizli depozitoriya).",
       "vendor": "Programmanıñ yañı versiyaları sizge doğrudan hızmet teminatçıñız tarafından beriledir. Modullar ise avtomatik yañartıla."
     }
+  },
+  "brand": {
+    "tagline": "CRM • Teklifler • Faturalar"
+  },
+  "examples": {
+    "subdomain": "sirketim",
+    "email": "musteri@misal.com",
+    "smtp": "smtp.misal.com"
   }
 }

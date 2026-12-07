@@ -64,7 +64,7 @@ def create_user(data: UserIn, db: Session = Depends(get_db), _=Depends(require_a
 def update_user(user_id: int, data: UserIn, db: Session = Depends(get_db), me: User | None = Depends(require_admin)):
     user = db.get(User, user_id)
     if user is None:
-        raise HTTPException(status_code=404, detail="Utilisateur introuvable.")
+        raise HTTPException(status_code=404, detail={"code": "not_found", "message": "Utilisateur introuvable."})
     losing_admin = user.role == "admin" and user.active and (data.role != "admin" or not data.active)
     if losing_admin and _active_admins(db, exclude=user.id) == 0:
         raise _error("users.last_admin", "Il faut garder au moins un administrateur actif.")
@@ -83,7 +83,7 @@ def update_user(user_id: int, data: UserIn, db: Session = Depends(get_db), me: U
 def delete_user(user_id: int, db: Session = Depends(get_db), me: User | None = Depends(require_admin)):
     user = db.get(User, user_id)
     if user is None:
-        raise HTTPException(status_code=404, detail="Utilisateur introuvable.")
+        raise HTTPException(status_code=404, detail={"code": "not_found", "message": "Utilisateur introuvable."})
     if me is not None and me.id == user.id:
         raise _error("users.self_delete", "Vous ne pouvez pas supprimer votre propre compte.")
     if user.role == "admin" and user.active and _active_admins(db, exclude=user.id) == 0:

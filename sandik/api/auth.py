@@ -65,7 +65,7 @@ def require_user(request: Request, db: Session = Depends(get_db)) -> User | None
         return None
     user = current_user(request, db)
     if user is None:
-        raise HTTPException(status_code=401, detail="Connexion requise.")
+        raise HTTPException(status_code=401, detail={"code": "auth_required", "message": "Connexion requise."})
     if user.role == "viewer" and request.method not in READ_METHODS:
         raise HTTPException(status_code=403, detail={"code": "read_only", "message": "Compte en lecture seule.",
                                                      "details": [], "params": {}})
@@ -110,7 +110,7 @@ def status(request: Request, db: Session = Depends(get_db)):
 @router.post("/setup")
 def setup(data: SetupIn, request: Request, response: Response, db: Session = Depends(get_db)):
     if (db.scalar(select(func.count(User.id))) or 0) > 0:
-        raise HTTPException(status_code=409, detail="Le compte administrateur existe déjà.")
+        raise HTTPException(status_code=409, detail={"code": "conflict", "message": "Le compte administrateur existe déjà."})
     user = User(email=data.email.lower(), name=data.name, password_hash=hash_password(data.password), role="admin")
     db.add(user)
     db.commit()
@@ -122,7 +122,7 @@ def setup(data: SetupIn, request: Request, response: Response, db: Session = Dep
 def login(data: LoginIn, request: Request, response: Response, db: Session = Depends(get_db)):
     user = db.scalar(select(User).where(User.email == data.email.strip().lower()))
     if not user or not user.active or not verify_password(data.password, user.password_hash):
-        raise HTTPException(status_code=401, detail="Adresse e-mail ou mot de passe incorrect.")
+        raise HTTPException(status_code=401, detail={"code": "bad_credentials", "message": "Adresse e-mail ou mot de passe incorrect."})
     user.last_login_at = datetime.now(timezone.utc)
     _open_session(request, response, db, user)
     return {"user": _user_out(user)}
@@ -148,7 +148,7 @@ def update_me(data: MeIn, request: Request, db: Session = Depends(get_db)):
                                                      "details": [], "params": {}})
     user = current_user(request, db)
     if user is None:
-        raise HTTPException(status_code=401, detail="Connexion requise.")
+        raise HTTPException(status_code=401, detail={"code": "auth_required", "message": "Connexion requise."})
     if data.name is not None and data.name.strip():
         user.name = data.name.strip()
     if data.language is not None:

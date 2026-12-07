@@ -346,7 +346,7 @@ def business_choices(request: Request, db: Session = Depends(get_db)):
 def choose_business(data: BusinessIn, request: Request, db: Session = Depends(get_db), _=Depends(require_admin)):
     """Métier choisi à l'installation : télécharge et installe les modules correspondants."""
     if data.type not in BUSINESS_MODULES:
-        raise HTTPException(status_code=422, detail="Métier inconnu.")
+        raise HTTPException(status_code=422, detail={"code": "validation", "message": "Métier inconnu."})
     wanted = BUSINESS_MODULES[data.type]
     installed, failed = install_business_modules(request.app, wanted)
     set_setting(db, request.app.state.edition, "business", {"type": data.type, "modules_installed": wanted})

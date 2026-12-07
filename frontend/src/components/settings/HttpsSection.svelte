@@ -44,7 +44,7 @@
     {#if form.https_mode !== 'off'}
       <div class="grid-2">
         <label class="field" class:span-2={form.https_mode === 'internal'}><span>{t('https.domain')}</span>
-          <input class="input" bind:value={form.https_domain} placeholder="monentreprise.duckdns.org" />
+          <input class="input" bind:value={form.https_domain} placeholder={`${t('examples.subdomain')}.duckdns.org`} />
           <small class="hint">{t(form.https_mode === 'internal' ? 'https.domain_internal_hint' : 'https.domain_hint')}</small></label>
         {#if form.https_mode === 'auto'}
           <label class="field"><span>{t('https.acme_email')}</span><input class="input" type="email" bind:value={form.acme_email} /></label>

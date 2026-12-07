@@ -390,7 +390,7 @@
       <div class="alert">{t('errors.email.not_configured')} <a href="#/parametres/email">{t('settings.tabs.email')}</a></div>
     {/if}
     <form class="stack" id="mail-form" onsubmit={(e) => { e.preventDefault(); sendMail() }}>
-      <label class="field"><span>{t('doc.email.to')}</span><input class="input" bind:value={mailing.to} required placeholder="client@exemple.fr" /></label>
+      <label class="field"><span>{t('doc.email.to')}</span><input class="input" bind:value={mailing.to} required placeholder={t('examples.email')} /></label>
       <label class="field"><span>{t('doc.email.cc')}</span><input class="input" bind:value={mailing.cc} /></label>
       <label class="field"><span>{t('settings.email.subject')}</span><input class="input" bind:value={mailing.subject} required /></label>
       <label class="field"><span>{t('settings.email.body')}</span><textarea class="input" rows="9" bind:value={mailing.body}></textarea></label>

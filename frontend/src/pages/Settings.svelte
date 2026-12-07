@@ -1,6 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later — Copyright (C) 2026 David HARPUTOGLU -->
 <script>
   import { onMount } from 'svelte'
+  import Logo from '../components/Logo.svelte'
   import { api } from '../lib/api.js'
   import { themeName, t, has, errorText, errorDetails, label } from '../lib/i18n.svelte.js'
   import { app, loadSettings } from '../lib/session.svelte.js'
@@ -113,7 +114,7 @@
     if (!file || !confirm(t('settings.modules.import_warning'))) return
     const res = await fetch('/api/modules-admin/import', { method: 'POST', body: file, credentials: 'same-origin' })
     const data = await res.json().catch(() => ({}))
-    if (!res.ok) { toast(errorText({ code: data.detail?.code, message: data.detail?.message }), 'error'); return }
+    if (!res.ok) { toast(errorText({ code: data.detail?.code, message: data.detail?.message, status: res.status }), 'error'); return }
     restart = true; toast(t('settings.modules.imported', { name: data.name })); loadModules()
   }
   async function toggleModule(m) { await api.post(`/api/modules-admin/${m.id}/toggle`); restart = true; loadModules() }
@@ -406,7 +407,7 @@
             {/each}
           </div>
           <div class="grid-3">
-            <label class="field"><span>{t('settings.email.smtp_host')}</span><input class="input" bind:value={form.email.smtp_host} placeholder="smtp.exemple.fr" /></label>
+            <label class="field"><span>{t('settings.email.smtp_host')}</span><input class="input" bind:value={form.email.smtp_host} placeholder={t('examples.smtp')} /></label>
             <label class="field"><span>{t('settings.email.smtp_port')}</span><input class="input" type="number" bind:value={form.email.smtp_port} /></label>
             <label class="field"><span>{t('settings.email.smtp_security')}</span>
               <select class="input" bind:value={form.email.smtp_security}>
@@ -499,7 +500,7 @@
             <h2>{t('settings.network.public_title')}</h2>
             <p class="muted">{t('settings.network.public_text')}</p>
             <label class="field"><span>{t('settings.network.public')}</span>
-              <input class="input" bind:value={netForm.public_url} placeholder="https://monentreprise.duckdns.org" disabled={net.public_url_locked} />
+              <input class="input" bind:value={netForm.public_url} placeholder={`https://${t('examples.subdomain')}.duckdns.org`} disabled={net.public_url_locked} />
               {#if net.public_url_locked}<small class="hint">{t('settings.network.locked')}</small>{/if}
             </label>
             <div class="alert info small">{t('settings.network.domain_help')}</div>
@@ -522,7 +523,7 @@
                     <small class="hint">{t('settings.network.custom_hint')}</small></label>
                 {:else}
                   <label class="field"><span>{t('settings.network.subdomain')}</span>
-                    <span class="suffix"><input class="input" bind:value={netForm.duckdns_subdomain} placeholder="monentreprise" /><span>.duckdns.org</span></span></label>
+                    <span class="suffix"><input class="input" bind:value={netForm.duckdns_subdomain} placeholder={t('examples.subdomain')} /><span>.duckdns.org</span></span></label>
                   <label class="field"><span>{t('settings.network.token')}</span>
                     <input class="input" type="password" autocomplete="off" bind:value={netForm.duckdns_token} />
                     <small class="hint">{t('settings.network.token_hint')}</small></label>
@@ -542,7 +543,7 @@
 
       {:else if tab === 'about'}
         <section class="card card-body about">
-          <img src={themes.active?.mode === 'dark' && ed.assets.logo_dark ? ed.assets.logo_dark : ed.assets.logo} alt={ed.name} />
+          <Logo style="width: 260px; max-width: 100%; margin-bottom: 12px" />
           <dl>
             <dt>{t('settings.about.version')}</dt><dd>{ed.version}</dd>
             <dt>{t('settings.about.author')}</dt><dd>{ed.about.author}</dd>
@@ -585,7 +586,6 @@
   .color { display: flex; gap: 8px; align-items: center; }
   .color input[type='color'] { width: 42px; height: var(--input-h); border: 1px solid var(--border); border-radius: 8px; padding: 2px; background: var(--surface); }
   .editor { border-color: var(--primary); }
-  .about img { width: 260px; max-width: 100%; margin-bottom: 12px; }
   .urls { display: grid; gap: 8px; }
   .url { all: unset; box-sizing: border-box; display: grid; gap: 2px; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); cursor: copy; }
   .url:hover { border-color: var(--primary); background: var(--surface-2); }

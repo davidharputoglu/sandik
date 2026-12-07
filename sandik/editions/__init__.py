@@ -66,6 +66,7 @@ class Edition:
     i18n: dict[str, Any]
     themes: list[dict[str, Any]]
     extra: dict[str, Any] = field(default_factory=dict)
+    logo_tagline: bool = False   # slogan écrit sous le logo, traduit (clé brand.tagline)
 
     def asset_path(self, name: str) -> Path | None:
         filename = self.assets.get(name)
@@ -131,4 +132,5 @@ def load_edition(name_or_path: str) -> Edition:
         i18n=merged("i18n"),
         themes=themes,
         extra={k: v for k, v in raw.items() if k not in known_sections},
+        logo_tagline=bool(meta.get("logo_tagline", False)),
     )

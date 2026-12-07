@@ -26,7 +26,7 @@ router = APIRouter(prefix="/api", tags=["documents"], dependencies=[Depends(requ
 def _get(db: Session, doc_id: int) -> Document:
     doc = db.get(Document, doc_id, options=[selectinload(Document.lines), selectinload(Document.client)])
     if not doc:
-        raise HTTPException(status_code=404, detail="Document introuvable.")
+        raise HTTPException(status_code=404, detail={"code": "not_found", "message": "Document introuvable."})
     return doc
 
 
@@ -58,7 +58,7 @@ def list_documents(type: str | None = None, status: str | None = None, client_id
 @router.post("/documents", status_code=201)
 def create_document(data: DocumentIn, request: Request, db: Session = Depends(get_db)):
     if not data.type:
-        raise HTTPException(status_code=422, detail="Type de document manquant.")
+        raise HTTPException(status_code=422, detail={"code": "doc.unknown_type", "message": "Type de document manquant."})
     doc = svc.create_document(db, request.app.state.edition, data.type, _payload(data))
     db.flush()
     request.app.state.modules.emit("document.created", db=db, document=doc)
@@ -83,7 +83,7 @@ def update_document(doc_id: int, data: DocumentIn, request: Request, db: Session
 def delete_document(doc_id: int, db: Session = Depends(get_db)):
     doc = _get(db, doc_id)
     if "delete" not in svc.allowed_actions(doc):
-        raise HTTPException(status_code=409, detail="Un document émis ne peut pas être supprimé.")
+        raise HTTPException(status_code=409, detail={"code": "doc.not_deletable", "message": "Un document émis ne peut pas être supprimé."})
     db.delete(doc)
     db.commit()
     return {"deleted": True}

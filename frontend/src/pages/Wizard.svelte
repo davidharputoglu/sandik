@@ -2,6 +2,7 @@
 <script>
   // Assistant de premier lancement : langue, dossier des données (bureau), entreprise, thème.
   import { onMount } from 'svelte'
+  import Logo from '../components/Logo.svelte'
   import { api } from '../lib/api.js'
   import { themeName, t, i18n, LANGS, setLang, errorText } from '../lib/i18n.svelte.js'
   import { app, loadSettings } from '../lib/session.svelte.js'
@@ -75,7 +76,7 @@
 
 <div class="wrap">
   <div class="card box">
-    <img class="logo" src={themes.active?.mode === 'dark' && app.edition.assets.logo_dark ? app.edition.assets.logo_dark : app.edition.assets.logo} alt={app.edition.name} />
+    <Logo style="width: 200px; max-width: 70%; margin: 0 auto" />
     <div class="dots">{#each steps as s, i}<span class:on={i <= index}></span>{/each}</div>
 
     {#if restart}
@@ -151,7 +152,6 @@
   .wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px;
     background: radial-gradient(1200px 600px at 10% -10%, color-mix(in srgb, var(--primary) 18%, transparent), transparent), var(--bg); }
   .box { width: 100%; max-width: 620px; padding: 32px; display: grid; gap: 16px; }
-  .logo { width: 200px; max-width: 70%; margin: 0 auto; display: block; }
   h1 { font-size: 21px; } p { margin: -6px 0 0; }
   .dots { display: flex; gap: 6px; justify-content: center; }
   .dots span { width: 28px; height: 4px; border-radius: 4px; background: var(--border); }

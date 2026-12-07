@@ -97,7 +97,10 @@ export function locale() {
 export function errorText(err) {
   if (err?.code === 'network') return t('errors.network')
   if (err?.code && has(`errors.${err.code}`)) return t(`errors.${err.code}`, err.params)
-  return err?.message || t('errors.generic')
+  // message du serveur sans code connu : jamais affiché tel quel (il est en français), seulement son genre
+  const byStatus = { 401: 'errors.auth_required', 403: 'errors.admin_only', 404: 'errors.not_found', 409: 'errors.conflict',
+                     422: 'errors.validation' }
+  return t(byStatus[err?.status] || 'errors.generic')
 }
 
 export function errorDetails(err) {

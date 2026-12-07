@@ -114,7 +114,7 @@ def list_signatures(doc_id: int, db: Session = Depends(get_db)):
 def cancel_signature(doc_id: int, req_id: int, db: Session = Depends(get_db)):
     req = db.get(SignatureRequest, req_id)
     if req is None or req.document_id != doc_id:
-        raise HTTPException(status_code=404, detail="Demande introuvable.")
+        raise HTTPException(status_code=404, detail={"code": "not_found", "message": "Demande introuvable."})
     if req.status == "pending":
         req.status = "cancelled"
         db.commit()

@@ -138,7 +138,7 @@ def catalog_install(module_id: str, request: Request, db: Session = Depends(get_
     _, items = _catalog(request, db)
     item = next((i for i in items if i["id"] == module_id), None)
     if item is None:
-        raise HTTPException(status_code=404, detail="Module absent du catalogue.")
+        raise HTTPException(status_code=404, detail={"code": "not_found", "message": "Module absent du catalogue."})
     data = _download(item["download"], MAX_SIZE)
     if item.get("sha256") and hashlib.sha256(data).hexdigest() != item["sha256"]:
         raise _error("catalog.checksum", "Archive corrompue (empreinte SHA-256 différente).")

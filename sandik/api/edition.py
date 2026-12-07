@@ -31,6 +31,7 @@ def edition_info(request: Request, db: Session = Depends(get_db)):
         "id": ed.id,
         "name": ed.name,
         "tagline": ed.tagline,
+        "logo_tagline": ed.logo_tagline,
         "license": ed.license,
         "about": ed.about,
         "updates_repo": (ed.extra.get("updates") or {}).get("repo", ""),
@@ -76,7 +77,7 @@ def update_setting(key: str, data: dict[str, Any], request: Request, db: Session
                    _=Depends(require_admin)):
     ed = request.app.state.edition
     if key not in KEYS:
-        raise HTTPException(status_code=404, detail="Réglage inconnu.")
+        raise HTTPException(status_code=404, detail={"code": "not_found", "message": "Réglage inconnu."})
     if key == "numbering":
         merged = {**get_setting(db, ed, "numbering"), **data}
         errors = []
@@ -159,7 +160,7 @@ def list_fields(request: Request, entity: str | None = None, db: Session = Depen
 @router.post("/custom-fields", status_code=201)
 def create_field(data: CustomFieldIn, db: Session = Depends(get_db), _=Depends(require_admin)):
     if db.scalar(select(CustomField).where(CustomField.entity == data.entity, CustomField.key == data.key)):
-        raise HTTPException(status_code=409, detail="Un champ avec cette clé existe déjà.")
+        raise HTTPException(status_code=409, detail={"code": "fields.key_taken", "message": "Un champ avec cette clé existe déjà."})
     field = CustomField(**data.model_dump())
     db.add(field)
     db.commit()

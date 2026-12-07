@@ -570,7 +570,8 @@
       "date_before_last": "La date ne peut pas être antérieure à celle du dernier document émis ({date}).",
       "action_not_allowed": "Action impossible dans l'état actuel du document.",
       "deposit_percent": "Le pourcentage d'acompte doit être compris entre 0 et 100.",
-      "deposit_empty": "Le devis n'a aucun montant."
+      "deposit_empty": "Le devis n'a aucun montant.",
+      "not_deletable": "Un document émis ne peut pas être supprimé."
     },
     "client": {
       "not_found": "Client introuvable."
@@ -653,6 +654,21 @@
       "manual_package": "Paquet .deb/.rpm : installez la mise à jour vous-même (droits administrateur).",
       "manual_docker": "Docker : mettez à jour l'image du conteneur.",
       "manual_manual": "Installation manuelle : téléchargez la nouvelle version."
+    },
+    "not_found": "Élément introuvable (il a peut-être été supprimé).",
+    "auth_required": "Connexion requise.",
+    "conflict": "Opération impossible dans l'état actuel.",
+    "auth_disabled": "Pas de comptes sur la version bureau : la connexion est désactivée.",
+    "not_desktop": "Disponible uniquement sur la version bureau.",
+    "facturx": {
+      "not_issued": "Le fichier Factur-X n'existe que pour les factures et avoirs émis."
+    },
+    "location": {
+      "invalid": "Ce dossier ne peut pas être utilisé.",
+      "not_desktop": "Disponible uniquement sur la version bureau."
+    },
+    "fields": {
+      "key_taken": "Un champ avec cette clé existe déjà."
     }
   },
   "wizard": {
@@ -924,5 +940,13 @@
       "no_release": "Aucune version publiée pour l'instant sur GitHub (ou dépôt privé sans jeton).",
       "vendor": "Les nouvelles versions de l'application vous sont fournies directement par votre prestataire. Les modules sont, eux, mis à jour automatiquement."
     }
+  },
+  "brand": {
+    "tagline": "CRM • Devis • Factures"
+  },
+  "examples": {
+    "subdomain": "monentreprise",
+    "email": "client@exemple.fr",
+    "smtp": "smtp.exemple.fr"
   }
 }

@@ -1,15 +1,14 @@
 <script>
   import { api } from '../lib/api.js'
+  import Logo from '../components/Logo.svelte'
   import { app } from '../lib/session.svelte.js'
   import { t, errorText } from '../lib/i18n.svelte.js'
-  import { themes } from '../lib/theme.svelte.js'
 
   let { onsignedin } = $props()
   const setup = $derived(app.auth?.needs_setup)
   let form = $state({ name: '', email: '', password: '' })
   let error = $state('')
   let busy = $state(false)
-  const logo = $derived(themes.active?.mode === 'dark' && app.edition.assets.logo_dark ? app.edition.assets.logo_dark : app.edition.assets.logo)
 
   async function submit(e) {
     e.preventDefault()
@@ -28,7 +27,7 @@
 
 <div class="wrap">
   <form class="card box" onsubmit={submit}>
-    <img class="logo" src={logo} alt={app.edition.name} />
+    <Logo style="width: 220px; max-width: 80%; margin: 0 auto 6px" />
     <h1>{setup ? t('auth.setup_title') : t('auth.login_title')}</h1>
     {#if setup}<p class="muted">{t('auth.setup_intro')}</p>{/if}
     {#if setup}
@@ -53,7 +52,6 @@
       var(--bg);
   }
   .box { width: 100%; max-width: 400px; padding: 32px; display: grid; gap: 16px; }
-  .logo { width: 220px; max-width: 80%; margin: 0 auto 6px; display: block; }
   h1 { font-size: 20px; text-align: center; }
   p { margin: -6px 0 0; text-align: center; }
   .btn { width: 100%; height: 42px; }

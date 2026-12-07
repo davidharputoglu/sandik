@@ -1,6 +1,7 @@
 <script>
   import Icon from './Icon.svelte'
   import AccountModal from './AccountModal.svelte'
+  import Logo from './Logo.svelte'
   import { app } from '../lib/session.svelte.js'
   import { route, go } from '../lib/router.svelte.js'
   import { themeName, t, i18n, LANGS, setLang } from '../lib/i18n.svelte.js'
@@ -9,7 +10,6 @@
 
   let { open = $bindable(false) } = $props()
   const ed = $derived(app.edition)
-  const logo = $derived(themes.active?.sidebar_mode === 'dark' && ed.assets.logo_dark ? ed.assets.logo_dark : ed.assets.logo)
 
   const groups = $derived([
     { items: [{ path: '/', icon: 'dashboard', label: t('nav.dashboard') }] },
@@ -48,7 +48,7 @@
 
 <aside class="sidebar" class:open>
   <div class="brand">
-    <a href="#/" onclick={() => (open = false)}><img src={logo} alt={ed.name} /></a>
+    <a href="#/" onclick={() => (open = false)}><Logo dark="sidebar" style="max-width: 190px" /></a>
   </div>
 
   <nav class="nav" aria-label={t('nav.main')}>
