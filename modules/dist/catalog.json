@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "btp",
+      "name": "Bâtiment & travaux",
+      "version": "1.0.0",
+      "description": "Ouvrages à prix composés, situations de travaux, métrés, retenue de garantie, autoliquidation en sous-traitance, mentions décennale et TVA à taux réduit.",
+      "categories": [
+        "btp",
+        "artisanat"
+      ],
+      "license": "AGPL-3.0-or-later",
+      "author": "David HARPUTOGLU",
+      "names": {
+        "en": "Construction",
+        "tr": "İnşaat ve yapı"
+      },
+      "descriptions": {
+        "en": "Composite-price works, progress billing, measurements, retention, reverse charge for subcontracting, ten-year insurance and reduced-VAT notices.",
+        "tr": "Bileşik fiyatlı iş kalemleri, hakediş faturaları, metrajlar, teminat kesintisi, taşeronlukta KDV tersine yükleme, sigorta ve indirimli KDV ibareleri."
+      },
+      "file": "btp-1.0.0.zip",
+      "size": 14801,
+      "sha256": "5e0a6f4ba27c1f78fb00669219dfa884702283ea1daac56d843a40f6bb3cdd82"
+    },
+    {
+      "id": "metiers",
+      "name": "Packs métiers",
+      "version": "1.0.0",
+      "description": "Catalogues prêts à l'emploi pour 15 métiers (maçonnerie, plomberie, électricité, coiffure, conseil, formation, traiteur, garage, micro-entreprise…) avec unités, TVA et prix indicatifs.",
+      "categories": [
+        "general",
+        "btp",
+        "services",
+        "commerce",
+        "artisanat",
+        "conseil"
+      ],
+      "license": "AGPL-3.0-or-later",
+      "author": "David HARPUTOGLU",
+      "names": {
+        "en": "Trade packs",
+        "tr": "Meslek paketleri"
+      },
+      "descriptions": {
+        "en": "Ready-made catalogues for 15 trades (masonry, plumbing, electrical, hairdressing, consulting, training, catering, car repair, micro-enterprise…) with units, VAT and indicative prices.",
+        "tr": "15 meslek için hazır kataloglar (duvarcılık, tesisat, elektrik, kuaförlük, danışmanlık, eğitim, ikram, oto tamir, mikro işletme…): birimler, KDV ve gösterge fiyatlar."
+      },
+      "file": "metiers-1.0.0.zip",
+      "size": 10621,
+      "sha256": "f448de9c93b086e77b77a719021742ed217dea35bda2e056d377084d6eeac38a"
+    },
+    {
+      "id": "modele",
+      "name": "Module modèle",
+      "version": "1.0.0",
+      "description": "Point de départ pour écrire un module : page, API, données, champ personnalisé, événement, mention PDF et tâche de fond.",
+      "categories": [
+        "exemple"
+      ],
+      "license": "AGPL-3.0-or-later",
+      "author": "David HARPUTOGLU",
+      "names": {
+        "en": "Template module",
+        "tr": "Şablon modül"
+      },
+      "descriptions": {
+        "en": "Starting point to write a module: page, API, data, custom field, event, PDF notice and background job.",
+        "tr": "Modül yazmak için başlangıç noktası: sayfa, API, veri, özel alan, olay, PDF ibaresi ve arka plan görevi."
+      },
+      "file": "modele-1.0.0.zip",
+      "size": 2848,
+      "sha256": "9ff195cbfb3662101db6c6070d097e020b9abb37952366b912a46668dc45cd8a"
+    },
+    {
+      "id": "recurrence",
+      "name": "Factures récurrentes",
+      "version": "1.0.0",
+      "description": "Abonnements, contrats d'entretien, loyers : factures créées automatiquement chaque semaine, mois, trimestre ou année, émises et envoyées par e-mail si vous le souhaitez.",
+      "categories": [
+        "abonnements",
+        "general",
+        "services"
+      ],
+      "license": "AGPL-3.0-or-later",
+      "author": "David HARPUTOGLU",
+      "names": {
+        "en": "Recurring invoices",
+        "tr": "Tekrarlayan faturalar"
+      },
+      "descriptions": {
+        "en": "Subscriptions, maintenance contracts, rents: invoices created automatically every week, month, quarter or year, issued and emailed if you wish.",
+        "tr": "Abonelikler, bakım sözleşmeleri, kiralar: her hafta, ay, çeyrek veya yıl otomatik oluşturulan, isterseniz kesilip e-postayla gönderilen faturalar."
+      },
+      "file": "recurrence-1.0.0.zip",
+      "size": 9130,
+      "sha256": "6c4a15e1938f814565ed82e9104dc0b0fbc20784bf32829ba1bfc2e0f179ef94"
+    },
+    {
+      "id": "relances",
+      "name": "Relances des impayés",
+      "version": "1.0.0",
+      "description": "Factures en retard de paiement, relances par e-mail en trois niveaux (rappel, relance, mise en demeure), automatiques ou manuelles, avec historique.",
+      "categories": [
+        "general",
+        "finance"
+      ],
+      "license": "AGPL-3.0-or-later",
+      "author": "David HARPUTOGLU",
+      "names": {
+        "en": "Payment reminders",
+        "tr": "Ödeme hatırlatmaları"
+      },
+      "descriptions": {
+        "en": "Overdue invoices, three-level email reminders (reminder, follow-up, formal notice), automatic or manual, with history.",
+        "tr": "Vadesi geçmiş faturalar, üç aşamalı e-posta hatırlatmaları (hatırlatma, takip, ihtar), otomatik veya elle, geçmişiyle."
+      },
+      "file": "relances-1.0.0.zip",
+      "size": 9719,
+      "sha256": "665b33659aa839df46fe545f14af0b759150ec6037411c4fafcda5257f956dd5"
+    },
+    {
+      "id": "stock",
+      "name": "Stock",
+      "version": "1.0.0",
+      "description": "Quantités en stock des articles, entrées et sorties, inventaire, alertes de seuil ; sortie automatique à l'émission des factures.",
+      "categories": [
+        "commerce",
+        "artisanat"
+      ],
+      "license": "AGPL-3.0-or-later",
+      "author": "David HARPUTOGLU",
+      "names": {
+        "en": "Stock",
+        "tr": "Stok"
+      },
+      "descriptions": {
+        "en": "Stock quantities for items, receipts and issues, stocktaking, low-stock alerts; automatic issue when invoices are issued.",
+        "tr": "Ürün stok miktarları, giriş ve çıkışlar, sayım, eşik uyarıları; faturalar kesildiğinde otomatik çıkış."
+      },
+      "file": "stock-1.0.0.zip",
+      "size": 6082,
+      "sha256": "e79be1c875d3108f672aeac74192bd96b25e9ce87bcd1f657869521e2bd3eeda"
+    },
+    {
+      "id": "temps",
+      "name": "Suivi du temps",
+      "version": "1.0.0",
+      "description": "Notez le temps passé par client et facturez-le en un clic : prestataires, consultants, freelances, artisans.",
+      "categories": [
+        "services",
+        "conseil",
+        "general"
+      ],
+      "license": "AGPL-3.0-or-later",
+      "author": "David HARPUTOGLU",
+      "names": {
+        "en": "Time tracking",
+        "tr": "Zaman takibi"
+      },
+      "descriptions": {
+        "en": "Record time spent per client and invoice it in one click: service providers, consultants, freelancers, tradespeople.",
+        "tr": "Müşteri başına harcanan zamanı kaydedin ve tek tıkla faturalayın: hizmet sağlayıcılar, danışmanlar, serbest çalışanlar, ustalar."
+      },
+      "file": "temps-1.0.0.zip",
+      "size": 6126,
+      "sha256": "d9b854686e7de14edd9c2b625b5ec07c6f0c5a6f93c677c5e2dc6cb4dcc2bac6"
+    }
+  ]
+}

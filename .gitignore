@@ -17,3 +17,6 @@ frontend/node_modules/
 *.db-wal
 *.db-shm
 data/
+
+# catalogue des modules publié dans le dépôt (lu par l'application)
+!modules/dist/
