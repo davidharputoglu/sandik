@@ -3,7 +3,7 @@
   import { onMount } from 'svelte'
   import Logo from '../components/Logo.svelte'
   import { api } from '../lib/api.js'
-  import { themeName, t, has, errorText, errorDetails, label } from '../lib/i18n.svelte.js'
+  import { themeName, t, has, errorText, errorDetails, label, local } from '../lib/i18n.svelte.js'
   import { app, loadSettings } from '../lib/session.svelte.js'
   import { themes, selectTheme, setCustomThemes, complete, applyTheme } from '../lib/theme.svelte.js'
   import { toast } from '../lib/toast.svelte.js'
@@ -385,7 +385,7 @@
           {#if modules.length}
             <table class="table"><thead><tr><th>{t('settings.modules.name')}</th><th>{t('settings.modules.version')}</th><th>{t('doc.status')}</th><th></th></tr></thead>
               <tbody>{#each modules as m}
-                <tr><td><strong>{m.name}</strong><div class="muted small">{m.description || ''}</div></td><td>{m.version || ''}</td>
+                <tr><td><strong>{local(m.names, m.name)}</strong><div class="muted small">{local(m.descriptions, m.description || '')}</div></td><td>{m.version || ''}</td>
                   <td><span class="badge {m.active ? 'success' : ''}">{m.active ? t('settings.modules.active') : t(`settings.modules.reason_${m.reason}`)}</span></td>
                   <td class="num">{#if isAdmin}
                     {#if m.reason !== 'restart' && m.reason !== 'edition'}<button class="btn sm" onclick={() => toggleModule(m)}>{m.active ? t('settings.modules.disable') : t('settings.modules.enable')}</button>{/if}

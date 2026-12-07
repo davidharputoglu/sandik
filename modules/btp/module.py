@@ -24,27 +24,21 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 
 from sandik.models import Article, Document
-from sandik.modules import Module, ModuleError
+from sandik.modules import Module, ModuleError, ModuleTexts
 from sandik.schemas import dump_document
 from sandik.services import documents as svc
 from sandik.services.settings_store import get_setting
 
-REDUCED_VAT_TEXT = (
-    "Attestation du client (taux réduit de TVA, art. 279-0 bis et 278-0 bis A du CGI) : en qualité de preneur, "
-    "j'atteste que les travaux portent sur des locaux à usage d'habitation achevés depuis plus de deux ans et "
-    "qu'ils n'ont pas pour effet, sur une période de deux ans au plus, de concourir à la production d'un immeuble "
-    "neuf ni d'augmenter de plus de 10 % la surface de plancher des locaux existants."
-)
+TX = ModuleTexts(Path(__file__).parent)
+# Textes par défaut des mentions légales : traduits (i18n/<langue>.json), modifiables dans les réglages.
+TEXT_DEFAULTS = ("decennale_area", "reduced_vat_text", "autoliquidation_text")
 DEFAULTS: dict[str, Any] = {
     "decennale_insurer": "",
     "decennale_policy": "",
-    "decennale_area": "France métropolitaine",
     "decennale_on_quotes": True,
     "decennale_on_invoices": True,
     "reduced_vat_mention": True,
-    "reduced_vat_text": REDUCED_VAT_TEXT,
     "retention_percent": "5",
-    "autoliquidation_text": "Autoliquidation : TVA due par le preneur assujetti (art. 283-2 nonies du CGI).",
     "default_coefficient": "1.35",
 }
 CENT = Decimal("0.01")
@@ -91,6 +85,7 @@ class OuvrageIn(BaseModel):
 class SituationIn(BaseModel):
     percents: dict[str, Decimal]
     retention_percent: Decimal | None = None
+    lang: str = "fr"  # langue des libellés de la facture de situation
 
 
 class MetreIn(BaseModel):
@@ -109,20 +104,21 @@ class Btp(Module):
         history = ctx.store("situations")
         router = APIRouter()
 
-        def config(db) -> dict:
-            return {**DEFAULTS, **ctx.get_config(db)}
+        def config(db, lang: str | None = "fr") -> dict:
+            """Réglages ; les mentions non personnalisées sont données dans la langue demandée."""
+            return {**DEFAULTS, **{k: TX.get(k, lang) for k in TEXT_DEFAULTS}, **ctx.get_config(db)}
 
         # ---------------------------------------------------------------- réglages
         @router.get("/config")
-        def get_config():
+        def get_config(lang: str = "fr"):
             with ctx.sessionmaker() as db:
-                return config(db)
+                return config(db, lang)
 
         @router.put("/config")
-        def put_config(data: dict):
+        def put_config(data: dict, lang: str = "fr"):
             with ctx.sessionmaker() as db:
-                ctx.set_config(db, {k: v for k, v in data.items() if k in DEFAULTS})
-                return config(db)
+                ctx.set_config(db, {k: v for k, v in data.items() if k in DEFAULTS or k in TEXT_DEFAULTS})
+                return config(db, lang)
 
         # ---------------------------------------------------------------- ouvrages
         @router.get("/ouvrages")
@@ -150,7 +146,7 @@ class Btp(Module):
                 return {"deleted": ouvrages.delete(db, oid)}
 
         @router.post("/ouvrages/{oid}/catalogue")
-        def to_catalogue(oid: int):
+        def to_catalogue(oid: int, lang: str = "fr"):
             """Crée ou met à jour l'article du catalogue correspondant (prix de vente calculé)."""
             with ctx.sessionmaker() as db:
                 o = ouvrages.get(db, oid)
@@ -160,7 +156,7 @@ class Btp(Module):
                 if art is None:
                     art = Article(label=o["label"])
                     db.add(art)
-                names = {"fourniture": "Fournitures", "main_oeuvre": "Main-d'œuvre", "materiel": "Matériel"}
+                names = {k: TX.get(f"kind_{k}", lang) for k in ("fourniture", "main_oeuvre", "materiel")}
                 detail = "\n".join(f"{names.get(c.get('kind'), '')} : {c.get('label')} ({c.get('qty')} {c.get('unit') or ''})".strip()
                                    for c in o.get("components") or [] if c.get("label"))
                 art.reference, art.label, art.unit = o.get("code") or "", o["label"], o.get("unit") or "u"
@@ -185,7 +181,7 @@ class Btp(Module):
         def get_quote(db, quote_id: int) -> Document:
             q = db.get(Document, quote_id)
             if q is None or q.type != "quote":
-                raise HTTPException(404, "Devis introuvable.")
+                raise HTTPException(404)
             return q
 
         @router.get("/situations")
@@ -218,7 +214,7 @@ class Btp(Module):
             with ctx.sessionmaker() as db:
                 q = get_quote(db, quote_id)
                 if q.status != "accepted":
-                    raise ModuleError("Le devis doit être accepté avant de facturer une situation.")
+                    raise ModuleError("Le devis doit être accepté avant de facturer une situation.", "not_accepted")
                 done = done_situations(db, q.id)
                 previous = done[-1].get("percents", {}) if done else {}
                 lines, cumul, base, billed = [], {}, Decimal(0), Decimal(0)
@@ -231,7 +227,8 @@ class Btp(Module):
                     prev = dec(previous.get(str(ln.id)))
                     pct = data.percents.get(str(ln.id), prev)
                     if pct < prev or pct > 100:
-                        raise ModuleError(f"« {ln.label} » : l'avancement doit être compris entre {prev} % et 100 %.")
+                        raise ModuleError(f"« {ln.label} » : l'avancement doit être compris entre {prev} % et 100 %.",
+                                          "progress_range", label=ln.label, prev=prev.normalize())
                     cumul[str(ln.id)] = str(pct)
                     base += ln.total_ht
                     billed += ln.total_ht * pct / 100
@@ -239,12 +236,13 @@ class Btp(Module):
                     if delta == 0:
                         continue
                     lines.append({
-                        "kind": "item", "label": f"{ln.label} — avancement cumulé {pct.normalize():f} % (précédent {prev.normalize():f} %)",
+                        "kind": "item", "label": TX.get("situation_line", data.lang, label=ln.label, pct=f"{pct.normalize():f}",
+                                                        prev=f"{prev.normalize():f}"),
                         "reference": ln.reference, "quantity": delta, "unit": "%",
                         "unit_price": (ln.total_ht / 100).quantize(Decimal("0.0001")), "vat_rate": ln.vat_rate,
                     })
                 if not any(x["kind"] == "item" for x in lines):
-                    raise ModuleError("Aucun avancement nouveau à facturer.")
+                    raise ModuleError("Aucun avancement nouveau à facturer.", "nothing_new")
                 number = (done[-1]["number"] + 1) if done else 1
                 extra: dict[str, Any] = {"kind": "situation", "situation": number, "quote_number": q.number}
                 retention = data.retention_percent if data.retention_percent is not None else dec(config(db)["retention_percent"])
@@ -253,11 +251,12 @@ class Btp(Module):
                 if (q.extra or {}).get("btp_chantier"):
                     extra["btp_chantier"] = q.extra["btp_chantier"]
                 doc = svc.create_document(db, ctx.edition, "invoice", {
-                    "client_id": q.client_id, "title": f"Situation n° {number} — {q.title or q.number}", "lines": lines,
+                    "client_id": q.client_id, "lines": lines,
+                    "title": TX.get("situation_title", data.lang, number=number, title=q.title or q.number),
                     "operation_nature": q.operation_nature, "vat_on_debits": q.vat_on_debits,
                     "vat_exemption_text": q.vat_exemption_text, "delivery_address": q.delivery_address, "extra": extra,
-                    "notes": f"Situation de travaux n° {number} du devis {q.number}. "
-                             f"Avancement global : {(billed / base * 100 if base else 0):.1f} %.",
+                    "notes": TX.get("situation_notes", data.lang, number=number, quote=q.number,
+                                    progress=f"{(billed / base * 100 if base else 0):.1f}"),
                 })
                 doc.source_id = q.id
                 db.flush()
@@ -281,7 +280,7 @@ class Btp(Module):
             with ctx.sessionmaker() as db:
                 doc = db.get(Document, data.document_id)
                 if doc is None or not svc.is_editable(doc):
-                    raise ModuleError("Ce document ne peut plus être modifié.")
+                    raise ModuleError("Ce document ne peut plus être modifié.", "not_editable")
                 lines = [{f: getattr(ln, f) for f in svc.LINE_FIELDS} for ln in doc.lines]
                 lines.append({"kind": "item", "label": data.label, "description": data.detail, "unit": data.unit,
                               "quantity": data.quantity.quantize(Decimal("0.001"), rounding=ROUND_HALF_UP),
@@ -293,11 +292,9 @@ class Btp(Module):
 
         ctx.add_router(router)
         url = ctx.add_static(Path(__file__).parent / "static")
-        ctx.add_menu({"fr": "Bâtiment", "en": "Construction", "tr": "İnşaat"}, f"{url}/", icon="hammer")
-        ctx.add_field("client", "btp_autoliquidation",
-                      {"fr": "Sous-traitance BTP : autoliquidation de la TVA", "en": "Construction subcontracting: VAT reverse charge",
-                       "tr": "İnşaat taşeronluğu: KDV tersine yükleme"}, type="boolean")
-        ctx.add_field("document", "btp_chantier", {"fr": "Chantier", "en": "Site", "tr": "Şantiye"}, show_on_pdf=True)
+        ctx.add_menu(TX.label("menu"), f"{url}/", icon="hammer")
+        ctx.add_field("client", "btp_autoliquidation", TX.label("field_autoliquidation"), type="boolean")
+        ctx.add_field("document", "btp_chantier", TX.label("field_chantier"), show_on_pdf=True)
 
         # ---------------------------------------------------------------- autoliquidation (sous-traitance)
         def reverse_charge(client) -> bool:
@@ -315,28 +312,29 @@ class Btp(Module):
 
         def check_reverse_charge(db, document):
             if reverse_charge(document.client) and any(ln.kind == "item" and ln.vat_rate != 0 for ln in document.lines):
-                raise ModuleError("Sous-traitance BTP : la TVA doit être à 0 % avec la mention d'autoliquidation.")
+                raise ModuleError("Sous-traitance BTP : la TVA doit être à 0 % avec la mention d'autoliquidation.",
+                                  "reverse_charge_vat")
 
         ctx.on("document.created", apply_reverse_charge)
         ctx.on("document.updated", apply_reverse_charge)
         ctx.on("document.before_issue", check_reverse_charge)
 
         # ---------------------------------------------------------------- mentions sur les PDF
-        def decennale(document, db, settings):
-            c = config(db)
+        def decennale(document, db, settings, lang=None):
+            c = config(db, lang)
             wanted = (document.type == "quote" and c["decennale_on_quotes"]) or \
                      (document.type == "invoice" and c["decennale_on_invoices"])
             if not wanted or not c["decennale_insurer"]:
                 return None
-            parts = [f"Assurance décennale : {c['decennale_insurer']}"]
+            parts = [TX.get("decennale_insurer", lang, insurer=c["decennale_insurer"])]
             if c["decennale_policy"]:
-                parts.append(f"contrat n° {c['decennale_policy']}")
+                parts.append(TX.get("decennale_policy", lang, policy=c["decennale_policy"]))
             if c["decennale_area"]:
-                parts.append(f"couverture géographique : {c['decennale_area']}")
+                parts.append(TX.get("decennale_area_label", lang, area=c["decennale_area"]))
             return ", ".join(parts) + "."
 
-        def reduced_vat(document, db, settings):
-            c = config(db)
+        def reduced_vat(document, db, settings, lang=None):
+            c = config(db, lang)
             if not c["reduced_vat_mention"] or document.type not in ("quote", "invoice") or reverse_charge(document.client):
                 return None
             rates = {ln.vat_rate.normalize() for ln in document.lines if ln.kind == "item"}

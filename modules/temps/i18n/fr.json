@@ -1,0 +1,40 @@
+{
+  "name": "Suivi du temps",
+  "description": "Notez le temps passé par client et facturez-le en un clic : prestataires, consultants, freelances, artisans.",
+  "ui": {
+    "title": "Suivi du temps",
+    "subtitle": "Notez vos heures par client, puis facturez-les en un clic.",
+    "to_bill": "Heures à facturer",
+    "to_bill_amount": "Montant à facturer (HT)",
+    "this_month": "Heures ce mois-ci",
+    "new_entry": "Nouvelle saisie",
+    "date": "Date",
+    "client": "Client",
+    "project": "Projet (facultatif)",
+    "description": "Travail effectué",
+    "hours": "Heures",
+    "rate": "Taux horaire HT",
+    "vat": "TVA %",
+    "add": "Ajouter",
+    "all_clients": "Tous les clients",
+    "only_unbilled": "Non facturé seulement",
+    "group": "Regrouper par projet",
+    "bill": "Facturer la sélection",
+    "amount": "Montant HT",
+    "status": "État",
+    "billed": "Facturé {n}",
+    "unbilled": "À facturer",
+    "empty": "Aucune saisie.",
+    "select": "Cochez les temps à facturer (un seul client).",
+    "created": "Facture brouillon créée",
+    "added": "Temps ajouté",
+    "confirm_delete": "Supprimer cette saisie ?",
+    "err_already_invoiced": "Ce temps est déjà facturé.",
+    "err_some_invoiced": "Certaines saisies sont déjà facturées.",
+    "err_one_client": "Choisissez les temps d'un seul client."
+  },
+  "server": {
+    "menu": "Suivi du temps",
+    "invoice_title": "Prestations du {start} au {end}"
+  }
+}

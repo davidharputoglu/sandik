@@ -7,5 +7,17 @@ entry = "module:Stock"
 categories = ["commerce", "artisanat"]
 license = "AGPL-3.0-or-later"
 author = "David HARPUTOGLU"
-names = { en = "Stock", tr = "Stok" }
-descriptions = { en = "Stock quantities for items, receipts and issues, stocktaking, low-stock alerts; automatic issue when invoices are issued.", tr = "Ürün stok miktarları, giriş ve çıkışlar, sayım, eşik uyarıları; faturalar kesildiğinde otomatik çıkış." }
+
+[module.names]
+en = "Stock"
+tr = "Stok"
+es = "Existencias"
+it = "Magazzino"
+pt = "Stock"
+
+[module.descriptions]
+en = "Stock quantities for items, receipts and issues, stocktaking, low-stock alerts; automatic issue when invoices are issued."
+tr = "Ürün stok miktarları, giriş ve çıkışlar, sayım, eşik uyarıları; faturalar kesildiğinde otomatik çıkış."
+es = "Existencias de los artículos, entradas y salidas, inventario, alertas de umbral; salida automática al emitir las facturas."
+it = "Giacenze degli articoli, carichi e scarichi, inventario, avvisi di soglia; scarico automatico all'emissione delle fatture."
+pt = "Stock dos artigos, entradas e saídas, inventário, alertas de limiar; saída automática ao emitir as faturas."

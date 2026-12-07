@@ -93,7 +93,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(ModuleError)
     async def module_error(_: Request, exc: ModuleError):
-        return JSONResponse(status_code=422, content={"detail": {"code": "module", "message": str(exc), "details": [], "params": {}}})
+        params = {**getattr(exc, "params", {}), **({"key": exc.key} if getattr(exc, "key", None) else {})}
+        return JSONResponse(status_code=422, content={"detail": {"code": "module", "message": str(exc), "details": [],
+                                                                 "params": params}})
 
     # Modules (après le cœur, avant l'interface qui capte toutes les autres adresses)
     modules_dir = settings.data_dir / "modules"

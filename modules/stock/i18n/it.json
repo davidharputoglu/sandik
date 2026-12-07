@@ -1,0 +1,42 @@
+{
+  "name": "Magazzino",
+  "description": "Giacenze degli articoli, carichi e scarichi, inventario, avvisi di soglia; scarico automatico all'emissione delle fatture.",
+  "ui": {
+    "title": "Magazzino",
+    "subtitle": "Quantità in giacenza, carichi, scarichi e inventario. Le fatture emesse scaricano le quantità vendute; le note di credito le ricaricano.",
+    "tracked": "Articoli gestiti",
+    "value": "Valore del magazzino (prezzo di vendita IVA esclusa)",
+    "alerts": "Sotto soglia",
+    "t_articles": "Articoli",
+    "t_moves": "Movimenti",
+    "search": "Cerca…",
+    "only_tracked": "Solo articoli gestiti",
+    "article": "Articolo",
+    "location": "Ubicazione",
+    "quantity": "Quantità",
+    "min": "Soglia di avviso",
+    "manage": "Gestisci",
+    "start": "Gestire a magazzino",
+    "date": "Data",
+    "delta": "Movimento",
+    "after": "Giacenza dopo",
+    "reason": "Causale",
+    "operation": "Operazione",
+    "in": "Carico (consegna, acquisto)",
+    "out": "Scarico (rottura, uso interno)",
+    "count": "Inventario (quantità contata)",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "saved": "Magazzino aggiornato",
+    "empty": "Nessun articolo. Crei i suoi articoli nel Catalogo.",
+    "low": "da riordinare",
+    "reason_in": "Carico",
+    "reason_out": "Scarico",
+    "reason_count": "Inventario",
+    "reason_invoice": "Fattura {number}",
+    "reason_credit_note": "Nota di credito {number}"
+  },
+  "server": {
+    "menu": "Magazzino"
+  }
+}

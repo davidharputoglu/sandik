@@ -157,7 +157,7 @@ def build_pdf(request: Request, db: Session, doc: Document, lang: str) -> tuple[
         from ..services.signatures import proof_for_pdf, signed_request
 
         signature = proof_for_pdf(signed_request(db, doc))
-    mentions = _field_mentions(request, db, doc, labels.lang) + request.app.state.modules.mentions(doc, db, ctx["settings"])
+    mentions = _field_mentions(request, db, doc, labels.lang) + request.app.state.modules.mentions(doc, db, ctx["settings"], labels.lang)
     pdf = render_pdf(data, ctx["settings"]["company"], ctx["settings"], lang=labels.lang, accent=ctx["accent"],
                      logo=ctx["logo"], title=title, mentions_extra=mentions, signature=signature)
     if _facturx_wanted(doc):

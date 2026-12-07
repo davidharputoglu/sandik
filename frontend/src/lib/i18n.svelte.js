@@ -112,3 +112,8 @@ export function label(value) {
   if (value && typeof value === 'object') return value[i18n.lang] || value.en || value.fr || Object.values(value)[0] || ''
   return value ?? ''
 }
+
+/** Texte traduit d'un module : {langue: texte} complété par le texte par défaut (français). */
+export function local(names, fallback = '') {
+  return label({ ...(names || {}), fr: names?.fr || fallback }) || fallback
+}

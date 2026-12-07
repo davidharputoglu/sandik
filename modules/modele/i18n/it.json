@@ -1,0 +1,14 @@
+{
+  "name": "Modulo di esempio",
+  "description": "Punto di partenza per scrivere un modulo: pagina, API, dati, campo personalizzato, evento, dicitura PDF e attività in background.",
+  "ui": {
+    "title": "Modulo di esempio",
+    "add": "Aggiungi",
+    "edition": "Edizione: {name}",
+    "err_refused": "Il modulo di esempio rifiuta questo oggetto di fattura."
+  },
+  "server": {
+    "menu": "Modulo di esempio",
+    "field_note": "Nota del modulo di esempio"
+  }
+}

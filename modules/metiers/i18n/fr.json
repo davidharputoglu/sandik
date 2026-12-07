@@ -1,0 +1,28 @@
+{
+  "name": "Packs métiers",
+  "description": "Catalogues prêts à l'emploi pour 15 métiers (maçonnerie, plomberie, électricité, coiffure, conseil, formation, traiteur, garage, micro-entreprise…) avec unités, TVA et prix indicatifs.",
+  "ui": {
+    "title": "Packs métiers",
+    "subtitle": "Remplissez votre catalogue en un clic avec les prestations types de votre métier. Les prix sont indicatifs : adaptez-les ensuite dans Catalogue.",
+    "all": "Tous les métiers",
+    "import": "Importer la sélection",
+    "imported": "{n} article(s) ajouté(s), {s} déjà présent(s)",
+    "exists": "déjà au catalogue",
+    "franchise": "Passe aussi en franchise en base de TVA (art. 293 B du CGI).",
+    "exemption": "Propose la mention d’exonération de TVA de la formation.",
+    "exemption_title": "Mention d’exonération par défaut",
+    "exemption_hint": "Ajoutée automatiquement aux devis et factures dont toutes les lignes sont à 0 % de TVA (ex. organisme de formation). Laissez vide pour ne rien ajouter.",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "confirm_franchise": "Ce pack passe votre entreprise en franchise en base de TVA (pas de TVA facturée). Continuer ?",
+    "cat_btp": "Bâtiment & travaux",
+    "cat_artisanat": "Artisanat",
+    "cat_services": "Services",
+    "cat_conseil": "Conseil & formation",
+    "cat_commerce": "Commerce",
+    "cat_general": "Tous métiers"
+  },
+  "server": {
+    "menu": "Packs métiers"
+  }
+}

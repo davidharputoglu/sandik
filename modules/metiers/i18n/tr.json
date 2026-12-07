@@ -1,0 +1,28 @@
+{
+  "name": "Meslek paketleri",
+  "description": "15 meslek için hazır kataloglar (duvarcılık, tesisat, elektrik, kuaförlük, danışmanlık, eğitim, ikram, oto tamir, mikro işletme…): birimler, KDV ve gösterge fiyatlar.",
+  "ui": {
+    "title": "Meslek paketleri",
+    "subtitle": "Mesleğinizin tipik hizmetleriyle kataloğunuzu tek tıkla doldurun. Fiyatlar gösterge niteliğindedir: Katalog bölümünden uyarlayın.",
+    "all": "Tüm meslekler",
+    "import": "Seçimi içe aktar",
+    "imported": "{n} ürün eklendi, {s} zaten vardı",
+    "exists": "katalogda var",
+    "franchise": "Ayrıca KDV muafiyeti rejimine geçer (Fransız Vergi Kanunu md. 293 B).",
+    "exemption": "Eğitim KDV muafiyeti ibaresini önerir.",
+    "exemption_title": "Varsayılan muafiyet ibaresi",
+    "exemption_hint": "Tüm satırları %0 KDV olan teklif ve faturalara otomatik eklenir (ör. eğitim kurumu). Hiçbir şey eklememek için boş bırakın.",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "confirm_franchise": "Bu paket işletmenizi KDV muafiyeti rejimine geçirir (KDV faturalanmaz). Devam edilsin mi?",
+    "cat_btp": "İnşaat",
+    "cat_artisanat": "Zanaat",
+    "cat_services": "Hizmetler",
+    "cat_conseil": "Danışmanlık ve eğitim",
+    "cat_commerce": "Ticaret",
+    "cat_general": "Tüm meslekler"
+  },
+  "server": {
+    "menu": "Meslek paketleri"
+  }
+}

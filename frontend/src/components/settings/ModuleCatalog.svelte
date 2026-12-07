@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later — Copyright (C) 2026 David HARPUTOGLU -->
 <script>
   import { api } from '../../lib/api.js'
-  import { t, i18n, errorText } from '../../lib/i18n.svelte.js'
+  import { t, i18n, errorText, local } from '../../lib/i18n.svelte.js'
   import { toast } from '../../lib/toast.svelte.js'
   import Icon from '../Icon.svelte'
 
@@ -52,8 +52,8 @@
     <div class="cards">
       {#each shown as m (m.id)}
         <article class="mod">
-          <div class="row"><strong class="grow">{m.names?.[i18n.lang] || m.name}</strong><span class="muted small">v{m.version}</span></div>
-          <p class="small">{m.descriptions?.[i18n.lang] || m.description}</p>
+          <div class="row"><strong class="grow">{local(m.names, m.name)}</strong><span class="muted small">v{m.version}</span></div>
+          <p class="small">{local(m.descriptions, m.description)}</p>
           <div class="row wrap small">{#each m.categories || [] as c}<span class="badge">{t(`catalog.cat.${c}`)}</span>{/each}</div>
           <div class="row">
             <span class="grow"></span>

@@ -1,0 +1,28 @@
+{
+  "name": "Trade packs",
+  "description": "Ready-made catalogues for 15 trades (masonry, plumbing, electrical, hairdressing, consulting, training, catering, car repair, micro-enterprise…) with units, VAT and indicative prices.",
+  "ui": {
+    "title": "Trade packs",
+    "subtitle": "Fill your catalogue in one click with the typical services of your trade. Prices are indicative: adjust them in Catalogue.",
+    "all": "All trades",
+    "import": "Import selection",
+    "imported": "{n} item(s) added, {s} already present",
+    "exists": "already in catalogue",
+    "franchise": "Also switches to the French VAT exemption scheme (art. 293 B).",
+    "exemption": "Suggests the training VAT exemption notice.",
+    "exemption_title": "Default exemption notice",
+    "exemption_hint": "Added automatically to quotes and invoices whose lines are all at 0% VAT (e.g. training body). Leave empty to add nothing.",
+    "save": "Save",
+    "saved": "Saved",
+    "confirm_franchise": "This pack switches your company to the VAT exemption scheme (no VAT charged). Continue?",
+    "cat_btp": "Construction",
+    "cat_artisanat": "Crafts",
+    "cat_services": "Services",
+    "cat_conseil": "Consulting & training",
+    "cat_commerce": "Retail",
+    "cat_general": "All trades"
+  },
+  "server": {
+    "menu": "Trade packs"
+  }
+}

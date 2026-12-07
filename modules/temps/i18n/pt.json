@@ -1,0 +1,40 @@
+{
+  "name": "Registo de tempos",
+  "description": "Registe o tempo passado por cliente e fature-o num clique: prestadores de serviços, consultores, independentes, artesãos.",
+  "ui": {
+    "title": "Registo de tempos",
+    "subtitle": "Registe as suas horas por cliente e fature-as num clique.",
+    "to_bill": "Horas a faturar",
+    "to_bill_amount": "Montante a faturar (sem IVA)",
+    "this_month": "Horas este mês",
+    "new_entry": "Novo registo",
+    "date": "Data",
+    "client": "Cliente",
+    "project": "Projeto (opcional)",
+    "description": "Trabalho realizado",
+    "hours": "Horas",
+    "rate": "Taxa horária sem IVA",
+    "vat": "IVA %",
+    "add": "Adicionar",
+    "all_clients": "Todos os clientes",
+    "only_unbilled": "Só por faturar",
+    "group": "Agrupar por projeto",
+    "bill": "Faturar a seleção",
+    "amount": "Montante sem IVA",
+    "status": "Estado",
+    "billed": "Faturado {n}",
+    "unbilled": "Por faturar",
+    "empty": "Nenhum registo.",
+    "select": "Assinale os registos a faturar (um só cliente).",
+    "created": "Fatura em rascunho criada",
+    "added": "Tempo adicionado",
+    "confirm_delete": "Eliminar este registo?",
+    "err_already_invoiced": "Este tempo já foi faturado.",
+    "err_some_invoiced": "Alguns registos já foram faturados.",
+    "err_one_client": "Escolha os tempos de um só cliente."
+  },
+  "server": {
+    "menu": "Registo de tempos",
+    "invoice_title": "Serviços de {start} a {end}"
+  }
+}

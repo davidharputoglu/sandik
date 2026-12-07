@@ -1,0 +1,42 @@
+{
+  "name": "Stock",
+  "description": "Stock dos artigos, entradas e saídas, inventário, alertas de limiar; saída automática ao emitir as faturas.",
+  "ui": {
+    "title": "Stock",
+    "subtitle": "Quantidades em stock, entradas, saídas e inventário. As faturas emitidas retiram as quantidades vendidas; as notas de crédito repõem-nas.",
+    "tracked": "Artigos controlados",
+    "value": "Valor do stock (preço de venda sem IVA)",
+    "alerts": "Abaixo do limiar",
+    "t_articles": "Artigos",
+    "t_moves": "Movimentos",
+    "search": "Pesquisar…",
+    "only_tracked": "Só artigos controlados",
+    "article": "Artigo",
+    "location": "Localização",
+    "quantity": "Quantidade",
+    "min": "Limiar de alerta",
+    "manage": "Gerir",
+    "start": "Controlar o stock",
+    "date": "Data",
+    "delta": "Movimento",
+    "after": "Stock depois",
+    "reason": "Motivo",
+    "operation": "Operação",
+    "in": "Entrada (entrega, compra)",
+    "out": "Saída (quebra, uso interno)",
+    "count": "Inventário (quantidade contada)",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "saved": "Stock atualizado",
+    "empty": "Nenhum artigo. Crie os seus artigos no Catálogo.",
+    "low": "a repor",
+    "reason_in": "Entrada",
+    "reason_out": "Saída",
+    "reason_count": "Inventário",
+    "reason_invoice": "Fatura {number}",
+    "reason_credit_note": "Nota de crédito {number}"
+  },
+  "server": {
+    "menu": "Stock"
+  }
+}

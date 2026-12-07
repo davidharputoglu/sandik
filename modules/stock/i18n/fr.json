@@ -1,0 +1,42 @@
+{
+  "name": "Stock",
+  "description": "Quantités en stock des articles, entrées et sorties, inventaire, alertes de seuil ; sortie automatique à l'émission des factures.",
+  "ui": {
+    "title": "Stock",
+    "subtitle": "Quantités en stock, entrées, sorties et inventaires. Les factures émises sortent automatiquement les quantités vendues ; les avoirs les remettent en stock.",
+    "tracked": "Articles suivis",
+    "value": "Valeur du stock (prix de vente HT)",
+    "alerts": "Sous le seuil",
+    "t_articles": "Articles",
+    "t_moves": "Mouvements",
+    "search": "Rechercher…",
+    "only_tracked": "Articles suivis seulement",
+    "article": "Article",
+    "location": "Emplacement",
+    "quantity": "Quantité",
+    "min": "Seuil d’alerte",
+    "manage": "Gérer",
+    "start": "Suivre le stock",
+    "date": "Date",
+    "delta": "Mouvement",
+    "after": "Stock après",
+    "reason": "Motif",
+    "operation": "Opération",
+    "in": "Entrée (réception, achat)",
+    "out": "Sortie (casse, usage interne)",
+    "count": "Inventaire (quantité constatée)",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "saved": "Stock mis à jour",
+    "empty": "Aucun article. Créez vos articles dans Catalogue.",
+    "low": "à réapprovisionner",
+    "reason_in": "Entrée",
+    "reason_out": "Sortie",
+    "reason_count": "Inventaire",
+    "reason_invoice": "Facture {number}",
+    "reason_credit_note": "Avoir {number}"
+  },
+  "server": {
+    "menu": "Stock"
+  }
+}

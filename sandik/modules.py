@@ -31,7 +31,9 @@ Les modules privés (BatiPilot) vivent dans leur propre dépôt et ne sont jamai
 from __future__ import annotations
 
 import importlib.util
+import inspect
 import io
+import json
 import logging
 import re
 import shutil
@@ -62,7 +64,51 @@ EVENTS = {
 
 
 class ModuleError(Exception):
-    """Erreur métier levée par un module : affichée telle quelle à l'utilisateur."""
+    """Erreur métier levée par un module.
+
+    ``key`` (facultatif) désigne le texte traduit ``err_<key>`` du dictionnaire de la page du module ;
+    les autres paramètres remplacent ses variables. Le message (français) sert aux journaux et à l'API.
+    """
+
+    def __init__(self, message: str, key: str | None = None, **params: Any):
+        super().__init__(message)
+        self.key = key
+        self.params = {k: str(v) for k, v in params.items()}
+
+
+class ModuleTexts:
+    """Traductions d'un module : fichiers ``i18n/<langue>.json`` à côté de ``module.toml``.
+
+    Chaque fichier contient ``name``, ``description``, ``ui`` (textes de la page, publiés dans
+    ``static/i18n.js`` par ``modules/build.py``) et ``server`` (menus, champs, textes générés).
+    """
+
+    def __init__(self, folder: Path | str):
+        self.langs: dict[str, dict[str, Any]] = {}
+        for path in sorted((Path(folder) / "i18n").glob("*.json")):
+            try:
+                self.langs[path.stem] = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):  # pragma: no cover - fichier abîmé : on garde les autres langues
+                log.warning("Traductions illisibles : %s", path)
+
+    def label(self, key: str) -> dict[str, str]:
+        """{langue: texte} pour un menu ou un champ (l'application choisit la langue affichée)."""
+        return {lang: d["server"][key] for lang, d in self.langs.items() if key in d.get("server", {})}
+
+    def get(self, key: str, lang: str | None = None, **params: Any) -> Any:
+        """Texte (ou structure) dans la langue demandée, à défaut en anglais puis en français."""
+        for code in (lang, "en", "fr"):
+            server = self.langs.get(code or "", {}).get("server", {})
+            if key in server:
+                value = server[key]
+                return value.format(**params) if params and isinstance(value, str) else value
+        return key
+
+    def names(self) -> dict[str, str]:
+        return {lang: d["name"] for lang, d in self.langs.items() if d.get("name")}
+
+    def descriptions(self) -> dict[str, str]:
+        return {lang: d["description"] for lang, d in self.langs.items() if d.get("description")}
 
 
 @dataclass
@@ -91,6 +137,9 @@ class Module:
     id: str = ""
     name: str = ""
     description: str = ""
+    #: nom et description dans d'autres langues : {"en": ..., "tr": ...}
+    names: dict[str, str] = {}
+    descriptions: dict[str, str] = {}
     version: str = "0.1.0"
     #: éditions où le module est autorisé (None = toutes). BatiPilot : ["batipilot"].
     editions: list[str] | None = None
@@ -273,7 +322,10 @@ class ModuleContext:
         self.hooks[event].append(func)
 
     def add_pdf_mention(self, func: Callable[..., Any]) -> None:
-        """Mention ajoutée en bas des PDF. ``func(document, db, settings)`` renvoie un texte ou None."""
+        """Mention ajoutée en bas des PDF. ``func(document, db, settings)`` renvoie un texte ou None.
+
+        Si la fonction accepte un paramètre ``lang``, elle reçoit la langue du PDF.
+        """
         self.pdf_mentions.append((self._current.id, func))
 
     def every(self, seconds: int, func: Callable[..., Any]) -> None:
@@ -285,11 +337,15 @@ class ModuleContext:
         for func in self.hooks.get(event, []):
             func(**kwargs)
 
-    def mentions(self, document, db, settings: dict[str, Any]) -> list[str]:
+    def mentions(self, document, db, settings: dict[str, Any], lang: str | None = None) -> list[str]:
         out: list[str] = []
         for module_id, func in self.pdf_mentions:
             try:
-                text = func(document, db, settings)
+                try:
+                    wants_lang = "lang" in inspect.signature(func).parameters
+                except (TypeError, ValueError):  # pragma: no cover
+                    wants_lang = False
+                text = func(document, db, settings, lang=lang) if wants_lang else func(document, db, settings)
             except Exception:
                 log.exception("Module %s : mention PDF impossible", module_id)
                 continue
@@ -340,6 +396,8 @@ class ModuleContext:
                 "id": m.id,
                 "name": m.name,
                 "description": m.description,
+                "names": dict(getattr(m, "names", {}) or {}),
+                "descriptions": dict(getattr(m, "descriptions", {}) or {}),
                 "version": m.version,
                 "categories": list(m.categories),
                 "origin": m.origin,
@@ -372,6 +430,8 @@ def _imported_modules(modules_dir: Path) -> list[Module]:
             module.name = meta.get("name", module.name or module.id)
             module.version = meta.get("version", module.version)
             module.description = meta.get("description", module.description)
+            module.names = meta.get("names", {})
+            module.descriptions = meta.get("descriptions", {})
             module.editions = meta.get("editions", module.editions)
             module.categories = meta.get("categories", module.categories)
             module.origin = "imported"
@@ -480,7 +540,9 @@ def load_modules(app: FastAPI, edition: Edition, modules_dir: Path | None = None
             reason = "disabled"
         if reason:
             ctx.skipped.append({"id": module.id, "name": module.name or module.id, "version": module.version,
-                                "description": module.description, "origin": module.origin, "reason": reason})
+                                "description": module.description, "origin": module.origin, "reason": reason,
+                                "names": dict(getattr(module, "names", {}) or {}),
+                                "descriptions": dict(getattr(module, "descriptions", {}) or {})})
             continue
         ctx._current = module
         try:

@@ -12,8 +12,9 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from sandik.models import Client, Document
-from sandik.modules import Module, ModuleError
+from sandik.modules import Module, ModuleError, ModuleTexts
 from sandik.services import documents as svc
+from sandik.services.pdf import Fmt
 
 
 class EntryIn(BaseModel):
@@ -29,6 +30,10 @@ class EntryIn(BaseModel):
 class InvoiceIn(BaseModel):
     entry_ids: list[int] = Field(min_length=1)
     group: bool = False  # une ligne par jour (False) ou une ligne par projet (True)
+    lang: str = "fr"     # langue des libellés de la facture
+
+
+TX = ModuleTexts(Path(__file__).parent)
 
 
 class Temps(Module):
@@ -56,7 +61,7 @@ class Temps(Module):
         def add_entry(data: EntryIn):
             with ctx.sessionmaker() as db:
                 if db.get(Client, data.client_id) is None:
-                    raise HTTPException(404, "Client introuvable.")
+                    raise HTTPException(404)
                 return out(db, entries.add(db, data.model_dump(mode="json") | {"invoice_id": None}))
 
         @router.put("/entries/{eid}")
@@ -66,7 +71,7 @@ class Temps(Module):
                 if cur is None:
                     raise HTTPException(404)
                 if cur.get("invoice_id"):
-                    raise ModuleError("Ce temps est déjà facturé.")
+                    raise ModuleError("Ce temps est déjà facturé.", "already_invoiced")
                 return out(db, entries.update(db, eid, data.model_dump(mode="json")))
 
         @router.delete("/entries/{eid}")
@@ -74,7 +79,7 @@ class Temps(Module):
             with ctx.sessionmaker() as db:
                 cur = entries.get(db, eid)
                 if cur and cur.get("invoice_id") and db.get(Document, cur["invoice_id"]):
-                    raise ModuleError("Ce temps est déjà facturé.")
+                    raise ModuleError("Ce temps est déjà facturé.", "already_invoiced")
                 return {"deleted": entries.delete(db, eid)}
 
         @router.post("/invoice")
@@ -83,14 +88,15 @@ class Temps(Module):
             with ctx.sessionmaker() as db:
                 chosen = [entries.get(db, i) for i in data.entry_ids]
                 if any(e is None for e in chosen):
-                    raise HTTPException(404, "Saisie introuvable.")
+                    raise HTTPException(404)
                 chosen = [out(db, e) for e in chosen]
                 if any(e.get("invoice_id") for e in chosen):
-                    raise ModuleError("Certaines saisies sont déjà facturées.")
+                    raise ModuleError("Certaines saisies sont déjà facturées.", "some_invoiced")
                 clients = {e["client_id"] for e in chosen}
                 if len(clients) != 1:
-                    raise ModuleError("Choisissez les temps d'un seul client.")
+                    raise ModuleError("Choisissez les temps d'un seul client.", "one_client")
                 chosen.sort(key=lambda e: e["date"])
+                f = Fmt(data.lang)
                 lines = []
                 if data.group:
                     groups: dict[tuple, list] = {}
@@ -98,18 +104,18 @@ class Temps(Module):
                         groups.setdefault((e.get("project") or e["description"], e["rate"], e["vat_rate"]), []).append(e)
                     for (label, rate, vat), items in groups.items():
                         hours = sum(Decimal(str(i["hours"])) for i in items)
-                        detail = "\n".join(f"{i['date']} : {i['description']} ({i['hours']} h)" for i in items)
+                        detail = "\n".join(f"{f.date(i['date'])} : {i['description']} ({i['hours']} h)" for i in items)
                         lines.append({"kind": "item", "label": label, "description": detail, "quantity": hours, "unit": "h",
                                       "unit_price": Decimal(str(rate)), "vat_rate": Decimal(str(vat))})
                 else:
                     for e in chosen:
-                        d = date.fromisoformat(e["date"]).strftime("%d/%m/%Y")
+                        d = f.date(e["date"])
                         lines.append({"kind": "item", "label": f"{d} — {e['description']}", "quantity": Decimal(str(e["hours"])),
                                       "unit": "h", "unit_price": Decimal(str(e["rate"])), "vat_rate": Decimal(str(e["vat_rate"]))})
                 doc = svc.create_document(db, ctx.edition, "invoice", {
                     "client_id": clients.pop(), "lines": lines, "operation_nature": "services",
-                    "title": f"Prestations du {date.fromisoformat(chosen[0]['date']):%d/%m/%Y} au "
-                             f"{date.fromisoformat(chosen[-1]['date']):%d/%m/%Y}"})
+                    "title": TX.get("invoice_title", data.lang, start=f.date(chosen[0]["date"]),
+                                    end=f.date(chosen[-1]["date"]))})
                 db.flush()
                 ctx.emit("document.created", db=db, document=doc)
                 for e in chosen:
@@ -126,4 +132,4 @@ class Temps(Module):
 
         ctx.add_router(router)
         url = ctx.add_static(Path(__file__).parent / "static")
-        ctx.add_menu({"fr": "Suivi du temps", "en": "Time tracking", "tr": "Zaman takibi"}, f"{url}/", icon="clock")
+        ctx.add_menu(TX.label("menu"), f"{url}/", icon="clock")

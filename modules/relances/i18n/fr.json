@@ -1,0 +1,68 @@
+{
+  "name": "Relances des impayés",
+  "description": "Factures en retard de paiement, relances par e-mail en trois niveaux (rappel, relance, mise en demeure), automatiques ou manuelles, avec historique.",
+  "ui": {
+    "title": "Relances des impayés",
+    "subtitle": "Factures dont l’échéance est dépassée : relancez vos clients par e-mail, à la main ou automatiquement.",
+    "count": "Factures en retard",
+    "total": "Montant dû (TTC)",
+    "oldest": "Plus ancien retard",
+    "t_list": "Factures en retard",
+    "t_config": "Réglages",
+    "invoice": "Facture",
+    "client": "Client",
+    "due": "Échéance",
+    "late": "Retard",
+    "amount": "Montant TTC",
+    "last": "Dernière relance",
+    "remind": "Relancer",
+    "days": "{n} j",
+    "none": "—",
+    "level_n": "niveau {n}",
+    "empty": "Aucune facture en retard. 🎉",
+    "level": "Niveau",
+    "l1": "1 — Rappel courtois",
+    "l2": "2 — Relance",
+    "l3": "3 — Mise en demeure",
+    "to": "Destinataire",
+    "subject": "Objet",
+    "body": "Message",
+    "attach": "Joindre la facture (PDF)",
+    "send": "Envoyer la relance",
+    "cancel": "Annuler",
+    "sent": "Relance envoyée",
+    "history": "Historique",
+    "auto": "Envoyer les relances automatiquement aux délais ci-dessous (après l’échéance)",
+    "delay1": "Rappel après (jours)",
+    "delay2": "Relance après (jours)",
+    "delay3": "Mise en demeure après (jours)",
+    "language": "Langue des relances automatiques",
+    "tpl": "Modèle — niveau {n}",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "placeholders": "Variables : {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (indemnité de 40 € pour les clients professionnels).",
+    "auto_badge": "auto",
+    "error": "erreur",
+    "lang_name": "Français",
+    "err_email_not_configured": "Configurez d'abord l'envoi des e-mails (Paramètres → E-mail).",
+    "err_send_failed": "Envoi impossible : {error}"
+  },
+  "server": {
+    "menu": "Relances",
+    "templates": {
+      "1": {
+        "subject": "Rappel : facture {numero} arrivée à échéance",
+        "body": "Bonjour,\n\nSauf erreur de notre part, la facture {numero} du {date} d'un montant de {montant} TTC, arrivée à échéance le {echeance}, reste à régler.\n\nS'il s'agit d'un oubli, nous vous remercions de procéder au règlement dès que possible. Si votre paiement est en cours, merci de ne pas tenir compte de ce message.\n\nCordialement,\n{entreprise}"
+      },
+      "2": {
+        "subject": "Relance : facture {numero} impayée",
+        "body": "Bonjour,\n\nMalgré notre premier rappel, la facture {numero} d'un montant de {montant} TTC, échue depuis le {echeance} ({jours} jours de retard), n'est toujours pas réglée.\n\nNous vous demandons de bien vouloir procéder à son règlement sous huit jours.\n\nCordialement,\n{entreprise}"
+      },
+      "3": {
+        "subject": "Mise en demeure de payer — facture {numero}",
+        "body": "Madame, Monsieur,\n\nMalgré nos relances, la facture {numero} du {date} d'un montant de {montant} TTC, échue le {echeance}, demeure impayée à ce jour ({jours} jours de retard).\n\nNous vous mettons en demeure de régler cette somme sous quinze jours à compter de la réception du présent courrier. Conformément à nos conditions de vente, des pénalités de retard sont exigibles{indemnite}.\n\nÀ défaut de règlement dans ce délai, nous engagerons une procédure de recouvrement.\n\n{entreprise}"
+      }
+    },
+    "indemnity": ", ainsi que l'indemnité forfaitaire pour frais de recouvrement de 40 € (art. L441-10 du Code de commerce)"
+  }
+}

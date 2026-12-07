@@ -6,6 +6,7 @@
 <title>Relances</title>
 <link rel="stylesheet" href="/sdk/module.css">
 <script src="/sdk/module.js"></script>
+<script src="i18n.js"></script>
 <style>.hidden { display: none !important; } .mod-dialog { width: min(760px, calc(100vw - 32px)); }</style>
 </head>
 <body>
@@ -26,7 +27,7 @@
       <label class="field"><span data-t="delay1"></span><input class="input num" type="number" min="1" name="d1"></label>
       <label class="field"><span data-t="delay2"></span><input class="input num" type="number" min="1" name="d2"></label>
       <label class="field"><span data-t="delay3"></span><input class="input num" type="number" min="1" name="d3"></label>
-      <label class="field"><span data-t="language"></span><select class="input" name="language"><option value="fr">Français</option><option value="en">English</option><option value="tr">Türkçe</option></select></label>
+      <label class="field"><span data-t="language"></span><select class="input" name="language"></select></label>
       <div class="field"><span>&nbsp;</span><label class="check"><input type="checkbox" name="attach_pdf"><span data-t="attach"></span></label></div>
     </div>
     <div id="tpls" class="stack"></div>
@@ -49,40 +50,14 @@
   </form>
 </dialog>
 <script>
-const T = sandik.i18n({
-  fr: { title: 'Relances des impayés', subtitle: 'Factures dont l’échéance est dépassée : relancez vos clients par e-mail, à la main ou automatiquement.',
-    count: 'Factures en retard', total: 'Montant dû (TTC)', oldest: 'Plus ancien retard', t_list: 'Factures en retard', t_config: 'Réglages',
-    invoice: 'Facture', client: 'Client', due: 'Échéance', late: 'Retard', amount: 'Montant TTC', last: 'Dernière relance', remind: 'Relancer', days: '{n} j',
-    none: '—', level_n: 'niveau {n}', empty: 'Aucune facture en retard. 🎉', level: 'Niveau', l1: '1 — Rappel courtois', l2: '2 — Relance', l3: '3 — Mise en demeure',
-    to: 'Destinataire', subject: 'Objet', body: 'Message', attach: 'Joindre la facture (PDF)', send: 'Envoyer la relance', cancel: 'Annuler', sent: 'Relance envoyée',
-    history: 'Historique', auto: 'Envoyer les relances automatiquement aux délais ci-dessous (après l’échéance)', delay1: 'Rappel après (jours)', delay2: 'Relance après (jours)',
-    delay3: 'Mise en demeure après (jours)', language: 'Langue des relances automatiques', tpl: 'Modèle — niveau {n}', save: 'Enregistrer', saved: 'Enregistré',
-    placeholders: 'Variables : {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (indemnité de 40 € pour les clients professionnels).', auto_badge: 'auto', error: 'erreur' },
-  en: { title: 'Payment reminders', subtitle: 'Invoices past their due date: remind your clients by email, manually or automatically.',
-    count: 'Overdue invoices', total: 'Amount due (incl. VAT)', oldest: 'Longest delay', t_list: 'Overdue invoices', t_config: 'Settings',
-    invoice: 'Invoice', client: 'Client', due: 'Due date', late: 'Delay', amount: 'Amount incl. VAT', last: 'Last reminder', remind: 'Remind', days: '{n} d',
-    none: '—', level_n: 'level {n}', empty: 'No overdue invoice. 🎉', level: 'Level', l1: '1 — Friendly reminder', l2: '2 — Follow-up', l3: '3 — Formal notice',
-    to: 'Recipient', subject: 'Subject', body: 'Message', attach: 'Attach the invoice (PDF)', send: 'Send the reminder', cancel: 'Cancel', sent: 'Reminder sent',
-    history: 'History', auto: 'Send reminders automatically after the delays below (after the due date)', delay1: 'Reminder after (days)', delay2: 'Follow-up after (days)',
-    delay3: 'Formal notice after (days)', language: 'Language of automatic reminders', tpl: 'Template — level {n}', save: 'Save', saved: 'Saved',
-    placeholders: 'Variables: {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (40 EUR fee for business clients).', auto_badge: 'auto', error: 'error' },
-  tr: { title: 'Ödeme hatırlatmaları', subtitle: 'Vadesi geçmiş faturalar: müşterilerinize e-postayla, elle veya otomatik hatırlatma gönderin.',
-    count: 'Geciken faturalar', total: 'Ödenecek tutar (KDV dahil)', oldest: 'En uzun gecikme', t_list: 'Geciken faturalar', t_config: 'Ayarlar',
-    invoice: 'Fatura', client: 'Müşteri', due: 'Vade', late: 'Gecikme', amount: 'Tutar (KDV dahil)', last: 'Son hatırlatma', remind: 'Hatırlat', days: '{n} g',
-    none: '—', level_n: 'seviye {n}', empty: 'Geciken fatura yok. 🎉', level: 'Seviye', l1: '1 — Nazik hatırlatma', l2: '2 — Takip', l3: '3 — İhtar',
-    to: 'Alıcı', subject: 'Konu', body: 'Mesaj', attach: 'Faturayı ekle (PDF)', send: 'Hatırlatmayı gönder', cancel: 'İptal', sent: 'Hatırlatma gönderildi',
-    history: 'Geçmiş', auto: 'Aşağıdaki sürelerden sonra (vadeden itibaren) hatırlatmaları otomatik gönder', delay1: 'Hatırlatma (gün sonra)', delay2: 'Takip (gün sonra)',
-    delay3: 'İhtar (gün sonra)', language: 'Otomatik hatırlatmaların dili', tpl: 'Şablon — seviye {n}', save: 'Kaydet', saved: 'Kaydedildi',
-    placeholders: 'Değişkenler: {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (kurumsal müşteriler için 40 EUR).', auto_badge: 'otomatik', error: 'hata' },
-})
-const $ = (s) => document.querySelector(s)
+const T = sandik.i18n(window.MODULE_I18Nonst $ = (s) => document.querySelector(s)
 const esc = sandik.escape
 const api = (p) => sandik.moduleApi(p)
 document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t) })
 document.title = T('title')
 let rows = []
 let current = null
-function fail (err) { sandik.toast(sandik.errorText(err), 'error') }
+function fail (err) { sandik.toast(sandik.errorText(err, T), 'error') }
 function tab (name) {
   ;['list', 'config'].forEach((t) => $(`#tab-${t}`).classList.toggle('hidden', t !== name))
   $('#tabs').innerHTML = ['list', 'config'].map((t) => `<button class="${t === name ? 'on' : ''}" data-tab="${t}">${T('t_' + t)}</button>`).join('')
@@ -133,6 +108,8 @@ async function loadConfig () {
   const box = $('#tab-config')
   box.querySelector('[name=auto]').checked = c.auto
   box.querySelector('[name=attach_pdf]').checked = c.attach_pdf
+  box.querySelector('[name=language]').innerHTML = Object.entries(window.MODULE_I18N)
+    .map(([code, d]) => `<option value="${code}">${esc(d.lang_name || code)}</option>`).join('')
   box.querySelector('[name=language]').value = c.language || 'fr'
   ;[1, 2, 3].forEach((n) => { box.querySelector(`[name=d${n}]`).value = c.delays[n - 1] ?? '' })
   $('#tpls').innerHTML = [1, 2, 3].map((n) => `<details><summary><strong>${T('tpl', { n })}</strong></summary>

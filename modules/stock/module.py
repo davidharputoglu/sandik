@@ -17,7 +17,9 @@ from pydantic import BaseModel
 from sqlalchemy import select
 
 from sandik.models import Article
-from sandik.modules import Module
+from sandik.modules import Module, ModuleTexts
+
+TX = ModuleTexts(Path(__file__).parent)
 
 
 class MoveIn(BaseModel):
@@ -50,11 +52,14 @@ class Stock(Module):
         moves = ctx.store("mouvements")
         router = APIRouter()
 
-        def set_qty(db, article: Article, new: Decimal, delta: Decimal, reason: str, document_id=None):
+        def set_qty(db, article: Article, new: Decimal, delta: Decimal, reason: str, document_id=None,
+                    reason_key: str = "", number: str = ""):
+            """Mouvement de stock. Motif saisi (reason) ou motif type (reason_key), traduit par la page."""
             article.extra = {**(article.extra or {}), "stock": num(new)}
             db.flush()
             moves.add(db, {"article_id": article.id, "date": date.today().isoformat(), "delta": num(delta),
-                           "after": num(new), "reason": reason, "document_id": document_id})
+                           "after": num(new), "reason": reason, "reason_key": reason_key, "number": number,
+                           "document_id": document_id})
 
         def dump(a: Article) -> dict:
             extra = a.extra or {}
@@ -98,7 +103,7 @@ class Stock(Module):
                     new = current - data.quantity
                 else:
                     new = current + data.quantity
-                set_qty(db, a, new, new - current, data.reason or {"in": "Entrée", "out": "Sortie", "count": "Inventaire"}.get(data.kind, ""))
+                set_qty(db, a, new, new - current, data.reason, reason_key="" if data.reason else data.kind)
                 return dump(a)
 
         @router.get("/moves")
@@ -120,9 +125,9 @@ class Stock(Module):
                 if not tracked(a):
                     continue
                 delta = Decimal(sign) * line.quantity
-                set_qty(db, a, qty(a) + delta, delta, f"{'Facture' if sign < 0 else 'Avoir'} {document.number}", document.id)
+                set_qty(db, a, qty(a) + delta, delta, "", document.id, reason_key=document.type, number=document.number)
 
         ctx.on("document.issued", on_issue)
         ctx.add_router(router)
         url = ctx.add_static(Path(__file__).parent / "static")
-        ctx.add_menu({"fr": "Stock", "en": "Stock", "tr": "Stok"}, f"{url}/", icon="stock")
+        ctx.add_menu(TX.label("menu"), f"{url}/", icon="stock")

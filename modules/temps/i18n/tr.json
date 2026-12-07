@@ -1,0 +1,40 @@
+{
+  "name": "Zaman takibi",
+  "description": "Müşteri başına harcanan zamanı kaydedin ve tek tıkla faturalayın: hizmet sağlayıcılar, danışmanlar, serbest çalışanlar, ustalar.",
+  "ui": {
+    "title": "Zaman takibi",
+    "subtitle": "Saatlerinizi müşteri bazında kaydedin, ardından tek tıkla faturalayın.",
+    "to_bill": "Faturalanacak saat",
+    "to_bill_amount": "Faturalanacak tutar (KDV hariç)",
+    "this_month": "Bu ayki saatler",
+    "new_entry": "Yeni kayıt",
+    "date": "Tarih",
+    "client": "Müşteri",
+    "project": "Proje (isteğe bağlı)",
+    "description": "Yapılan iş",
+    "hours": "Saat",
+    "rate": "Saatlik ücret (KDV hariç)",
+    "vat": "KDV %",
+    "add": "Ekle",
+    "all_clients": "Tüm müşteriler",
+    "only_unbilled": "Yalnızca faturalanmamış",
+    "group": "Projeye göre grupla",
+    "bill": "Seçimi faturala",
+    "amount": "Tutar (KDV hariç)",
+    "status": "Durum",
+    "billed": "Faturalandı {n}",
+    "unbilled": "Faturalanacak",
+    "empty": "Kayıt yok.",
+    "select": "Faturalanacak kayıtları işaretleyin (tek müşteri).",
+    "created": "Taslak fatura oluşturuldu",
+    "added": "Süre eklendi",
+    "confirm_delete": "Bu kayıt silinsin mi?",
+    "err_already_invoiced": "Bu süre zaten faturalandı.",
+    "err_some_invoiced": "Bazı kayıtlar zaten faturalandı.",
+    "err_one_client": "Tek bir müşterinin sürelerini seçin."
+  },
+  "server": {
+    "menu": "Zaman takibi",
+    "invoice_title": "{start} – {end} arası hizmetler"
+  }
+}

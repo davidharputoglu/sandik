@@ -1,0 +1,42 @@
+{
+  "name": "Stock",
+  "description": "Stock quantities for items, receipts and issues, stocktaking, low-stock alerts; automatic issue when invoices are issued.",
+  "ui": {
+    "title": "Stock",
+    "subtitle": "Stock quantities, receipts, issues and stocktaking. Issued invoices automatically remove the quantities sold; credit notes put them back.",
+    "tracked": "Tracked items",
+    "value": "Stock value (sale price excl. VAT)",
+    "alerts": "Below threshold",
+    "t_articles": "Items",
+    "t_moves": "Movements",
+    "search": "Search…",
+    "only_tracked": "Tracked items only",
+    "article": "Item",
+    "location": "Location",
+    "quantity": "Quantity",
+    "min": "Alert threshold",
+    "manage": "Manage",
+    "start": "Track stock",
+    "date": "Date",
+    "delta": "Movement",
+    "after": "Stock after",
+    "reason": "Reason",
+    "operation": "Operation",
+    "in": "Receipt (delivery, purchase)",
+    "out": "Issue (breakage, internal use)",
+    "count": "Stocktaking (counted quantity)",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Stock updated",
+    "empty": "No items. Create your items in Catalogue.",
+    "low": "to restock",
+    "reason_in": "Stock in",
+    "reason_out": "Stock out",
+    "reason_count": "Stock count",
+    "reason_invoice": "Invoice {number}",
+    "reason_credit_note": "Credit note {number}"
+  },
+  "server": {
+    "menu": "Stock"
+  }
+}

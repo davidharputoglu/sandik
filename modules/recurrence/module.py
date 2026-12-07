@@ -21,8 +21,9 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 
 from sandik.models import Client, Document
-from sandik.modules import Module, ModuleError
+from sandik.modules import Module, ModuleError, ModuleTexts
 from sandik.services import documents as svc
+from sandik.services.pdf import Fmt
 
 log = logging.getLogger("sandik.recurrence")
 FREQUENCIES = {"weekly": 0, "monthly": 1, "quarterly": 3, "semiannual": 6, "yearly": 12}
@@ -59,10 +60,10 @@ class TemplateIn(BaseModel):
     mode: str = Field(default="draft", pattern="^(draft|issue|email)$")  # brouillon | émise | émise + e-mail
     period_label: bool = True   # ajoute la période au titre (ex. « décembre 2026 »)
     active: bool = True
+    lang: str = "fr"            # langue des titres et des e-mails des factures créées
 
 
-MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
-          "novembre", "décembre"]
+TX = ModuleTexts(Path(__file__).parent)
 
 
 class Recurrence(Module):
@@ -84,14 +85,18 @@ class Recurrence(Module):
             anchor = int(t.get("anchor_day") or due.day)
             end = date.fromisoformat(t["end_date"]) if t.get("end_date") else None
             while t.get("active", True) and due <= today and (end is None or due <= end) and len(created) < 24:
+                lang = t.get("lang") or "fr"
                 title = t.get("title") or t["name"]
                 if t.get("period_label", True):
-                    title += f" — {MONTHS[due.month - 1]} {due.year}" if t["frequency"] != "weekly" else f" — semaine du {due:%d/%m/%Y}"
+                    if t["frequency"] != "weekly":
+                        title += TX.get("period_month", lang, month=TX.get("months", lang)[due.month - 1], year=due.year)
+                    else:
+                        title += TX.get("period_week", lang, date=Fmt(lang).date(due))
                 doc = svc.create_document(db, ctx.edition, "invoice", {
                     "client_id": t["client_id"], "title": title,
                     "lines": [{**ln, "quantity": Decimal(str(ln["quantity"])), "unit_price": Decimal(str(ln["unit_price"])),
                                "vat_rate": Decimal(str(ln["vat_rate"]))} for ln in t["lines"]],
-                    "extra": {"recurrence": t["id"], "period": due.isoformat()},
+                    "extra": {"recurrence": t["id"], "period": due.isoformat(), "lang": lang},
                 })
                 db.flush()
                 ctx.emit("document.created", db=db, document=doc)
@@ -120,10 +125,11 @@ class Recurrence(Module):
                 log.warning("Facture %s : envoi impossible (e-mail non configuré ou client sans adresse)", doc.number)
                 return
             company = get_setting(db, ctx.edition, "company").get("name") or ctx.edition.name
-            pdf, name = build_pdf(SimpleNamespace(app=ctx.app), db, doc, "fr")
-            subject = f"Facture {doc.number} — {company}"
-            body = (f"Bonjour,\n\nVeuillez trouver ci-joint la facture {doc.number} ({doc.title}) d'un montant de "
-                    f"{doc.total_ttc} € TTC.\n\nCordialement,\n{company}")
+            lang = (doc.extra or {}).get("lang") or "fr"
+            pdf, name = build_pdf(SimpleNamespace(app=ctx.app), db, doc, lang)
+            params = {"number": doc.number, "title": doc.title, "company": company, "total": Fmt(lang).money(doc.total_ttc)}
+            subject = TX.get("email_subject", lang, **params)
+            body = TX.get("email_body", lang, **params)
             try:
                 mailer.send(cfg, to=[to], cc=[], subject=subject, body=body, attachments=[(name, pdf, "application/pdf")])
                 db.add(EmailLog(document_id=doc.id, recipients=to, subject=subject, attachment=name))
@@ -150,7 +156,7 @@ class Recurrence(Module):
         def add_template(data: TemplateIn):
             with ctx.sessionmaker() as db:
                 if db.get(Client, data.client_id) is None:
-                    raise HTTPException(404, "Client introuvable.")
+                    raise HTTPException(404)
                 body = data.model_dump(mode="json") | {"anchor_day": data.next_date.day, "history": []}
                 return out(db, templates.add(db, body))
 
@@ -176,7 +182,7 @@ class Recurrence(Module):
                     raise HTTPException(404)
                 created = generate(db, t)
                 if not created:
-                    raise ModuleError("Aucune facture à créer : la prochaine échéance n'est pas encore arrivée.")
+                    raise ModuleError("Aucune facture à créer : la prochaine échéance n'est pas encore arrivée.", "not_due")
                 return {"created": created}
 
         @router.get("/from-invoice/{doc_id}")
@@ -203,5 +209,5 @@ class Recurrence(Module):
         ctx.every(3600, job)
         ctx.add_router(router)
         url = ctx.add_static(Path(__file__).parent / "static")
-        ctx.add_menu({"fr": "Factures récurrentes", "en": "Recurring invoices", "tr": "Tekrarlayan faturalar"}, f"{url}/", icon="repeat")
+        ctx.add_menu(TX.label("menu"), f"{url}/", icon="repeat")
         self.generate = generate  # pour les tests

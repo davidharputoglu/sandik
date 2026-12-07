@@ -7,5 +7,17 @@ entry = "module:Metiers"
 categories = ["general", "btp", "services", "commerce", "artisanat", "conseil"]
 license = "AGPL-3.0-or-later"
 author = "David HARPUTOGLU"
-names = { en = "Trade packs", tr = "Meslek paketleri" }
-descriptions = { en = "Ready-made catalogues for 15 trades (masonry, plumbing, electrical, hairdressing, consulting, training, catering, car repair, micro-enterprise…) with units, VAT and indicative prices.", tr = "15 meslek için hazır kataloglar (duvarcılık, tesisat, elektrik, kuaförlük, danışmanlık, eğitim, ikram, oto tamir, mikro işletme…): birimler, KDV ve gösterge fiyatlar." }
+
+[module.names]
+en = "Trade packs"
+tr = "Meslek paketleri"
+es = "Paquetes por oficio"
+it = "Pacchetti per mestiere"
+pt = "Pacotes por profissão"
+
+[module.descriptions]
+en = "Ready-made catalogues for 15 trades (masonry, plumbing, electrical, hairdressing, consulting, training, catering, car repair, micro-enterprise…) with units, VAT and indicative prices."
+tr = "15 meslek için hazır kataloglar (duvarcılık, tesisat, elektrik, kuaförlük, danışmanlık, eğitim, ikram, oto tamir, mikro işletme…): birimler, KDV ve gösterge fiyatlar."
+es = "Catálogos listos para 15 oficios (albañilería, fontanería, electricidad, peluquería, consultoría, formación, catering, taller mecánico, microempresa…) con unidades, IVA y precios orientativos."
+it = "Cataloghi pronti per 15 mestieri (muratura, idraulica, elettricità, parrucchiere, consulenza, formazione, catering, officina, microimpresa…) con unità, IVA e prezzi indicativi."
+pt = "Catálogos prontos para 15 profissões (alvenaria, canalização, eletricidade, cabeleireiro, consultoria, formação, catering, oficina auto, microempresa…) com unidades, IVA e preços indicativos."

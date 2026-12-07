@@ -1,0 +1,14 @@
+{
+  "name": "Módulo modelo",
+  "description": "Ponto de partida para escrever um módulo: página, API, dados, campo personalizado, evento, menção PDF e tarefa em segundo plano.",
+  "ui": {
+    "title": "Módulo modelo",
+    "add": "Adicionar",
+    "edition": "Edição: {name}",
+    "err_refused": "O módulo modelo recusa este assunto de fatura."
+  },
+  "server": {
+    "menu": "Módulo modelo",
+    "field_note": "Nota do módulo modelo"
+  }
+}

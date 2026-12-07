@@ -1,0 +1,68 @@
+{
+  "name": "Payment reminders",
+  "description": "Overdue invoices, three-level email reminders (reminder, follow-up, formal notice), automatic or manual, with history.",
+  "ui": {
+    "title": "Payment reminders",
+    "subtitle": "Invoices past their due date: remind your clients by email, manually or automatically.",
+    "count": "Overdue invoices",
+    "total": "Amount due (incl. VAT)",
+    "oldest": "Longest delay",
+    "t_list": "Overdue invoices",
+    "t_config": "Settings",
+    "invoice": "Invoice",
+    "client": "Client",
+    "due": "Due date",
+    "late": "Delay",
+    "amount": "Amount incl. VAT",
+    "last": "Last reminder",
+    "remind": "Remind",
+    "days": "{n} d",
+    "none": "—",
+    "level_n": "level {n}",
+    "empty": "No overdue invoice. 🎉",
+    "level": "Level",
+    "l1": "1 — Friendly reminder",
+    "l2": "2 — Follow-up",
+    "l3": "3 — Formal notice",
+    "to": "Recipient",
+    "subject": "Subject",
+    "body": "Message",
+    "attach": "Attach the invoice (PDF)",
+    "send": "Send the reminder",
+    "cancel": "Cancel",
+    "sent": "Reminder sent",
+    "history": "History",
+    "auto": "Send reminders automatically after the delays below (after the due date)",
+    "delay1": "Reminder after (days)",
+    "delay2": "Follow-up after (days)",
+    "delay3": "Formal notice after (days)",
+    "language": "Language of automatic reminders",
+    "tpl": "Template — level {n}",
+    "save": "Save",
+    "saved": "Saved",
+    "placeholders": "Variables: {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (40 EUR fee for business clients).",
+    "auto_badge": "auto",
+    "error": "error",
+    "lang_name": "English",
+    "err_email_not_configured": "Set up email sending first (Settings → Email).",
+    "err_send_failed": "Could not send: {error}"
+  },
+  "server": {
+    "menu": "Reminders",
+    "templates": {
+      "1": {
+        "subject": "Reminder: invoice {numero} is due",
+        "body": "Hello,\n\nUnless we are mistaken, invoice {numero} dated {date} for {montant} incl. VAT, due on {echeance}, is still unpaid.\n\nIf this is an oversight, please arrange payment as soon as possible. If your payment is on its way, please disregard this message.\n\nKind regards,\n{entreprise}"
+      },
+      "2": {
+        "subject": "Second reminder: invoice {numero} unpaid",
+        "body": "Hello,\n\nDespite our first reminder, invoice {numero} for {montant} incl. VAT, due since {echeance} ({jours} days overdue), is still unpaid.\n\nPlease settle it within eight days.\n\nKind regards,\n{entreprise}"
+      },
+      "3": {
+        "subject": "Formal notice to pay — invoice {numero}",
+        "body": "Dear Sir or Madam,\n\nDespite our reminders, invoice {numero} dated {date} for {montant} incl. VAT, due on {echeance}, remains unpaid ({jours} days overdue).\n\nWe hereby give you formal notice to pay this amount within fifteen days. Under our terms of sale, late-payment penalties are due{indemnite}.\n\nFailing payment within this period, we will start recovery proceedings.\n\n{entreprise}"
+      }
+    },
+    "indemnity": ", together with the fixed 40 EUR recovery fee (French Commercial Code, art. L441-10)"
+  }
+}

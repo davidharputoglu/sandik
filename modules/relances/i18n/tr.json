@@ -1,0 +1,68 @@
+{
+  "name": "Ödeme hatırlatmaları",
+  "description": "Vadesi geçmiş faturalar, üç aşamalı e-posta hatırlatmaları (hatırlatma, takip, ihtar), otomatik veya elle, geçmişiyle.",
+  "ui": {
+    "title": "Ödeme hatırlatmaları",
+    "subtitle": "Vadesi geçmiş faturalar: müşterilerinize e-postayla, elle veya otomatik hatırlatma gönderin.",
+    "count": "Geciken faturalar",
+    "total": "Ödenecek tutar (KDV dahil)",
+    "oldest": "En uzun gecikme",
+    "t_list": "Geciken faturalar",
+    "t_config": "Ayarlar",
+    "invoice": "Fatura",
+    "client": "Müşteri",
+    "due": "Vade",
+    "late": "Gecikme",
+    "amount": "Tutar (KDV dahil)",
+    "last": "Son hatırlatma",
+    "remind": "Hatırlat",
+    "days": "{n} g",
+    "none": "—",
+    "level_n": "seviye {n}",
+    "empty": "Geciken fatura yok. 🎉",
+    "level": "Seviye",
+    "l1": "1 — Nazik hatırlatma",
+    "l2": "2 — Takip",
+    "l3": "3 — İhtar",
+    "to": "Alıcı",
+    "subject": "Konu",
+    "body": "Mesaj",
+    "attach": "Faturayı ekle (PDF)",
+    "send": "Hatırlatmayı gönder",
+    "cancel": "İptal",
+    "sent": "Hatırlatma gönderildi",
+    "history": "Geçmiş",
+    "auto": "Aşağıdaki sürelerden sonra (vadeden itibaren) hatırlatmaları otomatik gönder",
+    "delay1": "Hatırlatma (gün sonra)",
+    "delay2": "Takip (gün sonra)",
+    "delay3": "İhtar (gün sonra)",
+    "language": "Otomatik hatırlatmaların dili",
+    "tpl": "Şablon — seviye {n}",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "placeholders": "Değişkenler: {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (kurumsal müşteriler için 40 EUR).",
+    "auto_badge": "otomatik",
+    "error": "hata",
+    "lang_name": "Türkçe",
+    "err_email_not_configured": "Önce e-posta gönderimini ayarlayın (Ayarlar → E-posta).",
+    "err_send_failed": "Gönderilemedi: {error}"
+  },
+  "server": {
+    "menu": "Hatırlatmalar",
+    "templates": {
+      "1": {
+        "subject": "Hatırlatma: {numero} numaralı faturanın vadesi geldi",
+        "body": "Merhaba,\n\nYanılmıyorsak, {echeance} vadeli, {date} tarihli ve {montant} (KDV dahil) tutarındaki {numero} numaralı fatura henüz ödenmemiştir.\n\nBir unutkanlık söz konusuysa ödemenizi en kısa sürede yapmanızı rica ederiz. Ödemeniz yoldaysa bu mesajı dikkate almayınız.\n\nSaygılarımızla,\n{entreprise}"
+      },
+      "2": {
+        "subject": "İkinci hatırlatma: {numero} numaralı fatura ödenmedi",
+        "body": "Merhaba,\n\nİlk hatırlatmamıza rağmen {echeance} vadeli ve {montant} (KDV dahil) tutarındaki {numero} numaralı fatura ({jours} gün gecikme) hâlâ ödenmemiştir.\n\nSekiz gün içinde ödemenizi rica ederiz.\n\nSaygılarımızla,\n{entreprise}"
+      },
+      "3": {
+        "subject": "Ödeme ihtarı — {numero} numaralı fatura",
+        "body": "Sayın ilgili,\n\nHatırlatmalarımıza rağmen {date} tarihli, {echeance} vadeli ve {montant} (KDV dahil) tutarındaki {numero} numaralı fatura bugün itibarıyla ödenmemiştir ({jours} gün gecikme).\n\nBu tutarı on beş gün içinde ödemeniz için ihtar ederiz. Satış koşullarımız uyarınca gecikme faizi uygulanır{indemnite}.\n\nBu süre içinde ödeme yapılmazsa tahsilat işlemlerini başlatacağız.\n\n{entreprise}"
+      }
+    },
+    "indemnity": " ve 40 EUR sabit tahsilat masrafı tazminatı talep edilir (Fransız Ticaret Kanunu md. L441-10)"
+  }
+}

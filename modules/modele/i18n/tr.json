@@ -1,0 +1,14 @@
+{
+  "name": "Şablon modül",
+  "description": "Modül yazmak için başlangıç noktası: sayfa, API, veri, özel alan, olay, PDF ibaresi ve arka plan görevi.",
+  "ui": {
+    "title": "Şablon modül",
+    "add": "Ekle",
+    "edition": "Sürüm: {name}",
+    "err_refused": "Şablon modül bu fatura başlığını reddediyor."
+  },
+  "server": {
+    "menu": "Şablon modül",
+    "field_note": "Şablon modül notu"
+  }
+}

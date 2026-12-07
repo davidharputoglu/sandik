@@ -1,0 +1,42 @@
+{
+  "name": "Stok",
+  "description": "Ürün stok miktarları, giriş ve çıkışlar, sayım, eşik uyarıları; faturalar kesildiğinde otomatik çıkış.",
+  "ui": {
+    "title": "Stok",
+    "subtitle": "Stok miktarları, girişler, çıkışlar ve sayımlar. Kesilen faturalar satılan miktarları otomatik düşer; iade faturaları stoka geri ekler.",
+    "tracked": "Takip edilen ürünler",
+    "value": "Stok değeri (KDV hariç satış fiyatı)",
+    "alerts": "Eşiğin altında",
+    "t_articles": "Ürünler",
+    "t_moves": "Hareketler",
+    "search": "Ara…",
+    "only_tracked": "Yalnızca takip edilenler",
+    "article": "Ürün",
+    "location": "Konum",
+    "quantity": "Miktar",
+    "min": "Uyarı eşiği",
+    "manage": "Yönet",
+    "start": "Stoku takip et",
+    "date": "Tarih",
+    "delta": "Hareket",
+    "after": "Sonraki stok",
+    "reason": "Neden",
+    "operation": "İşlem",
+    "in": "Giriş (teslimat, alım)",
+    "out": "Çıkış (kırılma, iç kullanım)",
+    "count": "Sayım (sayılan miktar)",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "saved": "Stok güncellendi",
+    "empty": "Ürün yok. Ürünlerinizi Katalog bölümünde oluşturun.",
+    "low": "yeniden sipariş",
+    "reason_in": "Giriş",
+    "reason_out": "Çıkış",
+    "reason_count": "Sayım",
+    "reason_invoice": "Fatura {number}",
+    "reason_credit_note": "İade faturası {number}"
+  },
+  "server": {
+    "menu": "Stok"
+  }
+}

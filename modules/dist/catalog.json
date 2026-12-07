@@ -14,15 +14,21 @@
       "author": "David HARPUTOGLU",
       "names": {
         "en": "Construction",
-        "tr": "İnşaat ve yapı"
+        "tr": "İnşaat ve yapı",
+        "es": "Construcción",
+        "it": "Edilizia",
+        "pt": "Construção"
       },
       "descriptions": {
         "en": "Composite-price works, progress billing, measurements, retention, reverse charge for subcontracting, ten-year insurance and reduced-VAT notices.",
-        "tr": "Bileşik fiyatlı iş kalemleri, hakediş faturaları, metrajlar, teminat kesintisi, taşeronlukta KDV tersine yükleme, sigorta ve indirimli KDV ibareleri."
+        "tr": "Bileşik fiyatlı iş kalemleri, hakediş faturaları, metrajlar, teminat kesintisi, taşeronlukta KDV tersine yükleme, sigorta ve indirimli KDV ibareleri.",
+        "es": "Partidas de precio compuesto, certificaciones de obra, mediciones, retención de garantía, inversión del sujeto pasivo en subcontratación, seguro decenal y menciones de IVA reducido.",
+        "it": "Voci a prezzo composto, stati di avanzamento lavori, computi metrici, ritenuta di garanzia, inversione contabile nel subappalto, assicurazione decennale e diciture IVA agevolata.",
+        "pt": "Artigos de preço composto, autos de medição, medições, retenção de garantia, autoliquidação na subempreitada, seguro decenal e menções de IVA reduzido."
       },
       "file": "btp-1.0.0.zip",
-      "size": 14801,
-      "sha256": "5e0a6f4ba27c1f78fb00669219dfa884702283ea1daac56d843a40f6bb3cdd82"
+      "size": 32076,
+      "sha256": "616db902d50cae4e93b667feaba8961df7776ce6df09dfb66251d3d500e19f33"
     },
     {
       "id": "metiers",
@@ -41,15 +47,21 @@
       "author": "David HARPUTOGLU",
       "names": {
         "en": "Trade packs",
-        "tr": "Meslek paketleri"
+        "tr": "Meslek paketleri",
+        "es": "Paquetes por oficio",
+        "it": "Pacchetti per mestiere",
+        "pt": "Pacotes por profissão"
       },
       "descriptions": {
         "en": "Ready-made catalogues for 15 trades (masonry, plumbing, electrical, hairdressing, consulting, training, catering, car repair, micro-enterprise…) with units, VAT and indicative prices.",
-        "tr": "15 meslek için hazır kataloglar (duvarcılık, tesisat, elektrik, kuaförlük, danışmanlık, eğitim, ikram, oto tamir, mikro işletme…): birimler, KDV ve gösterge fiyatlar."
+        "tr": "15 meslek için hazır kataloglar (duvarcılık, tesisat, elektrik, kuaförlük, danışmanlık, eğitim, ikram, oto tamir, mikro işletme…): birimler, KDV ve gösterge fiyatlar.",
+        "es": "Catálogos listos para 15 oficios (albañilería, fontanería, electricidad, peluquería, consultoría, formación, catering, taller mecánico, microempresa…) con unidades, IVA y precios orientativos.",
+        "it": "Cataloghi pronti per 15 mestieri (muratura, idraulica, elettricità, parrucchiere, consulenza, formazione, catering, officina, microimpresa…) con unità, IVA e prezzi indicativi.",
+        "pt": "Catálogos prontos para 15 profissões (alvenaria, canalização, eletricidade, cabeleireiro, consultoria, formação, catering, oficina auto, microempresa…) com unidades, IVA e preços indicativos."
       },
       "file": "metiers-1.0.0.zip",
-      "size": 10621,
-      "sha256": "f448de9c93b086e77b77a719021742ed217dea35bda2e056d377084d6eeac38a"
+      "size": 22420,
+      "sha256": "42b7b84cc1653ab4936017e849761f91aa5d8fd78e75f4e9a43ae855e3787689"
     },
     {
       "id": "modele",
@@ -63,15 +75,21 @@
       "author": "David HARPUTOGLU",
       "names": {
         "en": "Template module",
-        "tr": "Şablon modül"
+        "tr": "Şablon modül",
+        "es": "Módulo de ejemplo",
+        "it": "Modulo di esempio",
+        "pt": "Módulo modelo"
       },
       "descriptions": {
         "en": "Starting point to write a module: page, API, data, custom field, event, PDF notice and background job.",
-        "tr": "Modül yazmak için başlangıç noktası: sayfa, API, veri, özel alan, olay, PDF ibaresi ve arka plan görevi."
+        "tr": "Modül yazmak için başlangıç noktası: sayfa, API, veri, özel alan, olay, PDF ibaresi ve arka plan görevi.",
+        "es": "Punto de partida para escribir un módulo: página, API, datos, campo personalizado, evento, mención PDF y tarea en segundo plano.",
+        "it": "Punto di partenza per scrivere un modulo: pagina, API, dati, campo personalizzato, evento, dicitura PDF e attività in background.",
+        "pt": "Ponto de partida para escrever um módulo: página, API, dados, campo personalizado, evento, menção PDF e tarefa em segundo plano."
       },
       "file": "modele-1.0.0.zip",
-      "size": 2848,
-      "sha256": "9ff195cbfb3662101db6c6070d097e020b9abb37952366b912a46668dc45cd8a"
+      "size": 5829,
+      "sha256": "e6a1c6c548e5ea96c96122d7568fb5781790d6814cfb418a043d35773eddd86d"
     },
     {
       "id": "recurrence",
@@ -87,15 +105,21 @@
       "author": "David HARPUTOGLU",
       "names": {
         "en": "Recurring invoices",
-        "tr": "Tekrarlayan faturalar"
+        "tr": "Tekrarlayan faturalar",
+        "es": "Facturas recurrentes",
+        "it": "Fatture ricorrenti",
+        "pt": "Faturas recorrentes"
       },
       "descriptions": {
         "en": "Subscriptions, maintenance contracts, rents: invoices created automatically every week, month, quarter or year, issued and emailed if you wish.",
-        "tr": "Abonelikler, bakım sözleşmeleri, kiralar: her hafta, ay, çeyrek veya yıl otomatik oluşturulan, isterseniz kesilip e-postayla gönderilen faturalar."
+        "tr": "Abonelikler, bakım sözleşmeleri, kiralar: her hafta, ay, çeyrek veya yıl otomatik oluşturulan, isterseniz kesilip e-postayla gönderilen faturalar.",
+        "es": "Suscripciones, contratos de mantenimiento, alquileres: facturas creadas automáticamente cada semana, mes, trimestre o año, emitidas y enviadas por correo si lo desea.",
+        "it": "Abbonamenti, contratti di manutenzione, affitti: fatture create automaticamente ogni settimana, mese, trimestre o anno, emesse e inviate per e-mail se lo desidera.",
+        "pt": "Assinaturas, contratos de manutenção, rendas: faturas criadas automaticamente todas as semanas, meses, trimestres ou anos, emitidas e enviadas por e-mail se quiser."
       },
       "file": "recurrence-1.0.0.zip",
-      "size": 9130,
-      "sha256": "6c4a15e1938f814565ed82e9104dc0b0fbc20784bf32829ba1bfc2e0f179ef94"
+      "size": 18752,
+      "sha256": "7285bf7fe88bf6dc518f28f1eb6008e717fb26d525013759da51c88b2544ffc7"
     },
     {
       "id": "relances",
@@ -110,15 +134,21 @@
       "author": "David HARPUTOGLU",
       "names": {
         "en": "Payment reminders",
-        "tr": "Ödeme hatırlatmaları"
+        "tr": "Ödeme hatırlatmaları",
+        "es": "Recordatorios de pago",
+        "it": "Solleciti di pagamento",
+        "pt": "Lembretes de pagamento"
       },
       "descriptions": {
         "en": "Overdue invoices, three-level email reminders (reminder, follow-up, formal notice), automatic or manual, with history.",
-        "tr": "Vadesi geçmiş faturalar, üç aşamalı e-posta hatırlatmaları (hatırlatma, takip, ihtar), otomatik veya elle, geçmişiyle."
+        "tr": "Vadesi geçmiş faturalar, üç aşamalı e-posta hatırlatmaları (hatırlatma, takip, ihtar), otomatik veya elle, geçmişiyle.",
+        "es": "Facturas vencidas, recordatorios por correo en tres niveles (recordatorio, segundo aviso, requerimiento), automáticos o manuales, con historial.",
+        "it": "Fatture scadute, solleciti via e-mail su tre livelli (promemoria, sollecito, diffida), automatici o manuali, con cronologia.",
+        "pt": "Faturas vencidas, lembretes por e-mail em três níveis (lembrete, segundo aviso, interpelação), automáticos ou manuais, com histórico."
       },
       "file": "relances-1.0.0.zip",
-      "size": 9719,
-      "sha256": "665b33659aa839df46fe545f14af0b759150ec6037411c4fafcda5257f956dd5"
+      "size": 18886,
+      "sha256": "ce6dd3e5b645118a4dbbb8ca5f552815860bf36152c1caa4bc35048334fa0e0b"
     },
     {
       "id": "stock",
@@ -133,15 +163,21 @@
       "author": "David HARPUTOGLU",
       "names": {
         "en": "Stock",
-        "tr": "Stok"
+        "tr": "Stok",
+        "es": "Existencias",
+        "it": "Magazzino",
+        "pt": "Stock"
       },
       "descriptions": {
         "en": "Stock quantities for items, receipts and issues, stocktaking, low-stock alerts; automatic issue when invoices are issued.",
-        "tr": "Ürün stok miktarları, giriş ve çıkışlar, sayım, eşik uyarıları; faturalar kesildiğinde otomatik çıkış."
+        "tr": "Ürün stok miktarları, giriş ve çıkışlar, sayım, eşik uyarıları; faturalar kesildiğinde otomatik çıkış.",
+        "es": "Existencias de los artículos, entradas y salidas, inventario, alertas de umbral; salida automática al emitir las facturas.",
+        "it": "Giacenze degli articoli, carichi e scarichi, inventario, avvisi di soglia; scarico automatico all'emissione delle fatture.",
+        "pt": "Stock dos artigos, entradas e saídas, inventário, alertas de limiar; saída automática ao emitir as faturas."
       },
       "file": "stock-1.0.0.zip",
-      "size": 6082,
-      "sha256": "e79be1c875d3108f672aeac74192bd96b25e9ce87bcd1f657869521e2bd3eeda"
+      "size": 12086,
+      "sha256": "c44ad1f7d76f7fd3fe198593922de45e82cfbc49b5bd09cd9427ba05f36077ab"
     },
     {
       "id": "temps",
@@ -157,15 +193,21 @@
       "author": "David HARPUTOGLU",
       "names": {
         "en": "Time tracking",
-        "tr": "Zaman takibi"
+        "tr": "Zaman takibi",
+        "es": "Control de tiempos",
+        "it": "Rilevazione tempi",
+        "pt": "Registo de tempos"
       },
       "descriptions": {
         "en": "Record time spent per client and invoice it in one click: service providers, consultants, freelancers, tradespeople.",
-        "tr": "Müşteri başına harcanan zamanı kaydedin ve tek tıkla faturalayın: hizmet sağlayıcılar, danışmanlar, serbest çalışanlar, ustalar."
+        "tr": "Müşteri başına harcanan zamanı kaydedin ve tek tıkla faturalayın: hizmet sağlayıcılar, danışmanlar, serbest çalışanlar, ustalar.",
+        "es": "Registre el tiempo dedicado a cada cliente y factúrelo en un clic: proveedores de servicios, consultores, autónomos, artesanos.",
+        "it": "Registri il tempo dedicato a ogni cliente e lo fatturi in un clic: fornitori di servizi, consulenti, liberi professionisti, artigiani.",
+        "pt": "Registe o tempo passado por cliente e fature-o num clique: prestadores de serviços, consultores, independentes, artesãos."
       },
       "file": "temps-1.0.0.zip",
-      "size": 6126,
-      "sha256": "d9b854686e7de14edd9c2b625b5ec07c6f0c5a6f93c677c5e2dc6cb4dcc2bac6"
+      "size": 12157,
+      "sha256": "f39bf3a28363673ca0e40f5dcc21c70f25f064d59d8fe47f37935326021fe0c3"
     }
   ]
 }

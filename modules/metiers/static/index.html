@@ -6,6 +6,7 @@
 <title>Packs métiers</title>
 <link rel="stylesheet" href="/sdk/module.css">
 <script src="/sdk/module.js"></script>
+<script src="i18n.js"></script>
 <style>
   .packs { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
   .pack { display: grid; gap: 10px; align-content: start; }
@@ -28,30 +29,14 @@
   </section>
 </div>
 <script>
-const T = sandik.i18n({
-  fr: { title: 'Packs métiers', subtitle: 'Remplissez votre catalogue en un clic avec les prestations types de votre métier. Les prix sont indicatifs : adaptez-les ensuite dans Catalogue.',
-    all: 'Tous les métiers', import: 'Importer la sélection', imported: '{n} article(s) ajouté(s), {s} déjà présent(s)', exists: 'déjà au catalogue',
-    franchise: 'Passe aussi en franchise en base de TVA (art. 293 B du CGI).', exemption: 'Propose la mention d’exonération de TVA de la formation.',
-    exemption_title: 'Mention d’exonération par défaut', exemption_hint: 'Ajoutée automatiquement aux devis et factures dont toutes les lignes sont à 0 % de TVA (ex. organisme de formation). Laissez vide pour ne rien ajouter.',
-    save: 'Enregistrer', saved: 'Enregistré', confirm_franchise: 'Ce pack passe votre entreprise en franchise en base de TVA (pas de TVA facturée). Continuer ?' },
-  en: { title: 'Trade packs', subtitle: 'Fill your catalogue in one click with the typical services of your trade. Prices are indicative: adjust them in Catalogue.',
-    all: 'All trades', import: 'Import selection', imported: '{n} item(s) added, {s} already present', exists: 'already in catalogue',
-    franchise: 'Also switches to the French VAT exemption scheme (art. 293 B).', exemption: 'Suggests the training VAT exemption notice.',
-    exemption_title: 'Default exemption notice', exemption_hint: 'Added automatically to quotes and invoices whose lines are all at 0% VAT (e.g. training body). Leave empty to add nothing.',
-    save: 'Save', saved: 'Saved', confirm_franchise: 'This pack switches your company to the VAT exemption scheme (no VAT charged). Continue?' },
-  tr: { title: 'Meslek paketleri', subtitle: 'Mesleğinizin tipik hizmetleriyle kataloğunuzu tek tıkla doldurun. Fiyatlar gösterge niteliğindedir: Katalog bölümünden uyarlayın.',
-    all: 'Tüm meslekler', import: 'Seçimi içe aktar', imported: '{n} ürün eklendi, {s} zaten vardı', exists: 'katalogda var',
-    franchise: 'Ayrıca KDV muafiyeti rejimine geçer (Fransız Vergi Kanunu md. 293 B).', exemption: 'Eğitim KDV muafiyeti ibaresini önerir.',
-    exemption_title: 'Varsayılan muafiyet ibaresi', exemption_hint: 'Tüm satırları %0 KDV olan teklif ve faturalara otomatik eklenir (ör. eğitim kurumu). Hiçbir şey eklememek için boş bırakın.',
-    save: 'Kaydet', saved: 'Kaydedildi', confirm_franchise: 'Bu paket işletmenizi KDV muafiyeti rejimine geçirir (KDV faturalanmaz). Devam edilsin mi?' },
-})
+const T = sandik.i18n(window.MODULE_I18N)
 const $ = (s) => document.querySelector(s)
 const esc = sandik.escape
 const api = (p) => sandik.moduleApi(p)
 document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t) })
 document.title = T('title')
 let packs = []
-function fail (err) { sandik.toast(sandik.errorText(err), 'error') }
+function fail (err) { sandik.toast(sandik.errorText(err, T), 'error') }
 async function load () {
   packs = await sandik.get(api(`/packs?lang=${sandik.lang}`))
   const cats = [...new Set(packs.map((p) => p.category))]
@@ -60,10 +45,7 @@ async function load () {
   render()
 }
 function catDict () {
-  const dicts = { fr: { btp: 'Bâtiment & travaux', artisanat: 'Artisanat', services: 'Services', conseil: 'Conseil & formation', commerce: 'Commerce', general: 'Tous métiers' },
-    en: { btp: 'Construction', artisanat: 'Crafts', services: 'Services', conseil: 'Consulting & training', commerce: 'Retail', general: 'All trades' },
-    tr: { btp: 'İnşaat', artisanat: 'Zanaat', services: 'Hizmetler', conseil: 'Danışmanlık ve eğitim', commerce: 'Ticaret', general: 'Tüm meslekler' } }
-  return dicts[sandik.lang] || dicts.en
+  return Object.fromEntries(['btp', 'artisanat', 'services', 'conseil', 'commerce', 'general'].map((c) => [c, T('cat_' + c)]))
 }
 function render () {
   const c = $('#cat').value

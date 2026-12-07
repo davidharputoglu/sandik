@@ -7,5 +7,17 @@ entry = "module:Temps"
 categories = ["services", "conseil", "general"]
 license = "AGPL-3.0-or-later"
 author = "David HARPUTOGLU"
-names = { en = "Time tracking", tr = "Zaman takibi" }
-descriptions = { en = "Record time spent per client and invoice it in one click: service providers, consultants, freelancers, tradespeople.", tr = "Müşteri başına harcanan zamanı kaydedin ve tek tıkla faturalayın: hizmet sağlayıcılar, danışmanlar, serbest çalışanlar, ustalar." }
+
+[module.names]
+en = "Time tracking"
+tr = "Zaman takibi"
+es = "Control de tiempos"
+it = "Rilevazione tempi"
+pt = "Registo de tempos"
+
+[module.descriptions]
+en = "Record time spent per client and invoice it in one click: service providers, consultants, freelancers, tradespeople."
+tr = "Müşteri başına harcanan zamanı kaydedin ve tek tıkla faturalayın: hizmet sağlayıcılar, danışmanlar, serbest çalışanlar, ustalar."
+es = "Registre el tiempo dedicado a cada cliente y factúrelo en un clic: proveedores de servicios, consultores, autónomos, artesanos."
+it = "Registri il tempo dedicato a ogni cliente e lo fatturi in un clic: fornitori di servizi, consulenti, liberi professionisti, artigiani."
+pt = "Registe o tempo passado por cliente e fature-o num clique: prestadores de serviços, consultores, independentes, artesãos."

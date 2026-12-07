@@ -21,62 +21,14 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 
 from sandik.models import Document, EmailLog
-from sandik.modules import Module, ModuleError
+from sandik.modules import Module, ModuleError, ModuleTexts
+from sandik.services.pdf import Fmt
 
 log = logging.getLogger("sandik.relances")
 
-TEMPLATES_FR = {
-    "1": {"subject": "Rappel : facture {numero} arrivée à échéance",
-          "body": "Bonjour,\n\nSauf erreur de notre part, la facture {numero} du {date} d'un montant de {montant} TTC, "
-                  "arrivée à échéance le {echeance}, reste à régler.\n\nS'il s'agit d'un oubli, nous vous remercions de "
-                  "procéder au règlement dès que possible. Si votre paiement est en cours, merci de ne pas tenir compte "
-                  "de ce message.\n\nCordialement,\n{entreprise}"},
-    "2": {"subject": "Relance : facture {numero} impayée",
-          "body": "Bonjour,\n\nMalgré notre premier rappel, la facture {numero} d'un montant de {montant} TTC, échue "
-                  "depuis le {echeance} ({jours} jours de retard), n'est toujours pas réglée.\n\nNous vous demandons de "
-                  "bien vouloir procéder à son règlement sous huit jours.\n\nCordialement,\n{entreprise}"},
-    "3": {"subject": "Mise en demeure de payer — facture {numero}",
-          "body": "Madame, Monsieur,\n\nMalgré nos relances, la facture {numero} du {date} d'un montant de {montant} TTC, "
-                  "échue le {echeance}, demeure impayée à ce jour ({jours} jours de retard).\n\nNous vous mettons en "
-                  "demeure de régler cette somme sous quinze jours à compter de la réception du présent courrier. "
-                  "Conformément à nos conditions de vente, des pénalités de retard sont exigibles{indemnite}.\n\n"
-                  "À défaut de règlement dans ce délai, nous engagerons une procédure de recouvrement.\n\n{entreprise}"},
-}
-TEMPLATES_EN = {
-    "1": {"subject": "Reminder: invoice {numero} is due",
-          "body": "Hello,\n\nUnless we are mistaken, invoice {numero} dated {date} for {montant} incl. VAT, due on {echeance}, "
-                  "is still unpaid.\n\nIf this is an oversight, please arrange payment as soon as possible. If your payment is "
-                  "on its way, please disregard this message.\n\nKind regards,\n{entreprise}"},
-    "2": {"subject": "Second reminder: invoice {numero} unpaid",
-          "body": "Hello,\n\nDespite our first reminder, invoice {numero} for {montant} incl. VAT, due since {echeance} "
-                  "({jours} days overdue), is still unpaid.\n\nPlease settle it within eight days.\n\nKind regards,\n{entreprise}"},
-    "3": {"subject": "Formal notice to pay — invoice {numero}",
-          "body": "Dear Sir or Madam,\n\nDespite our reminders, invoice {numero} dated {date} for {montant} incl. VAT, due on "
-                  "{echeance}, remains unpaid ({jours} days overdue).\n\nWe hereby give you formal notice to pay this amount "
-                  "within fifteen days. Under our terms of sale, late-payment penalties are due{indemnite}.\n\nFailing payment "
-                  "within this period, we will start recovery proceedings.\n\n{entreprise}"},
-}
-TEMPLATES_TR = {
-    "1": {"subject": "Hatırlatma: {numero} numaralı faturanın vadesi geldi",
-          "body": "Merhaba,\n\nYanılmıyorsak, {echeance} vadeli, {date} tarihli ve {montant} (KDV dahil) tutarındaki {numero} "
-                  "numaralı fatura henüz ödenmemiştir.\n\nBir unutkanlık söz konusuysa ödemenizi en kısa sürede yapmanızı rica "
-                  "ederiz. Ödemeniz yoldaysa bu mesajı dikkate almayınız.\n\nSaygılarımızla,\n{entreprise}"},
-    "2": {"subject": "İkinci hatırlatma: {numero} numaralı fatura ödenmedi",
-          "body": "Merhaba,\n\nİlk hatırlatmamıza rağmen {echeance} vadeli ve {montant} (KDV dahil) tutarındaki {numero} "
-                  "numaralı fatura ({jours} gün gecikme) hâlâ ödenmemiştir.\n\nSekiz gün içinde ödemenizi rica ederiz."
-                  "\n\nSaygılarımızla,\n{entreprise}"},
-    "3": {"subject": "Ödeme ihtarı — {numero} numaralı fatura",
-          "body": "Sayın ilgili,\n\nHatırlatmalarımıza rağmen {date} tarihli, {echeance} vadeli ve {montant} (KDV dahil) tutarındaki "
-                  "{numero} numaralı fatura bugün itibarıyla ödenmemiştir ({jours} gün gecikme).\n\nBu tutarı on beş gün içinde "
-                  "ödemeniz için ihtar ederiz. Satış koşullarımız uyarınca gecikme faizi uygulanır{indemnite}.\n\nBu süre içinde "
-                  "ödeme yapılmazsa tahsilat işlemlerini başlatacağız.\n\n{entreprise}"},
-}
-TEMPLATES = {"fr": TEMPLATES_FR, "en": TEMPLATES_EN, "tr": TEMPLATES_TR}
-INDEMNITIES = {"fr": "", "en": ", together with the fixed 40 EUR recovery fee (French Commercial Code, art. L441-10)",
-               "tr": " ve 40 EUR sabit tahsilat masrafı tazminatı talep edilir (Fransız Ticaret Kanunu md. L441-10)"}
+TX = ModuleTexts(Path(__file__).parent)  # modèles de relance par langue : i18n/<langue>.json (server.templates)
 DEFAULTS: dict[str, Any] = {"auto": False, "delays": [7, 15, 30], "attach_pdf": True, "language": "fr",
                             "templates": {}}
-INDEMNITY = ", ainsi que l'indemnité forfaitaire pour frais de recouvrement de 40 € (art. L441-10 du Code de commerce)"
 
 
 class RemindIn(BaseModel):
@@ -95,7 +47,7 @@ class Relances(Module):
         def config(db, lang: str | None = None) -> dict:
             """Réglages ; modèles = textes personnalisés, sinon ceux de la langue demandée."""
             cfg = {**DEFAULTS, **ctx.get_config(db)}
-            base = TEMPLATES.get(lang or cfg.get("language") or "fr", TEMPLATES_FR)
+            base = TX.get("templates", lang or cfg.get("language") or "fr")
             custom = cfg.get("templates") or {}
             cfg["templates"] = {k: {**base[k], **{f: v for f, v in custom.get(k, {}).items() if v}} for k in base}
             return cfg
@@ -114,14 +66,14 @@ class Relances(Module):
             from sandik.services.settings_store import get_setting
 
             company = get_setting(db, ctx.edition, "company")
-            money = f"{doc.total_ttc:,.2f}".replace(",", " ").replace(".", ",") + " €"
+            f = Fmt(lang)
             pro = doc.client is not None and doc.client.kind != "individual"
             return {"numero": doc.number or "", "client": doc.client.name if doc.client else "",
-                    "montant": money, "date": doc.issue_date.strftime("%d/%m/%Y") if doc.issue_date else "",
-                    "echeance": doc.due_date.strftime("%d/%m/%Y") if doc.due_date else "",
+                    "montant": f.money(doc.total_ttc), "date": f.date(doc.issue_date),
+                    "echeance": f.date(doc.due_date),
                     "jours": str(((today or date.today()) - doc.due_date).days) if doc.due_date else "0",
                     "entreprise": company.get("name") or ctx.edition.name,
-                    "indemnite": (INDEMNITIES.get(lang) or INDEMNITY) if pro else ""}
+                    "indemnite": TX.get("indemnity", lang) if pro else ""}
 
         def fill(text: str, vals: dict[str, str]) -> str:
             for k, v in vals.items():
@@ -135,7 +87,7 @@ class Relances(Module):
 
             mail_cfg = get_setting(db, ctx.edition, "email")
             if not mailer.configured(mail_cfg):
-                raise ModuleError("Configurez d'abord l'envoi des e-mails (Paramètres → E-mail).")
+                raise ModuleError("Configurez d'abord l'envoi des e-mails (Paramètres → E-mail).", "email_not_configured")
             recipients = mailer.parse_addresses(to or (doc.client.email if doc.client else ""))
             attachments = []
             if attach:
@@ -184,7 +136,7 @@ class Relances(Module):
                     raise HTTPException(404)
                 entry = deliver(db, doc, data.level, data.to, data.subject, data.body, data.attach_pdf, auto=False)
                 if entry["status"] != "sent":
-                    raise ModuleError(f"Envoi impossible : {entry['error']}")
+                    raise ModuleError(f"Envoi impossible : {entry['error']}", "send_failed", error=entry["error"])
                 return entry
 
         @router.get("/config")
@@ -227,5 +179,5 @@ class Relances(Module):
         ctx.every(6 * 3600, job)
         ctx.add_router(router)
         url = ctx.add_static(Path(__file__).parent / "static")
-        ctx.add_menu({"fr": "Relances", "en": "Reminders", "tr": "Hatırlatmalar"}, f"{url}/", icon="bell")
+        ctx.add_menu(TX.label("menu"), f"{url}/", icon="bell")
         self.job = job  # pour les tests

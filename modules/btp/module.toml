@@ -7,5 +7,17 @@ entry = "module:Btp"
 categories = ["btp", "artisanat"]
 license = "AGPL-3.0-or-later"
 author = "David HARPUTOGLU"
-names = { en = "Construction", tr = "İnşaat ve yapı" }
-descriptions = { en = "Composite-price works, progress billing, measurements, retention, reverse charge for subcontracting, ten-year insurance and reduced-VAT notices.", tr = "Bileşik fiyatlı iş kalemleri, hakediş faturaları, metrajlar, teminat kesintisi, taşeronlukta KDV tersine yükleme, sigorta ve indirimli KDV ibareleri." }
+
+[module.names]
+en = "Construction"
+tr = "İnşaat ve yapı"
+es = "Construcción"
+it = "Edilizia"
+pt = "Construção"
+
+[module.descriptions]
+en = "Composite-price works, progress billing, measurements, retention, reverse charge for subcontracting, ten-year insurance and reduced-VAT notices."
+tr = "Bileşik fiyatlı iş kalemleri, hakediş faturaları, metrajlar, teminat kesintisi, taşeronlukta KDV tersine yükleme, sigorta ve indirimli KDV ibareleri."
+es = "Partidas de precio compuesto, certificaciones de obra, mediciones, retención de garantía, inversión del sujeto pasivo en subcontratación, seguro decenal y menciones de IVA reducido."
+it = "Voci a prezzo composto, stati di avanzamento lavori, computi metrici, ritenuta di garanzia, inversione contabile nel subappalto, assicurazione decennale e diciture IVA agevolata."
+pt = "Artigos de preço composto, autos de medição, medições, retenção de garantia, autoliquidação na subempreitada, seguro decenal e menções de IVA reduzido."

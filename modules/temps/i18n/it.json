@@ -1,0 +1,40 @@
+{
+  "name": "Rilevazione tempi",
+  "description": "Registri il tempo dedicato a ogni cliente e lo fatturi in un clic: fornitori di servizi, consulenti, liberi professionisti, artigiani.",
+  "ui": {
+    "title": "Rilevazione tempi",
+    "subtitle": "Registri le sue ore per cliente e le fatturi in un clic.",
+    "to_bill": "Ore da fatturare",
+    "to_bill_amount": "Importo da fatturare (IVA esclusa)",
+    "this_month": "Ore questo mese",
+    "new_entry": "Nuova registrazione",
+    "date": "Data",
+    "client": "Cliente",
+    "project": "Progetto (facoltativo)",
+    "description": "Lavoro svolto",
+    "hours": "Ore",
+    "rate": "Tariffa oraria IVA esclusa",
+    "vat": "IVA %",
+    "add": "Aggiungi",
+    "all_clients": "Tutti i clienti",
+    "only_unbilled": "Solo da fatturare",
+    "group": "Raggruppa per progetto",
+    "bill": "Fattura la selezione",
+    "amount": "Importo IVA esclusa",
+    "status": "Stato",
+    "billed": "Fatturato {n}",
+    "unbilled": "Da fatturare",
+    "empty": "Nessuna registrazione.",
+    "select": "Selezioni le registrazioni da fatturare (un solo cliente).",
+    "created": "Fattura in bozza creata",
+    "added": "Tempo aggiunto",
+    "confirm_delete": "Eliminare questa registrazione?",
+    "err_already_invoiced": "Questo tempo è già stato fatturato.",
+    "err_some_invoiced": "Alcune registrazioni sono già state fatturate.",
+    "err_one_client": "Scelga i tempi di un solo cliente."
+  },
+  "server": {
+    "menu": "Rilevazione tempi",
+    "invoice_title": "Servizi dal {start} al {end}"
+  }
+}

@@ -6,6 +6,7 @@
 <title>Suivi du temps</title>
 <link rel="stylesheet" href="/sdk/module.css">
 <script src="/sdk/module.js"></script>
+<script src="i18n.js"></script>
 <style>.hidden { display: none !important; } td input[type=checkbox] { width: 16px; height: 16px; }</style>
 </head>
 <body>
@@ -44,30 +45,14 @@
   </section>
 </div>
 <script>
-const T = sandik.i18n({
-  fr: { title: 'Suivi du temps', subtitle: 'Notez vos heures par client, puis facturez-les en un clic.', to_bill: 'Heures à facturer', to_bill_amount: 'Montant à facturer (HT)',
-    this_month: 'Heures ce mois-ci', new_entry: 'Nouvelle saisie', date: 'Date', client: 'Client', project: 'Projet (facultatif)', description: 'Travail effectué',
-    hours: 'Heures', rate: 'Taux horaire HT', vat: 'TVA %', add: 'Ajouter', all_clients: 'Tous les clients', only_unbilled: 'Non facturé seulement',
-    group: 'Regrouper par projet', bill: 'Facturer la sélection', amount: 'Montant HT', status: 'État', billed: 'Facturé {n}', unbilled: 'À facturer',
-    empty: 'Aucune saisie.', select: 'Cochez les temps à facturer (un seul client).', created: 'Facture brouillon créée', added: 'Temps ajouté', confirm_delete: 'Supprimer cette saisie ?' },
-  en: { title: 'Time tracking', subtitle: 'Record your hours per client, then invoice them in one click.', to_bill: 'Hours to invoice', to_bill_amount: 'Amount to invoice (excl. VAT)',
-    this_month: 'Hours this month', new_entry: 'New entry', date: 'Date', client: 'Client', project: 'Project (optional)', description: 'Work done',
-    hours: 'Hours', rate: 'Hourly rate excl. VAT', vat: 'VAT %', add: 'Add', all_clients: 'All clients', only_unbilled: 'Unbilled only',
-    group: 'Group by project', bill: 'Invoice selection', amount: 'Amount excl. VAT', status: 'Status', billed: 'Invoiced {n}', unbilled: 'To invoice',
-    empty: 'No entries.', select: 'Tick the entries to invoice (one client).', created: 'Draft invoice created', added: 'Time added', confirm_delete: 'Delete this entry?' },
-  tr: { title: 'Zaman takibi', subtitle: 'Saatlerinizi müşteri bazında kaydedin, ardından tek tıkla faturalayın.', to_bill: 'Faturalanacak saat', to_bill_amount: 'Faturalanacak tutar (KDV hariç)',
-    this_month: 'Bu ayki saatler', new_entry: 'Yeni kayıt', date: 'Tarih', client: 'Müşteri', project: 'Proje (isteğe bağlı)', description: 'Yapılan iş',
-    hours: 'Saat', rate: 'Saatlik ücret (KDV hariç)', vat: 'KDV %', add: 'Ekle', all_clients: 'Tüm müşteriler', only_unbilled: 'Yalnızca faturalanmamış',
-    group: 'Projeye göre grupla', bill: 'Seçimi faturala', amount: 'Tutar (KDV hariç)', status: 'Durum', billed: 'Faturalandı {n}', unbilled: 'Faturalanacak',
-    empty: 'Kayıt yok.', select: 'Faturalanacak kayıtları işaretleyin (tek müşteri).', created: 'Taslak fatura oluşturuldu', added: 'Süre eklendi', confirm_delete: 'Bu kayıt silinsin mi?' },
-})
+const T = sandik.i18n(window.MODULE_I18N)
 const $ = (s) => document.querySelector(s)
 const esc = sandik.escape
 const api = (p) => sandik.moduleApi(p)
 document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t) })
 document.title = T('title')
 let entries = []
-function fail (err) { sandik.toast(sandik.errorText(err), 'error') }
+function fail (err) { sandik.toast(sandik.errorText(err, T), 'error') }
 
 async function init () {
   const clients = await sandik.get(api('/clients'))
@@ -123,7 +108,7 @@ $('#bill').onclick = async () => {
   const ids = [...document.querySelectorAll('[data-sel]:checked')].map((i) => Number(i.dataset.sel))
   if (!ids.length) return sandik.toast(T('select'), 'error')
   try {
-    const r = await sandik.post(api('/invoice'), { entry_ids: ids, group: $('#group').checked })
+    const r = await sandik.post(api('/invoice'), { entry_ids: ids, group: $('#group').checked, lang: sandik.lang })
     sandik.toast(T('created')); sandik.openDocument(r.invoice_id)
   } catch (err) { fail(err) }
 }

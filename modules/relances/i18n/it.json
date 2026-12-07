@@ -1,0 +1,68 @@
+{
+  "name": "Solleciti di pagamento",
+  "description": "Fatture scadute, solleciti via e-mail su tre livelli (promemoria, sollecito, diffida), automatici o manuali, con cronologia.",
+  "ui": {
+    "title": "Solleciti di pagamento",
+    "subtitle": "Fatture scadute: solleciti i suoi clienti via e-mail, manualmente o automaticamente.",
+    "count": "Fatture scadute",
+    "total": "Importo dovuto (IVA incl.)",
+    "oldest": "Ritardo maggiore",
+    "t_list": "Fatture scadute",
+    "t_config": "Impostazioni",
+    "invoice": "Fattura",
+    "client": "Cliente",
+    "due": "Scadenza",
+    "late": "Ritardo",
+    "amount": "Importo IVA incl.",
+    "last": "Ultimo sollecito",
+    "remind": "Sollecita",
+    "days": "{n} g",
+    "none": "—",
+    "level_n": "livello {n}",
+    "empty": "Nessuna fattura scaduta. 🎉",
+    "level": "Livello",
+    "l1": "1 — Promemoria cortese",
+    "l2": "2 — Sollecito",
+    "l3": "3 — Diffida di pagamento",
+    "to": "Destinatario",
+    "subject": "Oggetto",
+    "body": "Messaggio",
+    "attach": "Allega la fattura (PDF)",
+    "send": "Invia il sollecito",
+    "cancel": "Annulla",
+    "sent": "Sollecito inviato",
+    "history": "Cronologia",
+    "auto": "Invia i solleciti automaticamente dopo i termini seguenti (dopo la scadenza)",
+    "delay1": "Promemoria dopo (giorni)",
+    "delay2": "Sollecito dopo (giorni)",
+    "delay3": "Diffida dopo (giorni)",
+    "language": "Lingua dei solleciti automatici",
+    "tpl": "Modello — livello {n}",
+    "save": "Salva",
+    "saved": "Salvato",
+    "placeholders": "Variabili: {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (indennità di 40 EUR per i clienti professionali).",
+    "auto_badge": "auto",
+    "error": "errore",
+    "lang_name": "Italiano",
+    "err_email_not_configured": "Configuri prima l'invio delle e-mail (Impostazioni → E-mail).",
+    "err_send_failed": "Invio non riuscito: {error}"
+  },
+  "server": {
+    "menu": "Solleciti",
+    "templates": {
+      "1": {
+        "subject": "Promemoria: fattura {numero} scaduta",
+        "body": "Buongiorno,\n\nsalvo errore da parte nostra, la fattura {numero} del {date}, per un importo di {montant} IVA inclusa e scaduta il {echeance}, risulta ancora da saldare.\n\nSe si tratta di una dimenticanza, la preghiamo di provvedere al pagamento al più presto. Se il pagamento è già in corso, non tenga conto di questo messaggio.\n\nCordiali saluti,\n{entreprise}"
+      },
+      "2": {
+        "subject": "Sollecito: fattura {numero} non pagata",
+        "body": "Buongiorno,\n\nnonostante il nostro primo promemoria, la fattura {numero} per un importo di {montant} IVA inclusa, scaduta dal {echeance} ({jours} giorni di ritardo), non è ancora stata pagata.\n\nLa preghiamo di saldarla entro otto giorni.\n\nCordiali saluti,\n{entreprise}"
+      },
+      "3": {
+        "subject": "Diffida di pagamento — fattura {numero}",
+        "body": "Gentile Signora, Egregio Signore,\n\nnonostante i nostri solleciti, la fattura {numero} del {date}, per un importo di {montant} IVA inclusa e scaduta il {echeance}, risulta a oggi non pagata ({jours} giorni di ritardo).\n\nCon la presente la diffidiamo a pagare tale somma entro quindici giorni. In base alle nostre condizioni di vendita sono dovuti interessi di mora{indemnite}.\n\nIn mancanza di pagamento entro tale termine, avvieremo la procedura di recupero del credito.\n\n{entreprise}"
+      }
+    },
+    "indemnity": ", oltre all'indennità forfettaria di 40 EUR per le spese di recupero (art. L441-10 del Codice di commercio francese)"
+  }
+}

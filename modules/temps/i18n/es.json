@@ -1,0 +1,40 @@
+{
+  "name": "Control de tiempos",
+  "description": "Registre el tiempo dedicado a cada cliente y factúrelo en un clic: proveedores de servicios, consultores, autónomos, artesanos.",
+  "ui": {
+    "title": "Control de tiempos",
+    "subtitle": "Registre sus horas por cliente y factúrelas en un clic.",
+    "to_bill": "Horas por facturar",
+    "to_bill_amount": "Importe por facturar (sin IVA)",
+    "this_month": "Horas este mes",
+    "new_entry": "Nuevo registro",
+    "date": "Fecha",
+    "client": "Cliente",
+    "project": "Proyecto (opcional)",
+    "description": "Trabajo realizado",
+    "hours": "Horas",
+    "rate": "Tarifa por hora sin IVA",
+    "vat": "IVA %",
+    "add": "Añadir",
+    "all_clients": "Todos los clientes",
+    "only_unbilled": "Solo sin facturar",
+    "group": "Agrupar por proyecto",
+    "bill": "Facturar la selección",
+    "amount": "Importe sin IVA",
+    "status": "Estado",
+    "billed": "Facturado {n}",
+    "unbilled": "Por facturar",
+    "empty": "Ningún registro.",
+    "select": "Marque los registros que desea facturar (un solo cliente).",
+    "created": "Factura en borrador creada",
+    "added": "Tiempo añadido",
+    "confirm_delete": "¿Eliminar este registro?",
+    "err_already_invoiced": "Este tiempo ya está facturado.",
+    "err_some_invoiced": "Algunos registros ya están facturados.",
+    "err_one_client": "Elija los tiempos de un solo cliente."
+  },
+  "server": {
+    "menu": "Control de tiempos",
+    "invoice_title": "Servicios del {start} al {end}"
+  }
+}

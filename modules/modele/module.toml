@@ -7,5 +7,17 @@ entry = "module:Modele"
 categories = ["exemple"]
 license = "AGPL-3.0-or-later"
 author = "David HARPUTOGLU"
-names = { en = "Template module", tr = "Şablon modül" }
-descriptions = { en = "Starting point to write a module: page, API, data, custom field, event, PDF notice and background job.", tr = "Modül yazmak için başlangıç noktası: sayfa, API, veri, özel alan, olay, PDF ibaresi ve arka plan görevi." }
+
+[module.names]
+en = "Template module"
+tr = "Şablon modül"
+es = "Módulo de ejemplo"
+it = "Modulo di esempio"
+pt = "Módulo modelo"
+
+[module.descriptions]
+en = "Starting point to write a module: page, API, data, custom field, event, PDF notice and background job."
+tr = "Modül yazmak için başlangıç noktası: sayfa, API, veri, özel alan, olay, PDF ibaresi ve arka plan görevi."
+es = "Punto de partida para escribir un módulo: página, API, datos, campo personalizado, evento, mención PDF y tarea en segundo plano."
+it = "Punto di partenza per scrivere un modulo: pagina, API, dati, campo personalizzato, evento, dicitura PDF e attività in background."
+pt = "Ponto de partida para escrever um módulo: página, API, dados, campo personalizado, evento, menção PDF e tarefa em segundo plano."

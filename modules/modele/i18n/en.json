@@ -1,0 +1,14 @@
+{
+  "name": "Template module",
+  "description": "Starting point to write a module: page, API, data, custom field, event, PDF notice and background job.",
+  "ui": {
+    "title": "Template module",
+    "add": "Add",
+    "edition": "Edition: {name}",
+    "err_refused": "The template module refuses this invoice title."
+  },
+  "server": {
+    "menu": "Template module",
+    "field_note": "Template module note"
+  }
+}

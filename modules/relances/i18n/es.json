@@ -1,0 +1,68 @@
+{
+  "name": "Recordatorios de pago",
+  "description": "Facturas vencidas, recordatorios por correo en tres niveles (recordatorio, segundo aviso, requerimiento), automáticos o manuales, con historial.",
+  "ui": {
+    "title": "Recordatorios de pago",
+    "subtitle": "Facturas vencidas: recuerde el pago a sus clientes por correo, a mano o automáticamente.",
+    "count": "Facturas vencidas",
+    "total": "Importe pendiente (IVA incl.)",
+    "oldest": "Mayor retraso",
+    "t_list": "Facturas vencidas",
+    "t_config": "Ajustes",
+    "invoice": "Factura",
+    "client": "Cliente",
+    "due": "Vencimiento",
+    "late": "Retraso",
+    "amount": "Importe IVA incl.",
+    "last": "Último recordatorio",
+    "remind": "Recordar",
+    "days": "{n} d",
+    "none": "—",
+    "level_n": "nivel {n}",
+    "empty": "Ninguna factura vencida. 🎉",
+    "level": "Nivel",
+    "l1": "1 — Recordatorio amable",
+    "l2": "2 — Segundo aviso",
+    "l3": "3 — Requerimiento de pago",
+    "to": "Destinatario",
+    "subject": "Asunto",
+    "body": "Mensaje",
+    "attach": "Adjuntar la factura (PDF)",
+    "send": "Enviar el recordatorio",
+    "cancel": "Cancelar",
+    "sent": "Recordatorio enviado",
+    "history": "Historial",
+    "auto": "Enviar los recordatorios automáticamente tras los plazos siguientes (después del vencimiento)",
+    "delay1": "Recordatorio tras (días)",
+    "delay2": "Segundo aviso tras (días)",
+    "delay3": "Requerimiento tras (días)",
+    "language": "Idioma de los recordatorios automáticos",
+    "tpl": "Plantilla — nivel {n}",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "placeholders": "Variables: {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (indemnización de 40 EUR para clientes profesionales).",
+    "auto_badge": "auto",
+    "error": "error",
+    "lang_name": "Español",
+    "err_email_not_configured": "Configure primero el envío de correos (Ajustes → Correo).",
+    "err_send_failed": "No se pudo enviar: {error}"
+  },
+  "server": {
+    "menu": "Recordatorios",
+    "templates": {
+      "1": {
+        "subject": "Recordatorio: la factura {numero} ha vencido",
+        "body": "Hola:\n\nSalvo error por nuestra parte, la factura {numero} del {date}, por un importe de {montant} IVA incluido y vencida el {echeance}, sigue pendiente de pago.\n\nSi se trata de un olvido, le rogamos que proceda al pago lo antes posible. Si su pago ya está en curso, no tenga en cuenta este mensaje.\n\nUn saludo,\n{entreprise}"
+      },
+      "2": {
+        "subject": "Segundo aviso: factura {numero} impagada",
+        "body": "Hola:\n\nA pesar de nuestro primer recordatorio, la factura {numero} por un importe de {montant} IVA incluido, vencida desde el {echeance} ({jours} días de retraso), sigue sin pagarse.\n\nLe rogamos que la abone en un plazo de ocho días.\n\nUn saludo,\n{entreprise}"
+      },
+      "3": {
+        "subject": "Requerimiento de pago — factura {numero}",
+        "body": "Señora, señor:\n\nA pesar de nuestros recordatorios, la factura {numero} del {date}, por un importe de {montant} IVA incluido y vencida el {echeance}, sigue impagada a día de hoy ({jours} días de retraso).\n\nPor la presente le requerimos el pago de esta cantidad en un plazo de quince días. Conforme a nuestras condiciones de venta, se devengan intereses de demora{indemnite}.\n\nDe no recibir el pago en dicho plazo, iniciaremos el procedimiento de recobro.\n\n{entreprise}"
+      }
+    },
+    "indemnity": ", así como la indemnización fija de 40 EUR por gastos de cobro (art. L441-10 del Código de Comercio francés)"
+  }
+}

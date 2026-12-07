@@ -6,6 +6,7 @@
 <title>Bâtiment & travaux</title>
 <link rel="stylesheet" href="/sdk/module.css">
 <script src="/sdk/module.js"></script>
+<script src="i18n.js"></script>
 <style>
   .comp td { padding: 4px 6px; height: auto; }
   .comp input, .comp select { height: 32px; }
@@ -106,71 +107,7 @@
 </dialog>
 
 <script>
-const T = sandik.i18n({
-  fr: { title: 'Bâtiment & travaux', subtitle: 'Ouvrages à prix composés, situations de travaux, métrés et mentions du BTP.',
-    t_ouvrages: 'Ouvrages', t_situations: 'Situations de travaux', t_metre: 'Métré', t_config: 'Réglages',
-    ouv_intro: 'Composez vos prix : fournitures, main-d’œuvre et matériel, multipliés par votre coefficient de vente. Ajoutez ensuite l’ouvrage au catalogue pour l’utiliser dans vos devis.',
-    ouv_new: 'Nouvel ouvrage', ouv_edit: 'Ouvrage', code: 'Code', label: 'Désignation', unit: 'Unité', cost: 'Déboursé sec', coef: 'Coefficient', price: 'Prix de vente HT',
-    vat: 'TVA %', component: 'Composant', kind: 'Nature', qty: 'Quantité', unit_cost: 'Coût unitaire HT', add_component: 'Ajouter un composant', description: 'Description (facultatif)',
-    fourniture: 'Fourniture', main_oeuvre: 'Main-d’œuvre', materiel: 'Matériel', to_catalog: 'Au catalogue', in_catalog: 'Ajouté au catalogue', edit: 'Modifier', delete: 'Supprimer',
-    confirm_delete: 'Supprimer cet ouvrage ?', empty: 'Aucun élément pour le moment.', margin: 'marge',
-    sit_intro: 'Facturez l’avancement d’un chantier à partir d’un devis accepté : indiquez le pourcentage cumulé de chaque ligne, la facture de situation reprend la différence avec la situation précédente.',
-    quote: 'Devis', client: 'Client', amount_ht: 'Montant HT', progress: 'Avancement', open: 'Ouvrir', new_situation: 'Nouvelle situation',
-    previous: 'Précédent', cumul: 'Cumul %', history: 'Situations déjà établies', situation_n: 'Situation n° {n}', retention: 'Retenue de garantie %',
-    create_situation: 'Créer la facture de situation', created: 'Facture de situation créée', all_100: 'Tout à 100 %', no_quote: 'Aucun devis accepté.',
-    metre_intro: 'Calculez une quantité (nombre × longueur × largeur × hauteur ; laissez vide ce qui ne sert pas) et ajoutez la ligne à un devis ou une facture en brouillon.',
-    detail: 'Détail', nb: 'Nombre', length: 'Long.', width: 'Larg.', height: 'Haut.', subtotal: 'Sous-total', add_row: 'Ajouter une ligne', add_deduction: 'Déduction (ouverture…)',
-    unit_price: 'Prix unitaire HT', target: 'Ajouter au document', add_to_doc: 'Ajouter la ligne au document', added: 'Ligne ajoutée au document', total: 'Quantité : {q} {u}',
-    no_draft: 'Aucun devis ou facture en brouillon', deduction: 'à déduire',
-    decennale: 'Assurance décennale', decennale_hint: 'Mention obligatoire sur les devis et factures des entreprises du bâtiment (art. L243-2 du Code des assurances).',
-    insurer: 'Assureur', policy: 'N° de contrat', area: 'Couverture géographique', on_quotes: 'Sur les devis', on_invoices: 'Sur les factures',
-    reduced_vat: 'TVA à taux réduit (10 % et 5,5 %)', reduced_vat_on: 'Ajouter l’attestation du client sur les devis et factures concernés (remplace le formulaire depuis 2025)',
-    reduced_vat_text: 'Texte de l’attestation', other: 'Autres réglages', retention_default: 'Retenue de garantie par défaut (%)', coef_default: 'Coefficient de vente par défaut',
-    autoliq_text: 'Mention d’autoliquidation (sous-traitance)', autoliq_hint: 'Cochez « Sous-traitance BTP : autoliquidation de la TVA » sur la fiche d’un client donneur d’ordre : ses devis et factures passent à 0 % de TVA avec cette mention.',
-    save: 'Enregistrer', cancel: 'Annuler', saved: 'Enregistré' },
-  en: { title: 'Construction', subtitle: 'Composite-price works, progress billing, measurements and construction notices.',
-    t_ouvrages: 'Works', t_situations: 'Progress billing', t_metre: 'Measurements', t_config: 'Settings',
-    ouv_intro: 'Build your prices from materials, labour and equipment, multiplied by your sales coefficient. Then add the item to the catalogue to use it in quotes.',
-    ouv_new: 'New work item', ouv_edit: 'Work item', code: 'Code', label: 'Description', unit: 'Unit', cost: 'Direct cost', coef: 'Coefficient', price: 'Sale price excl. VAT',
-    vat: 'VAT %', component: 'Component', kind: 'Type', qty: 'Quantity', unit_cost: 'Unit cost', add_component: 'Add a component', description: 'Description (optional)',
-    fourniture: 'Material', main_oeuvre: 'Labour', materiel: 'Equipment', to_catalog: 'To catalogue', in_catalog: 'Added to the catalogue', edit: 'Edit', delete: 'Delete',
-    confirm_delete: 'Delete this work item?', empty: 'Nothing yet.', margin: 'margin',
-    sit_intro: 'Invoice the progress of a job from an accepted quote: enter the cumulative percentage of each line; the progress invoice bills the difference with the previous one.',
-    quote: 'Quote', client: 'Client', amount_ht: 'Amount excl. VAT', progress: 'Progress', open: 'Open', new_situation: 'New progress invoice',
-    previous: 'Previous', cumul: 'Cumulative %', history: 'Progress invoices so far', situation_n: 'Progress invoice no. {n}', retention: 'Retention %',
-    create_situation: 'Create the progress invoice', created: 'Progress invoice created', all_100: 'All at 100%', no_quote: 'No accepted quote.',
-    metre_intro: 'Compute a quantity (number × length × width × height; leave unused fields empty) and add the line to a draft quote or invoice.',
-    detail: 'Detail', nb: 'Number', length: 'Length', width: 'Width', height: 'Height', subtotal: 'Subtotal', add_row: 'Add a row', add_deduction: 'Deduction (opening…)',
-    unit_price: 'Unit price excl. VAT', target: 'Add to document', add_to_doc: 'Add the line to the document', added: 'Line added to the document', total: 'Quantity: {q} {u}',
-    no_draft: 'No draft quote or invoice', deduction: 'to deduct',
-    decennale: 'Ten-year liability insurance', decennale_hint: 'Mandatory notice on quotes and invoices of French construction companies (art. L243-2, Insurance Code).',
-    insurer: 'Insurer', policy: 'Policy no.', area: 'Geographic coverage', on_quotes: 'On quotes', on_invoices: 'On invoices',
-    reduced_vat: 'Reduced VAT (10% and 5.5%)', reduced_vat_on: 'Add the client’s statement on the quotes and invoices concerned (replaces the form since 2025)',
-    reduced_vat_text: 'Statement text', other: 'Other settings', retention_default: 'Default retention (%)', coef_default: 'Default sales coefficient',
-    autoliq_text: 'Reverse-charge notice (subcontracting)', autoliq_hint: 'Tick “Construction subcontracting: VAT reverse charge” on a main contractor’s client record: their quotes and invoices switch to 0% VAT with this notice.',
-    save: 'Save', cancel: 'Cancel', saved: 'Saved' },
-  tr: { title: 'İnşaat ve yapı', subtitle: 'Bileşik fiyatlı iş kalemleri, hakediş faturaları, metraj ve inşaat ibareleri.',
-    t_ouvrages: 'İş kalemleri', t_situations: 'Hakedişler', t_metre: 'Metraj', t_config: 'Ayarlar',
-    ouv_intro: 'Fiyatlarınızı malzeme, işçilik ve ekipmandan oluşturun, satış katsayınızla çarpın. Ardından tekliflerde kullanmak için kalemi kataloğa ekleyin.',
-    ouv_new: 'Yeni iş kalemi', ouv_edit: 'İş kalemi', code: 'Kod', label: 'Açıklama', unit: 'Birim', cost: 'Maliyet', coef: 'Katsayı', price: 'Satış fiyatı (KDV hariç)',
-    vat: 'KDV %', component: 'Bileşen', kind: 'Tür', qty: 'Miktar', unit_cost: 'Birim maliyet', add_component: 'Bileşen ekle', description: 'Açıklama (isteğe bağlı)',
-    fourniture: 'Malzeme', main_oeuvre: 'İşçilik', materiel: 'Ekipman', to_catalog: 'Kataloğa ekle', in_catalog: 'Kataloğa eklendi', edit: 'Düzenle', delete: 'Sil',
-    confirm_delete: 'Bu iş kalemi silinsin mi?', empty: 'Henüz kayıt yok.', margin: 'kâr',
-    sit_intro: 'Kabul edilmiş bir tekliften şantiyenin ilerlemesini faturalayın: her satırın kümülatif yüzdesini girin; hakediş faturası bir öncekiyle olan farkı faturalar.',
-    quote: 'Teklif', client: 'Müşteri', amount_ht: 'Tutar (KDV hariç)', progress: 'İlerleme', open: 'Aç', new_situation: 'Yeni hakediş',
-    previous: 'Önceki', cumul: 'Kümülatif %', history: 'Kesilmiş hakedişler', situation_n: 'Hakediş no. {n}', retention: 'Teminat kesintisi %',
-    create_situation: 'Hakediş faturasını oluştur', created: 'Hakediş faturası oluşturuldu', all_100: 'Tümü %100', no_quote: 'Kabul edilmiş teklif yok.',
-    metre_intro: 'Bir miktar hesaplayın (adet × uzunluk × genişlik × yükseklik; kullanılmayanları boş bırakın) ve satırı taslak bir teklife veya faturaya ekleyin.',
-    detail: 'Ayrıntı', nb: 'Adet', length: 'Uzunluk', width: 'Genişlik', height: 'Yükseklik', subtotal: 'Ara toplam', add_row: 'Satır ekle', add_deduction: 'Düşüm (boşluk…)',
-    unit_price: 'Birim fiyat (KDV hariç)', target: 'Eklenecek belge', add_to_doc: 'Satırı belgeye ekle', added: 'Satır belgeye eklendi', total: 'Miktar: {q} {u}',
-    no_draft: 'Taslak teklif veya fatura yok', deduction: 'düşülecek',
-    decennale: 'On yıllık sorumluluk sigortası', decennale_hint: 'Fransız inşaat firmalarının teklif ve faturalarında zorunlu ibare (Sigorta Kanunu md. L243-2).',
-    insurer: 'Sigortacı', policy: 'Poliçe no.', area: 'Coğrafi kapsam', on_quotes: 'Tekliflerde', on_invoices: 'Faturalarda',
-    reduced_vat: 'İndirimli KDV (%10 ve %5,5)', reduced_vat_on: 'İlgili teklif ve faturalara müşteri beyanını ekle (2025’ten beri formun yerine geçer)',
-    reduced_vat_text: 'Beyan metni', other: 'Diğer ayarlar', retention_default: 'Varsayılan teminat kesintisi (%)', coef_default: 'Varsayılan satış katsayısı',
-    autoliq_text: 'Tersine yükleme ibaresi (taşeronluk)', autoliq_hint: 'Ana yüklenici müşterinin kartında “İnşaat taşeronluğu: KDV tersine yükleme” kutusunu işaretleyin: teklif ve faturaları bu ibareyle %0 KDV’ye geçer.',
-    save: 'Kaydet', cancel: 'İptal', saved: 'Kaydedildi' },
-})
+const T = sandik.i18n(window.MODULE_I18N)
 const $ = (s) => document.querySelector(s)
 const esc = sandik.escape
 const api = (p) => sandik.moduleApi(p)
@@ -189,7 +126,7 @@ function showTab (name) {
   ;({ ouvrages: loadOuvrages, situations: loadSituations, metre: loadDrafts, config: loadConfig })[name]()
 }
 $('#tabs').addEventListener('click', (e) => { if (e.target.dataset.tab) showTab(e.target.dataset.tab) })
-function fail (err) { sandik.toast(sandik.errorText(err), 'error') }
+function fail (err) { sandik.toast(sandik.errorText(err, T), 'error') }
 
 // ---------- ouvrages
 let ouvrages = []
@@ -205,7 +142,7 @@ async function loadOuvrages () {
 $('#ouv-list').addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return
   try {
-    if (b.dataset.cat) { await sandik.post(api(`/ouvrages/${b.dataset.cat}/catalogue`)); sandik.toast(T('in_catalog')); loadOuvrages() }
+    if (b.dataset.cat) { await sandik.post(api(`/ouvrages/${b.dataset.cat}/catalogue?lang=${sandik.lang}`)); sandik.toast(T('in_catalog')); loadOuvrages() }
     if (b.dataset.edit) openOuvrage(ouvrages.find((o) => o.id === Number(b.dataset.edit)))
     if (b.dataset.del && confirm(T('confirm_delete'))) { await sandik.del(api(`/ouvrages/${b.dataset.del}`)); loadOuvrages() }
   } catch (err) { fail(err) }
@@ -284,7 +221,7 @@ async function openSituation (id) {
   $('#sit-create').onclick = async () => {
     const percents = Object.fromEntries([...box.querySelectorAll('[data-line]')].map((i) => [i.dataset.line, i.value || '0']))
     try {
-      const r = await sandik.post(api(`/situations/${id}`), { percents, retention_percent: $('#sit-ret').value || '0' })
+      const r = await sandik.post(api(`/situations/${id}`), { percents, retention_percent: $('#sit-ret').value || '0', lang: sandik.lang })
       sandik.toast(T('created')); sandik.openDocument(r.invoice_id)
     } catch (err) { fail(err) }
   }
@@ -340,7 +277,7 @@ $('#m-apply').onclick = async () => {
 
 // ---------- réglages
 async function loadConfig () {
-  const c = await sandik.get(api('/config'))
+  const c = await sandik.get(api(`/config?lang=${sandik.lang}`))
   defaultCoef = c.default_coefficient || '1.35'
   for (const el of document.querySelectorAll('#tab-config [name]')) {
     if (el.type === 'checkbox') el.checked = !!c[el.name]; else el.value = c[el.name] ?? ''
@@ -349,10 +286,10 @@ async function loadConfig () {
 $('#cfg-save').onclick = async () => {
   const data = {}
   for (const el of document.querySelectorAll('#tab-config [name]')) data[el.name] = el.type === 'checkbox' ? el.checked : el.value
-  try { await sandik.put(api('/config'), data); sandik.toast(T('saved')) } catch (err) { fail(err) }
+  try { await sandik.put(api(`/config?lang=${sandik.lang}`), data); sandik.toast(T('saved')) } catch (err) { fail(err) }
 }
 
-sandik.get(api('/config')).then((c) => { defaultCoef = c.default_coefficient || '1.35' }).catch(() => {})
+sandik.get(api(`/config?lang=${sandik.lang}`)).then((c) => { defaultCoef = c.default_coefficient || '1.35' }).catch(() => {})
 let first = 'ouvrages'
 try { first = localStorage.getItem('btp.tab') || first } catch {}
 showTab(TABS.includes(first) ? first : 'ouvrages')

@@ -1,0 +1,40 @@
+{
+  "name": "Time tracking",
+  "description": "Record time spent per client and invoice it in one click: service providers, consultants, freelancers, tradespeople.",
+  "ui": {
+    "title": "Time tracking",
+    "subtitle": "Record your hours per client, then invoice them in one click.",
+    "to_bill": "Hours to invoice",
+    "to_bill_amount": "Amount to invoice (excl. VAT)",
+    "this_month": "Hours this month",
+    "new_entry": "New entry",
+    "date": "Date",
+    "client": "Client",
+    "project": "Project (optional)",
+    "description": "Work done",
+    "hours": "Hours",
+    "rate": "Hourly rate excl. VAT",
+    "vat": "VAT %",
+    "add": "Add",
+    "all_clients": "All clients",
+    "only_unbilled": "Unbilled only",
+    "group": "Group by project",
+    "bill": "Invoice selection",
+    "amount": "Amount excl. VAT",
+    "status": "Status",
+    "billed": "Invoiced {n}",
+    "unbilled": "To invoice",
+    "empty": "No entries.",
+    "select": "Tick the entries to invoice (one client).",
+    "created": "Draft invoice created",
+    "added": "Time added",
+    "confirm_delete": "Delete this entry?",
+    "err_already_invoiced": "This time has already been invoiced.",
+    "err_some_invoiced": "Some entries have already been invoiced.",
+    "err_one_client": "Choose time entries for a single client."
+  },
+  "server": {
+    "menu": "Time tracking",
+    "invoice_title": "Services from {start} to {end}"
+  }
+}

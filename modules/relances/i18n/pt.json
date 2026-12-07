@@ -1,0 +1,68 @@
+{
+  "name": "Lembretes de pagamento",
+  "description": "Faturas vencidas, lembretes por e-mail em três níveis (lembrete, segundo aviso, interpelação), automáticos ou manuais, com histórico.",
+  "ui": {
+    "title": "Lembretes de pagamento",
+    "subtitle": "Faturas vencidas: lembre os seus clientes por e-mail, manualmente ou automaticamente.",
+    "count": "Faturas vencidas",
+    "total": "Montante em dívida (com IVA)",
+    "oldest": "Maior atraso",
+    "t_list": "Faturas vencidas",
+    "t_config": "Definições",
+    "invoice": "Fatura",
+    "client": "Cliente",
+    "due": "Vencimento",
+    "late": "Atraso",
+    "amount": "Montante com IVA",
+    "last": "Último lembrete",
+    "remind": "Lembrar",
+    "days": "{n} d",
+    "none": "—",
+    "level_n": "nível {n}",
+    "empty": "Nenhuma fatura vencida. 🎉",
+    "level": "Nível",
+    "l1": "1 — Lembrete cordial",
+    "l2": "2 — Segundo aviso",
+    "l3": "3 — Interpelação para pagamento",
+    "to": "Destinatário",
+    "subject": "Assunto",
+    "body": "Mensagem",
+    "attach": "Anexar a fatura (PDF)",
+    "send": "Enviar o lembrete",
+    "cancel": "Cancelar",
+    "sent": "Lembrete enviado",
+    "history": "Histórico",
+    "auto": "Enviar os lembretes automaticamente após os prazos abaixo (depois do vencimento)",
+    "delay1": "Lembrete após (dias)",
+    "delay2": "Segundo aviso após (dias)",
+    "delay3": "Interpelação após (dias)",
+    "language": "Idioma dos lembretes automáticos",
+    "tpl": "Modelo — nível {n}",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "placeholders": "Variáveis: {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (indemnização de 40 EUR para clientes profissionais).",
+    "auto_badge": "auto",
+    "error": "erro",
+    "lang_name": "Português",
+    "err_email_not_configured": "Configure primeiro o envio de e-mails (Definições → E-mail).",
+    "err_send_failed": "Não foi possível enviar: {error}"
+  },
+  "server": {
+    "menu": "Lembretes",
+    "templates": {
+      "1": {
+        "subject": "Lembrete: a fatura {numero} venceu",
+        "body": "Olá,\n\nSalvo erro da nossa parte, a fatura {numero} de {date}, no montante de {montant} com IVA e vencida em {echeance}, continua por pagar.\n\nSe se tratar de um esquecimento, agradecemos que efetue o pagamento logo que possível. Se o seu pagamento já estiver a caminho, ignore esta mensagem.\n\nCom os melhores cumprimentos,\n{entreprise}"
+      },
+      "2": {
+        "subject": "Segundo aviso: fatura {numero} por pagar",
+        "body": "Olá,\n\nApesar do nosso primeiro lembrete, a fatura {numero} no montante de {montant} com IVA, vencida desde {echeance} ({jours} dias de atraso), continua por pagar.\n\nPedimos que a liquide no prazo de oito dias.\n\nCom os melhores cumprimentos,\n{entreprise}"
+      },
+      "3": {
+        "subject": "Interpelação para pagamento — fatura {numero}",
+        "body": "Exma. Senhora, Exmo. Senhor,\n\nApesar dos nossos lembretes, a fatura {numero} de {date}, no montante de {montant} com IVA e vencida em {echeance}, continua por pagar até à data ({jours} dias de atraso).\n\nPela presente, interpelamo-lo para pagar esta quantia no prazo de quinze dias. Nos termos das nossas condições de venda, são devidos juros de mora{indemnite}.\n\nNa falta de pagamento neste prazo, iniciaremos o procedimento de cobrança.\n\n{entreprise}"
+      }
+    },
+    "indemnity": ", bem como a indemnização fixa de 40 EUR por custos de cobrança (art. L441-10 do Código Comercial francês)"
+  }
+}

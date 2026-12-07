@@ -1,0 +1,42 @@
+{
+  "name": "Existencias",
+  "description": "Existencias de los artículos, entradas y salidas, inventario, alertas de umbral; salida automática al emitir las facturas.",
+  "ui": {
+    "title": "Existencias",
+    "subtitle": "Cantidades en existencia, entradas, salidas e inventario. Las facturas emitidas descuentan las cantidades vendidas; las facturas rectificativas las reponen.",
+    "tracked": "Artículos controlados",
+    "value": "Valor de existencias (precio de venta sin IVA)",
+    "alerts": "Bajo el umbral",
+    "t_articles": "Artículos",
+    "t_moves": "Movimientos",
+    "search": "Buscar…",
+    "only_tracked": "Solo artículos controlados",
+    "article": "Artículo",
+    "location": "Ubicación",
+    "quantity": "Cantidad",
+    "min": "Umbral de alerta",
+    "manage": "Gestionar",
+    "start": "Controlar existencias",
+    "date": "Fecha",
+    "delta": "Movimiento",
+    "after": "Existencias después",
+    "reason": "Motivo",
+    "operation": "Operación",
+    "in": "Entrada (entrega, compra)",
+    "out": "Salida (rotura, uso interno)",
+    "count": "Inventario (cantidad contada)",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "saved": "Existencias actualizadas",
+    "empty": "Ningún artículo. Cree sus artículos en el Catálogo.",
+    "low": "reponer",
+    "reason_in": "Entrada",
+    "reason_out": "Salida",
+    "reason_count": "Inventario",
+    "reason_invoice": "Factura {number}",
+    "reason_credit_note": "Factura rectificativa {number}"
+  },
+  "server": {
+    "menu": "Existencias"
+  }
+}

@@ -66,18 +66,28 @@
   }
 
   const lang = () => (root.getAttribute('lang') || 'fr').slice(0, 3).replace(/-$/, '')
-  const locale = () => ({ fr: 'fr-FR', en: 'en-GB', tr: 'tr-TR', ar: 'ar', es: 'es-ES', pt: 'pt-PT', it: 'it-IT' }[lang()] || lang())
+  const LOCALES = { fr: 'fr-FR', en: 'en-GB', tr: 'tr-TR', ar: 'ar', es: 'es-ES', pt: 'pt-PT', it: 'it-IT', az: 'az-Latn',
+    uz: 'uz-Latn', kk: 'kk', ky: 'ky', tk: 'tk', tt: 'tt', ba: 'ba', ug: 'ug', cv: 'cv', sah: 'sah', crh: 'crh', gag: 'gag', kaa: 'kaa' }
+  const locale = () => {
+    const code = LOCALES[lang()] || lang()
+    try { return Intl.NumberFormat.supportedLocalesOf([code]).length ? code : 'en-GB' } catch { return 'en-GB' }
+  }
 
   function i18n (dict) {
-    return function t (key, params) {
-      const chain = [dict[lang()], dict.en, dict.fr]
-      let text = key
-      for (const d of chain) {
-        if (d && typeof d[key] === 'string') { text = d[key]; break }
+    dict = dict || {}
+    const find = (key) => {
+      for (const d of [dict[lang()], dict.en, dict.fr]) {
+        if (d && typeof d[key] === 'string') return d[key]
       }
+      return null
+    }
+    const t = function t (key, params) {
+      let text = find(key) ?? key
       if (params) for (const [k, v] of Object.entries(params)) text = text.split('{' + k + '}').join(String(v))
       return text
     }
+    t.has = (key) => find(key) !== null
+    return t
   }
 
   function app () { try { return window.parent && window.parent.sandikApp } catch { return null } }
@@ -112,7 +122,11 @@
       const a = app()
       if (a && a.toast) a.toast(message, kind); else console.log(message)
     },
-    errorText (err) {
+    /** Message d'erreur traduit. t : dictionnaire de la page ; les erreurs du module (ModuleError avec
+     *  une clé) y sont cherchées sous err_<clé>, les autres sont traduites par l'application. */
+    errorText (err, t) {
+      const key = err && err.params && err.params.key
+      if (t && key && t.has && t.has('err_' + key)) return t('err_' + key, err.params)
       const a = app()
       return (a && a.errorText && a.errorText(err)) || (err && err.message) || String(err)
     },

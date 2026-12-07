@@ -1,0 +1,14 @@
+{
+  "name": "Module modèle",
+  "description": "Point de départ pour écrire un module : page, API, données, champ personnalisé, événement, mention PDF et tâche de fond.",
+  "ui": {
+    "title": "Module modèle",
+    "add": "Ajouter",
+    "edition": "Édition : {name}",
+    "err_refused": "Le module modèle refuse ce titre de facture."
+  },
+  "server": {
+    "menu": "Module modèle",
+    "field_note": "Note du module modèle"
+  }
+}

@@ -7,5 +7,17 @@ entry = "module:Relances"
 categories = ["general", "finance"]
 license = "AGPL-3.0-or-later"
 author = "David HARPUTOGLU"
-names = { en = "Payment reminders", tr = "Ödeme hatırlatmaları" }
-descriptions = { en = "Overdue invoices, three-level email reminders (reminder, follow-up, formal notice), automatic or manual, with history.", tr = "Vadesi geçmiş faturalar, üç aşamalı e-posta hatırlatmaları (hatırlatma, takip, ihtar), otomatik veya elle, geçmişiyle." }
+
+[module.names]
+en = "Payment reminders"
+tr = "Ödeme hatırlatmaları"
+es = "Recordatorios de pago"
+it = "Solleciti di pagamento"
+pt = "Lembretes de pagamento"
+
+[module.descriptions]
+en = "Overdue invoices, three-level email reminders (reminder, follow-up, formal notice), automatic or manual, with history."
+tr = "Vadesi geçmiş faturalar, üç aşamalı e-posta hatırlatmaları (hatırlatma, takip, ihtar), otomatik veya elle, geçmişiyle."
+es = "Facturas vencidas, recordatorios por correo en tres niveles (recordatorio, segundo aviso, requerimiento), automáticos o manuales, con historial."
+it = "Fatture scadute, solleciti via e-mail su tre livelli (promemoria, sollecito, diffida), automatici o manuali, con cronologia."
+pt = "Faturas vencidas, lembretes por e-mail em três níveis (lembrete, segundo aviso, interpelação), automáticos ou manuais, com histórico."
