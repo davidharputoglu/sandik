@@ -48,7 +48,7 @@
 <style>
   .wrap {
     min-height: 100vh; display: grid; place-items: center; padding: 24px;
-    background: radial-gradient(1200px 600px at 10% -10%, color-mix(in srgb, var(--primary) 18%, transparent), transparent),
+    background: radial-gradient(1200px 600px at 10% -10%, color-mix(in srgb, var(--glow) 18%, transparent), transparent),
       var(--bg);
   }
   .box { width: 100%; max-width: 400px; padding: 32px; display: grid; gap: 16px; }

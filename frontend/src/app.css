@@ -16,6 +16,7 @@
   --primary: #0fa39c; --primary-strong: #0b8079; --on-primary: #fff; --primary-soft: #e0f3f2;
   --bg: #f2f7f7; --surface: #fff; --surface-2: #eef4f4; --border: #dbe6e6;
   --text: #22303a; --muted: #64737f; --sidebar: #0d4547; --sidebar-text: #cfeceb; --accent: #4fd8d0;
+  --border-strong: #dbe6e6; --input-bg: #fff; --sidebar-active: #1c5d5e; --on-accent: #102b2a; --glow: #0fa39c;
   --success: #12805c; --success-soft: #e3f4ec; --warning: #a35f00; --warning-soft: #fdf1dc;
   --danger: #c4372b; --danger-soft: #fbe7e5; --info: #2f5fb3; --info-soft: #e6eefb;
   --shadow: 0 1px 2px rgb(16 24 32 / 6%), 0 4px 16px rgb(16 24 32 / 5%);
@@ -53,7 +54,7 @@ h3 { font-size: 14px; font-weight: 650; }
 /* ---------- boutons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--input-h);
-  padding: 0 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+  padding: 0 14px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface);
   color: var(--text); font: inherit; font-weight: 550; cursor: pointer; white-space: nowrap; text-decoration: none;
   transition: background .15s, border-color .15s, box-shadow .15s;
 }
@@ -74,12 +75,12 @@ h3 { font-size: 14px; font-weight: 650; }
 .field > span { font-size: 12.5px; font-weight: 550; color: var(--muted); }
 .field .hint { font-size: 12px; color: var(--muted); }
 .input {
-  width: 100%; height: var(--input-h); padding: 0 11px; border-radius: 8px; border: 1px solid var(--border);
-  background: var(--surface); color: var(--text); font: inherit; transition: border-color .15s, box-shadow .15s;
+  width: 100%; height: var(--input-h); padding: 0 11px; border-radius: 8px; border: 1px solid var(--border-strong);
+  background: var(--input-bg); color: var(--text); font: inherit; transition: border-color .15s, box-shadow .15s;
 }
 textarea.input { height: auto; min-height: 76px; padding: 9px 11px; resize: vertical; line-height: 1.45; }
 select.input { padding-inline-end: 28px; }
-.input:hover { border-color: color-mix(in srgb, var(--border) 60%, var(--muted)); }
+.input:hover { border-color: color-mix(in srgb, var(--border-strong) 60%, var(--muted)); }
 .input:focus { border-color: var(--primary); }
 .input.num { text-align: end; }
 .check { display: flex; gap: 9px; align-items: center; cursor: pointer; }

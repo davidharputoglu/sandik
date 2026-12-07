@@ -44,11 +44,17 @@ export function complete(theme) {
   t.sidebar_mode ||= isDark(t.sidebar) ? 'dark' : 'light'
   t.sidebar_text ||= t.sidebar_mode === 'dark' ? mix('#ffffff', t.primary, 0.14) : mix(t.text, t.sidebar, 0.08)
   t.accent ||= t.primary
+  // Lisibilité en mode sombre : champs de saisie en creux et contours plus marqués
+  t.input_bg ||= light ? t.surface : mix(t.surface, t.bg, 0.6)
+  t.border_strong ||= light ? t.border : mix(t.border, t.muted, 0.3)
+  t.sidebar_active ||= mix(t.sidebar, t.accent, 0.16)
+  t.on_accent ||= mix(t.accent, '#000000', 0.8)
+  t.glow ||= t.primary // halo des pages d'accueil (connexion, assistant)
   return t
 }
 
 const VARS = ['primary', 'primary_strong', 'on_primary', 'primary_soft', 'bg', 'surface', 'surface_2', 'border',
-  'text', 'muted', 'sidebar', 'sidebar_text', 'accent']
+  'border_strong', 'input_bg', 'text', 'muted', 'sidebar', 'sidebar_text', 'sidebar_active', 'accent', 'on_accent', 'glow']
 
 export function applyTheme(t, root = document.documentElement) {
   for (const k of VARS) root.style.setProperty(`--${k.replace('_', '-')}`, t[k])

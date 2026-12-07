@@ -150,7 +150,7 @@
 
 <style>
   .wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px;
-    background: radial-gradient(1200px 600px at 10% -10%, color-mix(in srgb, var(--primary) 18%, transparent), transparent), var(--bg); }
+    background: radial-gradient(1200px 600px at 10% -10%, color-mix(in srgb, var(--glow) 18%, transparent), transparent), var(--bg); }
   .box { width: 100%; max-width: 620px; padding: 32px; display: grid; gap: 16px; }
   h1 { font-size: 21px; } p { margin: -6px 0 0; }
   .dots { display: flex; gap: 6px; justify-content: center; }

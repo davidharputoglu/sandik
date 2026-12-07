@@ -109,7 +109,7 @@
   .nav { flex: 1; overflow-y: auto; padding: 4px 12px; }
   .group {
     margin: 18px 10px 6px; font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase;
-    color: color-mix(in srgb, var(--sidebar-text) 55%, transparent);
+    color: color-mix(in srgb, var(--sidebar-text) 66%, transparent);
   }
   .nav a, .setting {
     position: relative; display: flex; align-items: center; gap: 11px; height: 40px; padding: 0 12px; margin: 2px 0;
@@ -117,7 +117,7 @@
     transition: background .15s, color .15s;
   }
   .nav a:hover, .setting:hover { background: color-mix(in srgb, var(--sidebar-text) 9%, transparent); }
-  .nav a.active, .setting.active { background: color-mix(in srgb, var(--accent) 16%, transparent); color: #fff; }
+  .nav a.active, .setting.active { background: var(--sidebar-active); color: #fff; }
   :global([data-sidebar='light']) .nav a.active, :global([data-sidebar='light']) .setting.active { color: var(--primary-strong); }
   .nav a.active::before, .setting.active::before {
     content: ''; position: absolute; inset-inline-start: -12px; inset-block: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent);
@@ -134,7 +134,7 @@
   .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .avatar {
     width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700;
-    background: var(--accent); color: #06302f;
+    background: var(--accent); color: var(--on-accent);
   }
   .icon-btn { all: unset; cursor: pointer; padding: 6px; border-radius: 7px; display: grid; }
   .icon-btn:hover { background: color-mix(in srgb, var(--sidebar-text) 12%, transparent); }
