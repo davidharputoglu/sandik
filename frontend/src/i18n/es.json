@@ -921,7 +921,8 @@
       "checksum": "Archivo descargado dañado: instalación cancelada.",
       "nothing": "No hay actualización que instalar.",
       "failed": "La actualización ha fallado.",
-      "no_release": "Aún no hay ninguna versión publicada en GitHub (o repositorio privado sin token)."
+      "no_release": "Aún no hay ninguna versión publicada en GitHub (o repositorio privado sin token).",
+      "vendor": "Las nuevas versiones de la aplicación se las facilita directamente su proveedor. Los módulos, en cambio, se actualizan automáticamente."
     }
   }
 }

@@ -63,7 +63,7 @@
       <div><span class="muted">{t('updates.method')}</span><br /><strong>{t(`updates.method_${state.method}`)}</strong></div>
       <div><span class="muted">{t('updates.checked')}</span><br /><strong>{when(state.checked_at)}</strong></div>
     </div>
-    {#if state.error}<div class="alert small">{t(`updates.err.${state.error.split(':')[0].replace('updates.', '')}`)}</div>{/if}
+    {#if state.error}<div class="alert {state.error === 'updates.vendor' ? 'info' : ''} small">{t(`updates.err.${state.error.split(':')[0].replace('updates.', '')}`)}</div>{/if}
     {#if state.available}
       <div class="alert info stack">
         <strong>{t('updates.available', { version: state.latest.version })}</strong>
@@ -97,7 +97,7 @@
   <label class="check"><input type="checkbox" bind:checked={cfg.auto_check} />{t('updates.auto_check')}</label>
   <label class="check"><input type="checkbox" bind:checked={cfg.auto_install} disabled={!cfg.auto_check} />{t('updates.auto_install')}</label>
   <label class="check"><input type="checkbox" bind:checked={cfg.modules_auto} disabled={!cfg.auto_check} />{t('updates.modules_auto')}</label>
-  <details>
+  {#if !app.edition.updates_vendor}<details>
     <summary class="small">{t('updates.advanced')}</summary>
     <div class="grid-2" style="margin-top:10px">
       <label class="field"><span>{t('updates.repo')}</span><input class="input" bind:value={cfg.repo} placeholder={app.edition.updates_repo || 'owner/repo'} />
@@ -105,7 +105,7 @@
       <label class="field"><span>{t('updates.token')}</span><input class="input" type="password" autocomplete="off" bind:value={cfg.token} />
         <small class="hint">{t('updates.token_hint')}</small></label>
     </div>
-  </details>
+  </details>{/if}
   <div class="row"><span class="grow"></span><button class="btn primary" disabled={!!busy} onclick={save}>{t('common.save')}</button></div>
 </section>
 

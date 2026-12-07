@@ -921,7 +921,8 @@
       "checksum": "Ficheiro descarregado danificado: instalação cancelada.",
       "nothing": "Nenhuma atualização para instalar.",
       "failed": "A atualização falhou.",
-      "no_release": "Ainda não há nenhuma versão publicada no GitHub (ou repositório privado sem token)."
+      "no_release": "Ainda não há nenhuma versão publicada no GitHub (ou repositório privado sem token).",
+      "vendor": "As novas versões da aplicação são-lhe fornecidas diretamente pelo seu fornecedor. Os módulos são atualizados automaticamente."
     }
   }
 }

@@ -921,7 +921,8 @@
       "checksum": "İndirilen dosya bozuk: kurulum iptal edildi.",
       "nothing": "Kurulacak güncelleme yok.",
       "failed": "Güncelleme başarısız oldu.",
-      "no_release": "GitHub'da henüz yayımlanmış sürüm yok (veya anahtarsız özel depo)."
+      "no_release": "GitHub'da henüz yayımlanmış sürüm yok (veya anahtarsız özel depo).",
+      "vendor": "Uygulamanın yeni sürümleri size doğrudan hizmet sağlayıcınız tarafından verilir. Modüller ise otomatik olarak güncellenir."
     }
   }
 }

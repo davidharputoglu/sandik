@@ -921,7 +921,8 @@
       "checksum": "File scaricato danneggiato: installazione annullata.",
       "nothing": "Nessun aggiornamento da installare.",
       "failed": "L'aggiornamento non è riuscito.",
-      "no_release": "Nessuna versione ancora pubblicata su GitHub (o repository privato senza token)."
+      "no_release": "Nessuna versione ancora pubblicata su GitHub (o repository privato senza token).",
+      "vendor": "Le nuove versioni dell'applicazione ti vengono fornite direttamente dal tuo fornitore. I moduli, invece, si aggiornano automaticamente."
     }
   }
 }

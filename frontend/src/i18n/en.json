@@ -921,7 +921,8 @@
       "checksum": "Corrupted download: installation cancelled.",
       "nothing": "No update to install.",
       "failed": "The update failed.",
-      "no_release": "No version published on GitHub yet (or private repository without a token)."
+      "no_release": "No version published on GitHub yet (or private repository without a token).",
+      "vendor": "New versions of the application are supplied directly by your provider. Modules are updated automatically."
     }
   }
 }

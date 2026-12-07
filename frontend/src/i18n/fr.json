@@ -921,7 +921,8 @@
       "checksum": "Fichier téléchargé corrompu : installation annulée.",
       "nothing": "Aucune mise à jour à installer.",
       "failed": "La mise à jour a échoué.",
-      "no_release": "Aucune version publiée pour l'instant sur GitHub (ou dépôt privé sans jeton)."
+      "no_release": "Aucune version publiée pour l'instant sur GitHub (ou dépôt privé sans jeton).",
+      "vendor": "Les nouvelles versions de l'application vous sont fournies directement par votre prestataire. Les modules sont, eux, mis à jour automatiquement."
     }
   }
 }

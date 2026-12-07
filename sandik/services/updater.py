@@ -135,7 +135,8 @@ class Updater:
         repo = self.repo(cfg)
         self.state.update(checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), error="")
         if not repo:
-            self.state.update(error="updates.no_repo", available=False)
+            vendor = (self.app.state.edition.extra.get("updates") or {}).get("vendor")
+            self.state.update(error="updates.vendor" if vendor else "updates.no_repo", available=False)
             return self.public()
         try:
             data = json.loads(self._get(API.format(repo=repo), cfg.get("token", "")))
@@ -153,7 +154,10 @@ class Updater:
             latest={"version": tag, "name": data.get("name") or tag, "notes": (data.get("body") or "")[:6000],
                     "url": data.get("html_url"), "published_at": data.get("published_at"),
                     "asset": {k: asset.get(k) for k in ("name", "size", "digest", "browser_download_url", "url")}
-                    if asset else None},
+                    if asset else None,
+                    # paquets Python de la version (cœur sandik + édition) pour les installations .sh
+                    "wheels": [{k: a.get(k) for k in ("name", "digest", "browser_download_url", "url")}
+                               for a in data.get("assets") or [] if str(a.get("name", "")).endswith(".whl")]},
             available=is_newer(tag, __version__),
         )
         return self.public()
@@ -191,8 +195,13 @@ class Updater:
             raise RuntimeError("updates.nothing")
         self.state["installing"] = True
         try:
-            path = self.download(asset, self.config().get("token", ""))
-            getattr(self, f"_install_{method}")(path)
+            token = self.config().get("token", "")
+            path = self.download(asset, token)
+            if method == "pip":  # toutes les roues de la version (ex. sandik + batipilot)
+                others = [self.download(w, token) for w in latest.get("wheels") or [] if w["name"] != asset["name"]]
+                self._install_pip(path, others)
+            else:
+                getattr(self, f"_install_{method}")(path)
         except Exception as exc:
             self.state.update(installing=False, error=str(exc))
             raise
@@ -215,11 +224,12 @@ class Updater:
         os.replace(tmp, target)
         self._restart([str(target), *sys.argv[1:]])
 
-    def _install_pip(self, wheel: Path) -> None:
-        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--upgrade", "--no-deps", str(wheel)],
+    def _install_pip(self, wheel: Path, others: list[Path] | None = None) -> None:
+        wheels = [str(w) for w in (others or [])] + [str(wheel)]
+        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--upgrade", "--no-deps", *wheels],
                        check=True, timeout=600)
         # dépendances éventuellement nouvelles
-        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", str(wheel)], check=False, timeout=900)
+        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", *wheels], check=False, timeout=900)
         self._restart([sys.executable, "-m", "sandik", *sys.argv[1:]])
 
     def _restart(self, argv: list[str]) -> None:
