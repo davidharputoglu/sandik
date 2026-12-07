@@ -22,6 +22,8 @@ dependencies = [
   "pydantic>=2.6",
   "platformdirs>=4",
   "reportlab>=4.0",           # PDF des devis et factures
+  "arabic-reshaper>=3.0",     # PDF en arabe et en ouïghour : lettres liées
+  "python-bidi>=0.4",         # PDF en arabe et en ouïghour : ordre de droite à gauche
   "factur-x>=3.0",            # factures électroniques Factur-X (PDF/A-3 + XML EN 16931)
   "tomli>=2; python_version < '3.11'",
 ]

@@ -33,6 +33,9 @@ et dans les paquets eux-mêmes.
 | zeroconf (optionnel, nom .local) | LGPL-2.1-or-later | Paul Scott-Murphy, William McVey, J. Nick Koston et contributeurs | https://github.com/python-zeroconf/python-zeroconf |
 | ifaddr (avec zeroconf) | MIT | Stefan C. Mueller | https://github.com/ifaddr/ifaddr |
 | tomli (Python < 3.11) | MIT | Taneli Hukkinen | https://github.com/hukkin/tomli |
+| arabic-reshaper (PDF en arabe / ouïghour) | MIT | Abdullah Diab | https://github.com/mpcabd/python-arabic-reshaper |
+| python-bidi (PDF en arabe / ouïghour) | LGPL-3.0-or-later | Meir Kriheli | https://github.com/MeirKriheli/python-bidi |
+| DejaVu Sans (police des PDF en arabe / ouïghour) | Bitstream Vera (modifications DejaVu : domaine public) | Bitstream, Inc., DejaVu authors | https://dejavu-fonts.github.io |
 
 ## Interface (navigateur)
 
@@ -48,6 +51,8 @@ et dans les paquets eux-mêmes.
 Les polices intégrées aux PDF (Inter, Montserrat — dossier `sandik/fonts/`, licences `OFL-Inter.txt` et
 `OFL-Montserrat.txt`) et celles de l'interface sont distribuées sous la **SIL Open Font License 1.1** ([`licenses/OFL-1.1.txt`](licenses/OFL-1.1.txt)) :
 elles peuvent être utilisées, intégrées et redistribuées avec le logiciel, mais pas vendues seules.
+La police DejaVu Sans (PDF en arabe et en ouïghour) est distribuée sous la licence Bitstream Vera, dont le texte
+accompagne les fichiers ([`sandik/fonts/LICENSE-DejaVu.txt`](sandik/fonts/LICENSE-DejaVu.txt)) ; mêmes conditions.
 
 ## Relais HTTPS intégré (installateurs Windows et Linux)
 

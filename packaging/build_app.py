@@ -63,6 +63,8 @@ def main() -> None:
         # PDF et Factur-X : polices de reportlab, schémas XSD de factur-x, tables de python-stdnum
         "--collect-data", "reportlab", "--collect-data", "facturx", "--collect-data", "stdnum",
         "--collect-data", "iso4217",
+        # PDF en arabe et en ouïghour : lettres liées et ordre de droite à gauche
+        "--collect-submodules", "arabic_reshaper", "--collect-submodules", "bidi",
     ]
     legal = Path(args.legal_dir).resolve() if args.legal_dir else root
     for name in ("LICENSE", "LICENSE.md", "NOTICE.md", "DISCLAIMER.md", "THIRD_PARTY_NOTICES.md"):

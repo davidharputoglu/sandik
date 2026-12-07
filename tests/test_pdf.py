@@ -133,3 +133,34 @@ def test_document_labels_in_sync():
     spec.loader.exec_module(mod)
     saved = json.loads((root / "sandik" / "i18n" / "documents.json").read_text(encoding="utf-8"))
     assert saved == mod.build(), "Relancer : python scripts/sync_i18n.py"
+
+
+def test_right_to_left_pdf(client):
+    """Arabe et ouïghour : police à lettres arabes intégrée, mise en page en miroir, Factur-X valide."""
+    from sandik.services.pdf import RtlParagraph, make_table, visual
+
+    cl = setup(client)
+    inv = client.post("/api/documents", json={"type": "invoice", "client_id": cl["id"], "title": "Travaux",
+                                              "lines": LINES}).json()
+    inv = client.post(f"/api/documents/{inv['id']}/actions/issue").json()
+    for lang in ("ar", "ug"):
+        r = client.get(f"/api/documents/{inv['id']}/pdf?lang={lang}")
+        assert r.status_code == 200
+        reader = PdfReader(io.BytesIO(r.content))
+        fonts = {str(f["/BaseFont"]) for page in reader.pages for f in page["/Resources"]["/Font"].values()
+                 if "/BaseFont" in f.get_object()}
+        assert any("DejaVu" in f for f in fonts), fonts
+        assert inv["number"] in text_of(r.content)
+        assert xml_of(r.content).findtext(".//{*}ExchangedDocument/{*}ID") == inv["number"]
+
+    # lettres liées, ordre visuel, parenthèses inversées
+    shown = visual("الضريبة (TVA)")
+    assert shown.startswith("(TVA)") and "ﺍ" not in shown[:5]
+    assert visual("Metz 57000") == "Metz 57000"
+    # tableau en miroir : colonnes, largeurs et cellules fusionnées
+    t = make_table([["a", "b", "c"], ["x", "", ""]], [10, 20, 30], [("SPAN", (0, 1), (-1, 1)), ("ALIGN", (0, 0), (0, 0), "LEFT")],
+                   rtl=True)
+    assert t._cellvalues[0] == ["c", "b", "a"] and t._colWidths == [30, 20, 10] and t._cellvalues[1][0] == "x"
+    from reportlab.lib.styles import ParagraphStyle
+    para = RtlParagraph("<b>مرحبا</b> بكم", ParagraphStyle("s", fontName="DejaVu"))
+    assert para.style.fontName == "DejaVu-Bold" and para.style.alignment == 2  # aligné à droite
