@@ -10,10 +10,13 @@ sandik). Ils s'installent **en un clic depuis l'application** : *Paramètres →
 | **stock** — Stock | commerces, artisans qui revendent | quantités, entrées/sorties, inventaire, seuils d'alerte, sortie automatique à l'émission des factures |
 | **recurrence** — Factures récurrentes | abonnements, contrats d'entretien, loyers | factures créées chaque semaine/mois/trimestre/année, émises et envoyées par e-mail si souhaité |
 | **relances** — Relances des impayés | tout le monde | factures en retard, relances en 3 niveaux (manuelles ou automatiques), indemnité de 40 € pour les professionnels |
-| **metiers** — Packs métiers | tout le monde | catalogues prêts à l'emploi pour 15 métiers (fr, en, tr), franchise de TVA, exonération formation |
+| **metiers** — Packs métiers | tout le monde | catalogues prêts à l'emploi pour 15 métiers (80 articles traduits dans les 20 langues), franchise de TVA, exonération formation |
 | **modele** — Module modèle | développeurs | exemple commenté de tout ce qu'un module peut faire |
 
-Les pages des modules sont traduites en français, anglais et turc (repli sur l'anglais pour les autres langues).
+Les modules sont traduits dans les 20 langues de sandik : pages, menus, champs, messages d'erreur, textes
+produits (mentions, modèles de relance, libellés des factures). Chaque module range ses textes dans
+`i18n/<langue>.json` (`name`, `description`, `ui` pour la page, `server` pour le reste) ; `modules/build.py`
+en tire `static/i18n.js` et les noms traduits de `module.toml`. Langue absente : repli sur l'anglais.
 
 ## Installer un module
 
@@ -28,7 +31,9 @@ modules de confiance. Chaque archive du catalogue est vérifiée par son emprein
 Copiez `modules/modele` (dans ce dossier), changez l'identifiant (`id` = nom du dossier) et lisez `module.py` : routes d'API,
 page avec l'outil `/sdk/module.js` (thème, langue et API de l'application), données (`ctx.store`), réglages
 (`ctx.get_config`), champs personnalisés, événements (`document.created`, `document.issued`, `document.paid`,
-`document.signed`, `client.saved`…), mentions PDF et tâches de fond. Puis :
+`document.signed`, `client.saved`…), mentions PDF et tâches de fond. Textes : `ModuleTexts` côté serveur,
+`sandik.i18n()` côté page, `ModuleError(message, clé)` pour une erreur traduite (`err_<clé>` dans `ui`),
+`sandik.unit()` pour afficher une unité dans la langue de l'utilisateur. Puis :
 
 ```bash
 python modules/build.py        # archives .zip + modules/dist/catalog.json

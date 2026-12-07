@@ -14,7 +14,10 @@ interface personnalisable (thèmes, champs, modules métiers).
 ## Fonctions
 
 - Clients (entreprises et particuliers), catalogue d'articles, champs personnalisés.
-- Devis → facture en un clic ; factures et avoirs **figés à l'émission** (numéro définitif, empreinte d'intégrité chaînée).
+- Devis → facture en un clic, **factures d'acompte** et facture de solde (acomptes déduits automatiquement) ;
+  factures et avoirs **figés à l'émission** (numéro définitif, empreinte d'intégrité chaînée).
+- **Signature en ligne des devis** : le client reçoit un lien, signe à l'écran ou refuse ; preuve de signature
+  jointe au PDF.
 - Numérotation **continue et sans trou**, format personnalisable (`FAC-{YYYY}-{N:4}`…).
 - TVA par taux, autoliquidation, **franchise en base** (art. 293 B du CGI), TVA sur les débits.
 - PDF A4 avec toutes les mentions (pénalités de retard, indemnité de 40 €, assurance…), produit par le serveur.
@@ -23,9 +26,19 @@ interface personnalisable (thèmes, champs, modules métiers).
 - **Envoi par e-mail** depuis l'application (serveur SMTP de l'entreprise), PDF ou Factur-X joint, modèles
   de messages personnalisables, historique des envois ; un devis envoyé passe automatiquement « Envoyé ».
 - Thèmes **Turquoise**, **Sombre**, **Noir** + éditeur de thèmes personnalisés ; densité d'affichage.
-- Langues : français, anglais, turc (arabe, espagnol, portugais, italien et langues turciques en cours).
-- **Modules** importables (BTP, commerce, services…) : voir le dépôt des modules.
-- Mode **bureau** (un poste, sans connexion) ou **serveur** (Docker, comptes utilisateurs).
+- **20 langues** pour l'interface, les PDF, les e-mails et les modules : français, anglais, arabe, espagnol,
+  portugais, italien, turc, azéri, kazakh, ouzbek, turkmène, kirghize, tatar, bachkir, ouïghour, tchouvache,
+  tatar de Crimée, gagaouze, iakoute, karakalpak. Arabe et ouïghour s'écrivent de droite à gauche, jusque dans
+  les PDF (lettres liées, mise en page en miroir). Les unités (« forfait », « u »…) et les lignes produites par
+  l'application (acomptes) suivent la langue de l'utilisateur.
+- **Métier choisi à l'installation** (bâtiment, commerce, services, conseil…) : les modules utiles sont proposés
+  d'office.
+- **Modules métiers** gratuits, installables en un clic depuis l'application (dossier [`modules/`](modules/README.md)) :
+  bâtiment (ouvrages, situations, métrés), suivi du temps, stock, factures récurrentes, relances, packs métiers.
+- Mode **bureau** (un poste, sans connexion) ou **serveur** (Docker, comptes utilisateurs avec rôles
+  administrateur, utilisateur, lecture seule ; HTTPS intégré ou derrière un relais web).
+- **Mises à jour** : l'application signale les nouvelles versions publiées sur GitHub ; avec Docker, mise à jour
+  automatique possible par Watchtower ([`docker/docker-compose.autoupdate.yml`](docker/docker-compose.autoupdate.yml)).
 
 ## Installation
 
