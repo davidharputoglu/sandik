@@ -448,7 +448,8 @@
       "add": "Alanı ekle",
       "empty": "Özel alan yok.",
       "from_module": "{module} modülü",
-      "confirm_delete": "Bu alan silinsin mi?"
+      "confirm_delete": "Bu alan silinsin mi?",
+      "show_on_pdf": "PDF'lerde göster"
     },
     "modules": {
       "intro": "Modüller mesleğe özel işlevler ekler (inşaat, ticaret, hizmet…). sandik modül deposundan indirilir.",

@@ -68,7 +68,7 @@ class ModuleError(Exception):
 @dataclass
 class MenuEntry:
     module: str
-    label: str
+    label: Any  # texte, ou {"fr": ..., "en": ..., "tr": ...}
     path: str
     icon: str = "puzzle"
 
@@ -77,7 +77,7 @@ class MenuEntry:
 class FieldSpec:
     entity: str
     key: str
-    label: str
+    label: Any  # texte, ou {"fr": ..., "en": ..., "tr": ...}
     type: str = "text"
     options: list[str] = field(default_factory=list)
     required: bool = False
@@ -233,11 +233,11 @@ class ModuleContext:
         self.app.mount(url, StaticFiles(directory=str(directory), html=True), name=f"module-{self._current.id}")
         return url
 
-    def add_menu(self, label: str, path: str, icon: str = "puzzle") -> None:
+    def add_menu(self, label: Any, path: str, icon: str = "puzzle") -> None:
         """Entrée de menu. ``path`` : page statique du module (ouverte dans l'application)."""
         self.menu.append(MenuEntry(module=self._current.id, label=label, path=path, icon=icon))
 
-    def add_field(self, entity: str, key: str, label: str, type: str = "text", **kw: Any) -> None:
+    def add_field(self, entity: str, key: str, label: Any, type: str = "text", **kw: Any) -> None:
         self.fields.append(FieldSpec(entity=entity, key=key, label=label, type=type, source=self._current.id, **kw))
 
     def on(self, event: str, func: Callable[..., Any]) -> None:

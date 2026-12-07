@@ -23,7 +23,8 @@
     ] },
     { title: t('nav.catalog'), items: [{ path: '/articles', icon: 'box', label: t('nav.articles') }] },
     ...(ed.modules.some((m) => m.menu.length) ? [{ title: t('nav.modules'), items: ed.modules.flatMap((m) =>
-      m.menu.map((e) => ({ path: `/m/${m.id}?p=${encodeURIComponent(e.path)}`, icon: 'module', label: e.label }))) }] : []),
+      m.menu.map((e) => ({ path: `/m/${m.id}?p=${encodeURIComponent(e.path)}`, icon: e.icon && e.icon !== 'puzzle' ? e.icon : 'module',
+        label: typeof e.label === 'object' ? e.label[i18n.lang] || e.label.en || e.label.fr : e.label }))) }] : []),
   ])
 
   const DOC_ROUTES = { quote: '/devis', invoice: '/factures', credit_note: '/avoirs' }

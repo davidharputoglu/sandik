@@ -2,7 +2,7 @@
 <script>
   import { onMount } from 'svelte'
   import { api } from '../lib/api.js'
-  import { themeName, t, has, errorText, errorDetails } from '../lib/i18n.svelte.js'
+  import { themeName, t, has, errorText, errorDetails, label } from '../lib/i18n.svelte.js'
   import { app, loadSettings } from '../lib/session.svelte.js'
   import { themes, selectTheme, setCustomThemes, complete, applyTheme } from '../lib/theme.svelte.js'
   import { toast } from '../lib/toast.svelte.js'
@@ -350,7 +350,7 @@
               <label class="field span-3"><span>{t('settings.fields.options')}</span><input class="input" bind:value={newField.options} placeholder="A, B, C" /></label>
             {/if}
             <label class="check"><input type="checkbox" bind:checked={newField.required} />{t('settings.fields.required')}</label>
-            <span></span>
+            <label class="check"><input type="checkbox" bind:checked={newField.show_on_pdf} />{t('settings.fields.show_on_pdf')}</label>
             <button class="btn primary"><Icon name="plus" size={16} />{t('settings.fields.add')}</button>
           </form>
         </section>
@@ -358,7 +358,7 @@
           {#if fields.length}
             <table class="table"><thead><tr><th>{t('settings.fields.label')}</th><th>{t('settings.fields.entity')}</th><th>{t('settings.fields.type')}</th><th></th></tr></thead>
               <tbody>{#each fields as f}
-                <tr><td><strong>{f.label}</strong> <span class="muted small">{f.key}</span></td><td>{t(`settings.fields.entity_${f.entity}`)}</td>
+                <tr><td><strong>{label(f.label)}</strong> <span class="muted small">{f.key}</span></td><td>{t(`settings.fields.entity_${f.entity}`)}</td>
                   <td>{t(`settings.fields.type_${f.type}`)}</td>
                   <td class="num">{#if f.id}<button class="btn sm ghost danger" onclick={() => deleteField(f)}><Icon name="trash" size={15} /></button>
                     {:else}<span class="badge">{t('settings.fields.from_module', { module: f.source })}</span>{/if}</td></tr>

@@ -120,6 +120,28 @@ def _xml_for(db: Session, doc: Document, ctx: dict) -> bytes:
     return build_xml(dump_document(doc), ctx["settings"]["company"], ctx["settings"], source)
 
 
+def _field_mentions(request: Request, db: Session, doc: Document, lang: str) -> list[str]:
+    """Champs personnalisés marqués « afficher sur le PDF » (document et client)."""
+    from ..models import CustomField
+
+    specs = [(f.entity, f.key, f.label, f.type) for f in db.scalars(
+        select(CustomField).where(CustomField.show_on_pdf.is_(True)).order_by(CustomField.position, CustomField.id))]
+    specs += [(f.entity, f.key, f.label, f.type) for f in request.app.state.modules.fields if f.show_on_pdf]
+    client_extra = (doc.client_snapshot or {}).get("extra") or (doc.client.extra if doc.client else {}) or {}
+    out = []
+    for entity, key, label, ftype in specs:
+        source = doc.extra if entity == "document" else client_extra if entity == "client" else None
+        value = (source or {}).get(key)
+        if value in (None, "", False, []):
+            continue
+        if isinstance(label, dict):
+            label = label.get(lang) or label.get("en") or label.get("fr") or key
+        if value is True:
+            value = {"fr": "oui", "tr": "evet"}.get(lang, "yes")
+        out.append(f"{label} : {value}")
+    return out
+
+
 def build_pdf(request: Request, db: Session, doc: Document, lang: str) -> tuple[bytes, str]:
     """PDF du document et son nom de fichier. Facture ou avoir émis : PDF/A-3 Factur-X (EN 16931)."""
     from ..services.pdf import Labels, render_pdf
@@ -135,7 +157,7 @@ def build_pdf(request: Request, db: Session, doc: Document, lang: str) -> tuple[
         from ..services.signatures import proof_for_pdf, signed_request
 
         signature = proof_for_pdf(signed_request(db, doc))
-    mentions = request.app.state.modules.mentions(doc, db, ctx["settings"])
+    mentions = _field_mentions(request, db, doc, labels.lang) + request.app.state.modules.mentions(doc, db, ctx["settings"])
     pdf = render_pdf(data, ctx["settings"]["company"], ctx["settings"], lang=labels.lang, accent=ctx["accent"],
                      logo=ctx["logo"], title=title, mentions_extra=mentions, signature=signature)
     if _facturx_wanted(doc):

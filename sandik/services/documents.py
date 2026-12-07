@@ -179,7 +179,7 @@ def update_document(db: Session, edition: Edition, doc: Document, data: dict[str
 def client_snapshot(client: Client) -> dict[str, Any]:
     keys = ("kind", "name", "contact_name", "email", "phone", "siren", "vat_number",
             "address_line1", "address_line2", "postal_code", "city", "country")
-    return {k: getattr(client, k) for k in keys}
+    return {k: getattr(client, k) for k in keys} | {"extra": dict(client.extra or {})}
 
 
 def check_issuable(doc: Document, company: dict, client: Client) -> list[str]:

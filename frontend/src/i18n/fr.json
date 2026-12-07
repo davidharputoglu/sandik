@@ -448,7 +448,8 @@
       "add": "Ajouter le champ",
       "empty": "Aucun champ personnalisé.",
       "from_module": "Module {module}",
-      "confirm_delete": "Supprimer ce champ ?"
+      "confirm_delete": "Supprimer ce champ ?",
+      "show_on_pdf": "Afficher sur les PDF"
     },
     "modules": {
       "intro": "Les modules ajoutent des fonctions métiers (BTP, commerce, services…). Ils se téléchargent depuis le dépôt des modules sandik.",

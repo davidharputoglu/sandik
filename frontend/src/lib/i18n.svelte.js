@@ -103,3 +103,9 @@ export function errorText(err) {
 export function errorDetails(err) {
   return (err?.details || []).map((d) => (has(`errors.missing.${d}`) ? t(`errors.missing.${d}`) : d))
 }
+
+// Libellé fourni par un module : texte simple ou { fr, en, tr, … }
+export function label(value) {
+  if (value && typeof value === 'object') return value[i18n.lang] || value.en || value.fr || Object.values(value)[0] || ''
+  return value ?? ''
+}

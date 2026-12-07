@@ -448,7 +448,8 @@
       "add": "Add field",
       "empty": "No custom fields.",
       "from_module": "Module {module}",
-      "confirm_delete": "Delete this field?"
+      "confirm_delete": "Delete this field?",
+      "show_on_pdf": "Show on PDFs"
     },
     "modules": {
       "intro": "Modules add business features (construction, retail, services…). Download them from the sandik modules repository.",
