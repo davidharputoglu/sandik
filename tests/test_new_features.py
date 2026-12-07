@@ -356,3 +356,23 @@ def test_catalog(client, monkeypatch, tmp_path):
     r = client.post("/api/modules-admin/catalog/demo/install")
     assert r.status_code == 200 and r.json()["restart_required"] is True
     assert client.get("/api/modules-admin/catalog").json()["modules"][0]["installed_version"] == "1.0.0"
+
+
+def test_generated_lines_and_units_follow_language(client):
+    """Lignes produites par l'application (acompte, solde) et unités : dans la langue de l'utilisateur."""
+    cl = _client(client)
+    q = client.post("/api/documents", json={"type": "quote", "client_id": cl["id"], "lines": LINES}).json()
+    client.post(f"/api/documents/{q['id']}/actions/accept")
+    dep = client.post(f"/api/documents/{q['id']}/actions/deposit", json={"percent": "30", "lang": "en"}).json()
+    assert dep["lines"][0]["label"].startswith(f"Deposit of 30% on quote {q['number']}")
+    assert dep["lines"][0]["unit"] == "forfait"  # code enregistré, traduit à l'affichage
+    client.post(f"/api/documents/{dep['id']}/actions/issue")
+    final = client.post(f"/api/documents/{q['id']}/actions/to_invoice", json={"lang": "tr"}).json()
+    labels = [ln["label"] for ln in final["lines"]]
+    assert "Faturalanmış avanslar" in labels and any("numaralı avansın düşülmesi" in s for s in labels)
+
+    from sandik.services.pdf import Labels
+
+    assert Labels("en").unit("forfait") == "lump sum" and Labels("kk").unit("u") == "дана"
+    assert Labels("fr").unit("forfait") == "forfait" and Labels("en").unit("m²") == "m²"
+    assert Labels("en").unit("palette") == "palette"  # unité libre : inchangée

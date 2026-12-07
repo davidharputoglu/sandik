@@ -1,0 +1,68 @@
+{
+  "name": "Ödəniş xatırlatmaları",
+  "description": "Vaxtı keçmiş fakturalar, üç səviyyəli e-poçt xatırlatmaları (xatırlatma, təkrar xatırlatma, rəsmi tələb), avtomatik və ya əl ilə, tarixçə ilə.",
+  "ui": {
+    "title": "Ödəniş xatırlatmaları",
+    "subtitle": "Vaxtı keçmiş fakturalar: müştərilərinizə əl ilə və ya avtomatik e-poçtla xatırladın.",
+    "count": "Vaxtı keçmiş fakturalar",
+    "total": "Ödənilməli məbləğ (ƏDV daxil)",
+    "oldest": "Ən uzun gecikmə",
+    "t_list": "Vaxtı keçmiş fakturalar",
+    "t_config": "Ayarlar",
+    "invoice": "Faktura",
+    "client": "Müştəri",
+    "due": "Ödəmə tarixi",
+    "late": "Gecikmə",
+    "amount": "Məbləğ (ƏDV daxil)",
+    "last": "Son xatırlatma",
+    "remind": "Xatırlat",
+    "days": "{n} g",
+    "none": "—",
+    "level_n": "səviyyə {n}",
+    "empty": "Vaxtı keçmiş faktura yoxdur. 🎉",
+    "level": "Səviyyə",
+    "l1": "1 — Nəzakətli xatırlatma",
+    "l2": "2 — Təkrar xatırlatma",
+    "l3": "3 — Rəsmi ödəniş tələbi",
+    "to": "Alıcı",
+    "subject": "Mövzu",
+    "body": "Mesaj",
+    "attach": "Fakturanı əlavə et (PDF)",
+    "send": "Xatırlatmanı göndər",
+    "cancel": "Ləğv et",
+    "sent": "Xatırlatma göndərildi",
+    "history": "Tarixçə",
+    "auto": "Xatırlatmaları aşağıdakı müddətlərdən sonra (ödəmə tarixindən sonra) avtomatik göndər",
+    "delay1": "Xatırlatma (gün sonra)",
+    "delay2": "Təkrar xatırlatma (gün sonra)",
+    "delay3": "Rəsmi tələb (gün sonra)",
+    "language": "Avtomatik xatırlatmaların dili",
+    "tpl": "Şablon — səviyyə {n}",
+    "save": "Yadda saxla",
+    "saved": "Yadda saxlanıldı",
+    "placeholders": "Dəyişənlər: {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (hüquqi şəxs müştərilər üçün 40 EUR kompensasiya).",
+    "auto_badge": "avto",
+    "error": "xəta",
+    "lang_name": "Azərbaycanca",
+    "err_email_not_configured": "Əvvəlcə e-poçt göndərişini ayarlayın (Ayarlar → E-poçt).",
+    "err_send_failed": "Göndərmək mümkün olmadı: {error}"
+  },
+  "server": {
+    "menu": "Xatırlatmalar",
+    "templates": {
+      "1": {
+        "subject": "Xatırlatma: {numero} nömrəli fakturanın ödəmə vaxtı çatıb",
+        "body": "Salam,\n\nYanılmırıqsa, {date} tarixli, {montant} (ƏDV daxil) məbləğində və {echeance} tarixində ödənilməli olan {numero} nömrəli faktura hələ ödənilməyib.\n\nUnudulubsa, ödənişi mümkün qədər tez etməyinizi xahiş edirik. Ödənişiniz artıq yoldadırsa, bu mesajı nəzərə almayın.\n\nHörmətlə,\n{entreprise}"
+      },
+      "2": {
+        "subject": "Təkrar xatırlatma: {numero} nömrəli faktura ödənilməyib",
+        "body": "Salam,\n\nİlk xatırlatmamıza baxmayaraq, {echeance} tarixindən bəri vaxtı keçmiş ({jours} gün gecikmə), {montant} (ƏDV daxil) məbləğində {numero} nömrəli faktura hələ də ödənilməyib.\n\nOnu səkkiz gün ərzində ödəməyinizi xahiş edirik.\n\nHörmətlə,\n{entreprise}"
+      },
+      "3": {
+        "subject": "Rəsmi ödəniş tələbi — {numero} nömrəli faktura",
+        "body": "Hörmətli xanım, hörmətli cənab,\n\nXatırlatmalarımıza baxmayaraq, {date} tarixli, {montant} (ƏDV daxil) məbləğində və {echeance} tarixində ödənilməli olan {numero} nömrəli faktura bu günə qədər ödənilməyib ({jours} gün gecikmə).\n\nBununla sizdən bu məbləği on beş gün ərzində ödəməyinizi rəsmi olaraq tələb edirik. Satış şərtlərimizə əsasən gecikmə cəriməsi tətbiq olunur{indemnite}.\n\nBu müddətdə ödəniş edilməzsə, borcun alınması prosedurunu başladacağıq.\n\n{entreprise}"
+      }
+    },
+    "indemnity": ", həmçinin borcun alınması xərcləri üçün 40 EUR sabit kompensasiya (Fransa Ticarət Məcəlləsi, mad. L441-10)"
+  }
+}

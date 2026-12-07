@@ -1,0 +1,42 @@
+{
+  "name": "Ammar",
+  "description": "Haryt galyndylary, giriş we çykyş, inwentarizasiýa, çäk duýduryşlary; hasap-faktura çykarylanda awtomatik çykyş.",
+  "ui": {
+    "title": "Ammar",
+    "subtitle": "Ammardaky mukdar, giriş, çykyş we inwentarizasiýa. Çykarylan hasap-fakturalar satylan mukdary aýyrýar; gaýtaryş hasap-fakturalary yzyna goşýar.",
+    "tracked": "Gözegçilikdäki harytlar",
+    "value": "Ammar gymmaty (satyş bahasy, GBS-siz)",
+    "alerts": "Çäkden aşak",
+    "t_articles": "Harytlar",
+    "t_moves": "Hereketler",
+    "search": "Gözle…",
+    "only_tracked": "Diňe gözegçilikdäki harytlar",
+    "article": "Haryt",
+    "location": "Ýeri",
+    "quantity": "Mukdar",
+    "min": "Duýduryş çägi",
+    "manage": "Dolandyr",
+    "start": "Ammarda gözegçilik et",
+    "date": "Sene",
+    "delta": "Hereket",
+    "after": "Soňky galyndy",
+    "reason": "Sebäbi",
+    "operation": "Amal",
+    "in": "Giriş (getirilen, satyn alnan)",
+    "out": "Çykyş (döwülen, içerki ulanyş)",
+    "count": "Inwentarizasiýa (sanalan mukdar)",
+    "save": "Ýatda sakla",
+    "cancel": "Ýatyr",
+    "saved": "Ammar täzelendi",
+    "empty": "Haryt ýok. Harytlaryňyzy Katalogda dörediň.",
+    "low": "doldurmaly",
+    "reason_in": "Giriş",
+    "reason_out": "Çykyş",
+    "reason_count": "Inwentarizasiýa",
+    "reason_invoice": "Hasap-faktura {number}",
+    "reason_credit_note": "Gaýtaryş hasap-fakturasy {number}"
+  },
+  "server": {
+    "menu": "Ammar"
+  }
+}

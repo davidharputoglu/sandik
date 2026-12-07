@@ -50,7 +50,8 @@
   </form>
 </dialog>
 <script>
-const T = sandik.i18n(window.MODULE_I18Nonst $ = (s) => document.querySelector(s)
+const T = sandik.i18n(window.MODULE_I18N)
+const $ = (s) => document.querySelector(s)
 const esc = sandik.escape
 const api = (p) => sandik.moduleApi(p)
 document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t) })

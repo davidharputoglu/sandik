@@ -1,0 +1,42 @@
+{
+  "name": "Ambar",
+  "description": "Mal qaldıqları, kiriş ve çıqış, sayım, sıñır tenbiyleri; fatura çıqarılğanda avtomatik çıqış.",
+  "ui": {
+    "title": "Ambar",
+    "subtitle": "Ambardaki miqdar, kiriş, çıqış ve sayım. Çıqarılğan faturalar satılğan miqdarnı eksilte; qaytarma faturaları kene qoşa.",
+    "tracked": "Közetilgen mallar",
+    "value": "Ambar qıymeti (satış fiatı, QDV-siz)",
+    "alerts": "Sıñırdan aşağı",
+    "t_articles": "Mallar",
+    "t_moves": "Areketler",
+    "search": "Qıdır…",
+    "only_tracked": "Tek közetilgen mallar",
+    "article": "Mal",
+    "location": "Yeri",
+    "quantity": "Miqdar",
+    "min": "Tenbiy sıñırı",
+    "manage": "İdare et",
+    "start": "Ambarda közet",
+    "date": "Tarih",
+    "delta": "Areket",
+    "after": "Soñki qaldıq",
+    "reason": "Sebep",
+    "operation": "Operatsiya",
+    "in": "Kiriş (ketirilgen, satın alınğan)",
+    "out": "Çıqış (sınıq, iç qullanış)",
+    "count": "Sayım (sayılğan miqdar)",
+    "save": "Saqla",
+    "cancel": "Vazgeç",
+    "saved": "Ambar yañartıldı",
+    "empty": "Mal yoq. Mallarıñıznı Katalogda yaratıñız.",
+    "low": "toldurmaq kerek",
+    "reason_in": "Kiriş",
+    "reason_out": "Çıqış",
+    "reason_count": "Sayım",
+    "reason_invoice": "Fatura {number}",
+    "reason_credit_note": "Qaytarma faturası {number}"
+  },
+  "server": {
+    "menu": "Ambar"
+  }
+}

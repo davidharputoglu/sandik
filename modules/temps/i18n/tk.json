@@ -1,0 +1,40 @@
+{
+  "name": "Wagt hasaby",
+  "description": "Her müşderä sarp edilen wagty belläň we bir basyşda hasap-faktura çykaryň: hyzmat edijiler, geňeşçiler, frilanserler, ussalar.",
+  "ui": {
+    "title": "Wagt hasaby",
+    "subtitle": "Sagatlaryňyzy müşderi boýunça belläň we bir basyşda hasap-faktura çykaryň.",
+    "to_bill": "Hasap-faktura çykarylmaly sagatlar",
+    "to_bill_amount": "Hasap-faktura çykarylmaly mukdar (GBS-siz)",
+    "this_month": "Şu aýdaky sagatlar",
+    "new_entry": "Täze ýazgy",
+    "date": "Sene",
+    "client": "Müşderi",
+    "project": "Taslama (hökmany däl)",
+    "description": "Ýerine ýetirilen iş",
+    "hours": "Sagat",
+    "rate": "Sagatlyk tölegi (GBS-siz)",
+    "vat": "GBS %",
+    "add": "Goş",
+    "all_clients": "Ähli müşderiler",
+    "only_unbilled": "Diňe çykarylmadyklar",
+    "group": "Taslama boýunça toparla",
+    "bill": "Saýlananlary hasap-faktura çykar",
+    "amount": "Mukdar (GBS-siz)",
+    "status": "Ýagdaý",
+    "billed": "Çykaryldy {n}",
+    "unbilled": "Çykarylmaly",
+    "empty": "Ýazgy ýok.",
+    "select": "Hasap-faktura çykarylmaly ýazgylary belläň (bir müşderi).",
+    "created": "Garalama hasap-faktura döredildi",
+    "added": "Wagt goşuldy",
+    "confirm_delete": "Bu ýazgy pozulsynmy?",
+    "err_already_invoiced": "Bu wagt eýýäm hasap-faktura çykaryldy.",
+    "err_some_invoiced": "Käbir ýazgylar eýýäm hasap-faktura çykaryldy.",
+    "err_one_client": "Diňe bir müşderiniň wagtyny saýlaň."
+  },
+  "server": {
+    "menu": "Wagt hasaby",
+    "invoice_title": "{start} – {end} aralygyndaky hyzmatlar"
+  }
+}

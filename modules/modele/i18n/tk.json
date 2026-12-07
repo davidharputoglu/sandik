@@ -1,0 +1,14 @@
+{
+  "name": "Nusga modul",
+  "description": "Modul ýazmak üçin başlangyç nokat: sahypa, API, maglumatlar, ýörite meýdan, waka, PDF belligi we fon meselesi.",
+  "ui": {
+    "title": "Nusga modul",
+    "add": "Goş",
+    "edition": "Neşir: {name}",
+    "err_refused": "Nusga modul bu hasap-faktura temasyny kabul etmeýär."
+  },
+  "server": {
+    "menu": "Nusga modul",
+    "field_note": "Nusga modul belligi"
+  }
+}

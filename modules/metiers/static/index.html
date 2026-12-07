@@ -54,7 +54,7 @@ function render () {
     ${p.settings.map((s) => `<p class="small muted">${T(s)}</p>`).join('')}
     <ul>${p.items.map((i) => `<li class="${i.exists ? 'done' : ''}"><input type="checkbox" value="${esc(i.reference)}" ${i.exists ? 'disabled' : 'checked'}>
       <span class="grow">${esc(i.label)}${i.exists ? ` <em class="muted">(${T('exists')})</em>` : ''}</span>
-      <span class="muted">${sandik.money(i.price)} / ${esc(i.unit)} · ${sandik.number(i.vat_rate)} %</span></li>`).join('')}</ul>
+      <span class="muted">${sandik.money(i.price)} / ${esc(sandik.unit(i.unit))} · ${sandik.number(i.vat_rate)} %</span></li>`).join('')}</ul>
     <div class="row"><span class="grow"></span><button class="btn primary sm" data-import="${p.id}">${T('import')}</button></div></article>`).join('')
 }
 $('#cat').onchange = render

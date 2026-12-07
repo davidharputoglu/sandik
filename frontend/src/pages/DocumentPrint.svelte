@@ -3,7 +3,7 @@
   // Aperçu imprimable (A4). « Imprimer » → « Enregistrer en PDF » dans la fenêtre d'impression.
   import { onMount } from 'svelte'
   import { api } from '../lib/api.js'
-  import { t, i18n } from '../lib/i18n.svelte.js'
+  import { t, i18n, unitLabel } from '../lib/i18n.svelte.js'
   import { money, number, percent, date } from '../lib/format.js'
   import { app } from '../lib/session.svelte.js'
   import { themes } from '../lib/theme.svelte.js'
@@ -96,7 +96,7 @@
           {:else}
             <tr>
               <td><div class="lbl">{l.label}</div>{#if l.description}<div class="desc pre">{l.description}</div>{/if}</td>
-              <td class="num">{number(l.quantity)}</td><td>{l.unit}</td>
+              <td class="num">{number(l.quantity)}</td><td>{unitLabel(l.unit)}</td>
               <td class="num">{money(l.unit_price)}</td>{#if hasDiscount}<td class="num">{Number(l.discount_percent) ? percent(l.discount_percent) : ''}</td>{/if}
               <td class="num">{percent(l.vat_rate)}</td><td class="num">{money(l.total_ht)}</td>
             </tr>

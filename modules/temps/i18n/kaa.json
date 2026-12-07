@@ -1,0 +1,40 @@
+{
+  "name": "Waqıt esabı",
+  "description": "Hár bir klientke jumsalǵan waqıttı jazıp, bir basıw menen esap-fakturaǵa shıǵarıń: xızmet kórsetiwshiler, keńesshiler, frilanserler, sheberler.",
+  "ui": {
+    "title": "Waqıt esabı",
+    "subtitle": "Saatlarıńızdı klient boyınsha jazıp, bir basıw menen esap-fakturaǵa shıǵarıń.",
+    "to_bill": "Esap-fakturaǵa shıǵarılatuǵın saatlar",
+    "to_bill_amount": "Esap-fakturaǵa shıǵarılatuǵın summa (QQS-sız)",
+    "this_month": "Usı aydaǵı saatlar",
+    "new_entry": "Jańa jazıw",
+    "date": "Sáne",
+    "client": "Klient",
+    "project": "Joybar (mindetli emes)",
+    "description": "Orınlanǵan jumıs",
+    "hours": "Saat",
+    "rate": "Saatlıq stavka (QQS-sız)",
+    "vat": "QQS %",
+    "add": "Qosıw",
+    "all_clients": "Barlıq klientler",
+    "only_unbilled": "Tek shıǵarılmaǵanlar",
+    "group": "Joybar boyınsha toparlaw",
+    "bill": "Tańlanǵanlardı esap-fakturaǵa shıǵarıw",
+    "amount": "Summa (QQS-sız)",
+    "status": "Jaǵdayı",
+    "billed": "Shıǵarıldı {n}",
+    "unbilled": "Shıǵarılıwı kerek",
+    "empty": "Jazıw joq.",
+    "select": "Esap-fakturaǵa shıǵarılatuǵın jazıwlardı belgileń (bir klient).",
+    "created": "Qaralama esap-faktura dúzildi",
+    "added": "Waqıt qosıldı",
+    "confirm_delete": "Bul jazıw óshirilsin be?",
+    "err_already_invoiced": "Bul waqıt áldeqashan esap-fakturaǵa shıǵarılǵan.",
+    "err_some_invoiced": "Ayırım jazıwlar áldeqashan esap-fakturaǵa shıǵarılǵan.",
+    "err_one_client": "Tek bir klienttiń waqıtın tańlań."
+  },
+  "server": {
+    "menu": "Waqıt esabı",
+    "invoice_title": "{start} – {end} aralıǵındaǵı xızmetler"
+  }
+}

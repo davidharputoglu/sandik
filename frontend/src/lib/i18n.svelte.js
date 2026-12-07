@@ -117,3 +117,16 @@ export function label(value) {
 export function local(names, fallback = '') {
   return label({ ...(names || {}), fr: names?.fr || fallback }) || fallback
 }
+
+/** Unités : enregistrées sous leur code (« u », « forfait »…), affichées dans la langue de l'utilisateur. */
+export function unitLabel(code) {
+  const c = String(code ?? '')
+  return (Object.hasOwn(i18n.dict.units || {}, c) && i18n.dict.units[c]) || c
+}
+
+/** Inverse de unitLabel : une unité saisie dans la langue de l'utilisateur redevient son code. */
+export function unitCode(text) {
+  const s = String(text ?? '').trim()
+  const units = i18n.dict.units || {}
+  return Object.keys(units).find((c) => units[c] === s || units[c].toLowerCase() === s.toLowerCase()) ?? s
+}

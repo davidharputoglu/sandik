@@ -1,0 +1,14 @@
+{
+  "name": "Nümunə modul",
+  "description": "Modul yazmaq üçün başlanğıc nöqtəsi: səhifə, API, məlumatlar, xüsusi sahə, hadisə, PDF qeydi və arxa plan tapşırığı.",
+  "ui": {
+    "title": "Nümunə modul",
+    "add": "Əlavə et",
+    "edition": "Nəşr: {name}",
+    "err_refused": "Nümunə modul bu faktura mövzusunu rədd edir."
+  },
+  "server": {
+    "menu": "Nümunə modul",
+    "field_note": "Nümunə modulun qeydi"
+  }
+}

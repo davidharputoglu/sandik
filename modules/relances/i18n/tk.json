@@ -1,0 +1,68 @@
+{
+  "name": "Töleg ýatlatmalary",
+  "description": "Möhleti geçen hasap-fakturalar, üç derejeli e-poçta ýatlatmalary (ýatlatma, gaýtadan ýatlatma, resmi talap), awtomatik ýa-da el bilen, taryhy bilen.",
+  "ui": {
+    "title": "Töleg ýatlatmalary",
+    "subtitle": "Möhleti geçen hasap-fakturalar: müşderilere e-poçta arkaly el bilen ýa-da awtomatik ýatladyň.",
+    "count": "Möhleti geçen hasap-fakturalar",
+    "total": "Tölenmeli mukdar (GBS bilen)",
+    "oldest": "Iň uzak gijikme",
+    "t_list": "Möhleti geçen hasap-fakturalar",
+    "t_config": "Sazlamalar",
+    "invoice": "Hasap-faktura",
+    "client": "Müşderi",
+    "due": "Töleg möhleti",
+    "late": "Gijikme",
+    "amount": "Mukdar (GBS bilen)",
+    "last": "Soňky ýatlatma",
+    "remind": "Ýatlat",
+    "days": "{n} g.",
+    "none": "—",
+    "level_n": "{n}-nji dereje",
+    "empty": "Möhleti geçen hasap-faktura ýok. 🎉",
+    "level": "Dereje",
+    "l1": "1 — Sypaýy ýatlatma",
+    "l2": "2 — Gaýtadan ýatlatma",
+    "l3": "3 — Resmi töleg talaby",
+    "to": "Kabul ediji",
+    "subject": "Tema",
+    "body": "Habar",
+    "attach": "Hasap-fakturany goş (PDF)",
+    "send": "Ýatlatmany iber",
+    "cancel": "Ýatyr",
+    "sent": "Ýatlatma iberildi",
+    "history": "Taryh",
+    "auto": "Ýatlatmalary aşakdaky möhletlerden soň (töleg möhletinden soň) awtomatik iber",
+    "delay1": "Ýatlatma (günden soň)",
+    "delay2": "Gaýtadan ýatlatma (günden soň)",
+    "delay3": "Resmi talap (günden soň)",
+    "language": "Awtomatik ýatlatmalaryň dili",
+    "tpl": "Nusga — {n}-nji dereje",
+    "save": "Ýatda sakla",
+    "saved": "Ýatda saklandy",
+    "placeholders": "Üýtgeýänler: {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (ýuridik şahs müşderilere 40 EUR öwezini dolma).",
+    "auto_badge": "awto",
+    "error": "ýalňyşlyk",
+    "lang_name": "Türkmençe",
+    "err_email_not_configured": "Ilki hat ibermegi sazlaň (Sazlamalar → E-poçta).",
+    "err_send_failed": "Iberip bolmady: {error}"
+  },
+  "server": {
+    "menu": "Ýatlatmalar",
+    "templates": {
+      "1": {
+        "subject": "Ýatlatma: {numero} hasap-fakturasynyň töleg möhleti geldi",
+        "body": "Salam,\n\nÝalňyşmaýan bolsak, {date} senesindäki, {montant} (GBS bilen) mukdardaky, töleg möhleti {echeance} bolan {numero} belgili hasap-faktura entek tölenmedi.\n\nEger bu ýatdan çykan bolsa, tölegi mümkin boldugyça çalt geçirmegiňizi haýyş edýäris. Tölegiňiz ýolda bolsa, bu habara üns bermäň.\n\nHormat bilen,\n{entreprise}"
+      },
+      "2": {
+        "subject": "Gaýtadan ýatlatma: {numero} hasap-fakturasy tölenmedi",
+        "body": "Salam,\n\nBirinji ýatlatmamyza garamazdan, {echeance} bäri möhleti geçen ({jours} gün gijikme), {montant} (GBS bilen) mukdardaky {numero} belgili hasap-faktura entek tölenmedi.\n\nOny sekiz günüň içinde tölemegiňizi haýyş edýäris.\n\nHormat bilen,\n{entreprise}"
+      },
+      "3": {
+        "subject": "Resmi töleg talaby — {numero} hasap-fakturasy",
+        "body": "Hormatly hanym, hormatly jenap,\n\nÝatlatmalarymyza garamazdan, {date} senesindäki, {montant} (GBS bilen) mukdardaky, töleg möhleti {echeance} bolan {numero} belgili hasap-faktura şu güne çenli tölenmedi ({jours} gün gijikme).\n\nŞu hat bilen sizden bu mukdary on bäş günüň içinde tölemegi resmi taýdan talap edýäris. Satyş şertlerimize laýyklykda gijikdirme puşmanasy tölenmelidir{indemnite}.\n\nŞu möhletde töleg bolmasa, karzy tutup almak işini başlarys.\n\n{entreprise}"
+      }
+    },
+    "indemnity": ", şeýle hem tutup almak çykdajylary üçin 40 EUR kesgitli öwezini dolma (Fransiýanyň Söwda kodeksi, L441-10-njy madda)"
+  }
+}

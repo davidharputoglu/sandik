@@ -948,5 +948,19 @@
     "subdomain": "minhaempresa",
     "email": "cliente@exemplo.pt",
     "smtp": "smtp.exemplo.pt"
+  },
+  "units": {
+    "u": "un",
+    "h": "h",
+    "j": "dia",
+    "forfait": "global",
+    "lot": "lote",
+    "ml": "m lin."
+  },
+  "lines": {
+    "deposit": "Adiantamento de {pct} % sobre o orçamento {number}",
+    "deposit_vat": " — IVA {rate} %",
+    "deposits_section": "Adiantamentos já faturados",
+    "deposit_deduction": "Dedução do adiantamento n.º {number} de {date}"
   }
 }

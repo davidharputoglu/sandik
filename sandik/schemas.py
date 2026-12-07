@@ -132,6 +132,7 @@ class ActionIn(In):
     issue_date: date | None = None
     paid_at: date | None = None
     percent: Decimal | None = Field(default=None, gt=0, le=100)  # facture d'acompte
+    lang: str | None = Field(default=None, max_length=8)  # langue des lignes produites (acompte, solde)
 
 
 class CustomFieldIn(In):

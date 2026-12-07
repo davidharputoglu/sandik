@@ -1,0 +1,68 @@
+{
+  "name": "Tólem eskertiwleri",
+  "description": "Múddeti ótken esap-fakturalar, úsh basqıshlı elektron eskertiwler (eskertiw, qayta eskertiw, rásmiy talap), avtomat yamasa qolda, tariyxı menen.",
+  "ui": {
+    "title": "Tólem eskertiwleri",
+    "subtitle": "Múddeti ótken esap-fakturalar: klientlerińizge elektron pochta arqalı qolda yamasa avtomat túrde eskertiń.",
+    "count": "Múddeti ótken esap-fakturalar",
+    "total": "Tólenetuǵın summa (QQS penen)",
+    "oldest": "Eń uzaq keshigiw",
+    "t_list": "Múddeti ótken esap-fakturalar",
+    "t_config": "Sazlawlar",
+    "invoice": "Esap-faktura",
+    "client": "Klient",
+    "due": "Tólew múddeti",
+    "late": "Keshigiw",
+    "amount": "Summa (QQS penen)",
+    "last": "Aqırǵı eskertiw",
+    "remind": "Eskertiw",
+    "days": "{n} kún",
+    "none": "—",
+    "level_n": "{n}-basqısh",
+    "empty": "Múddeti ótken esap-faktura joq. 🎉",
+    "level": "Basqısh",
+    "l1": "1 — Sıpayı eskertiw",
+    "l2": "2 — Qayta eskertiw",
+    "l3": "3 — Rásmiy tólem talabı",
+    "to": "Alıwshı",
+    "subject": "Teması",
+    "body": "Xabar",
+    "attach": "Esap-fakturanı qosıw (PDF)",
+    "send": "Eskertiwdi jiberiw",
+    "cancel": "Biykarlaw",
+    "sent": "Eskertiw jiberildi",
+    "history": "Tariyx",
+    "auto": "Eskertiwlerdi tómendegi múddetlerden keyin (tólew múddetinen soń) avtomat jiberiw",
+    "delay1": "Eskertiw (kúnnen keyin)",
+    "delay2": "Qayta eskertiw (kúnnen keyin)",
+    "delay3": "Rásmiy talap (kúnnen keyin)",
+    "language": "Avtomat eskertiwlerdiń tili",
+    "tpl": "Úlgi — {n}-basqısh",
+    "save": "Saqlaw",
+    "saved": "Saqlandı",
+    "placeholders": "Ózgeriwshiler: {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (yuridikalıq tulǵa klientlerge 40 EUR kompensaciya).",
+    "auto_badge": "avto",
+    "error": "qáte",
+    "lang_name": "Qaraqalpaqsha",
+    "err_email_not_configured": "Aldın xat jiberiwdi sazlań (Sazlawlar → Elektron pochta).",
+    "err_send_failed": "Jiberiw múmkin bolmadı: {error}"
+  },
+  "server": {
+    "menu": "Eskertiwler",
+    "templates": {
+      "1": {
+        "subject": "Eskertiw: {numero} esap-fakturasınıń tólew múddeti keldi",
+        "body": "Assalawma áleykum,\n\nQátelespesek, {date} sánedegi, {montant} (QQS penen) summadaǵı, tólew múddeti {echeance} bolǵan {numero} nomerli esap-faktura ele tólenbedi.\n\nEger bul umıtılǵan bolsa, tólemdi múmkinshilik bolǵansha tezirek ámelge asırıwıńızdı soraymız. Tólemińiz jolda bolsa, bul xabarǵa itibar bermeń.\n\nHúrmet penen,\n{entreprise}"
+      },
+      "2": {
+        "subject": "Qayta eskertiw: {numero} esap-fakturası tólenbedi",
+        "body": "Assalawma áleykum,\n\nBirinshi eskertiwimizge qaramastan, {echeance} sánesinen berli múddeti ótken ({jours} kún keshigiw), {montant} (QQS penen) summadaǵı {numero} nomerli esap-faktura ele tólenbedi.\n\nOnı segiz kún ishinde tólewińizdi soraymız.\n\nHúrmet penen,\n{entreprise}"
+      },
+      "3": {
+        "subject": "Rásmiy tólem talabı — {numero} esap-fakturası",
+        "body": "Húrmetli xanım, húrmetli mırza,\n\nEskertiwlerimizge qaramastan, {date} sánedegi, {montant} (QQS penen) summadaǵı, tólew múddeti {echeance} bolǵan {numero} nomerli esap-faktura búgingi kúnge shekem tólenbedi ({jours} kún keshigiw).\n\nUsı xat penen sizden bul summanı on bes kún ishinde tólewdi rásmiy túrde talap etemiz. Satıw shártlerimizge sáykes keshiktiriw penyası tóleniwi kerek{indemnite}.\n\nUsı múddette tólem bolmasa, qarızdı óndirip alıw procedurasın baslaymız.\n\n{entreprise}"
+      }
+    },
+    "indemnity": ", sonday-aq óndirip alıw qárejetleri ushın 40 EUR turaqlı kompensaciya (Franciya Sawda kodeksi, L441-10-statya)"
+  }
+}

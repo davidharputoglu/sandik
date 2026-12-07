@@ -71,6 +71,20 @@
    "refused_body": "رُفض عرض السعر رقم {number} ‏({client}) عبر الإنترنت بتاريخ {date}.\nالسبب المذكور: {comment}",
    "confirm_subject": "موافقتكم على عرض السعر {number} — {company}",
    "confirm_body": "تحية طيبة {name}،\n\nتلقّينا موافقتكم على عرض السعر رقم {number} ‏({total} شامل الضريبة). مرفق عرض السعر الموقّع وشهادة التوقيع.\n\nشكرًا لثقتكم.\n{company}"
+  },
+  "units": {
+   "u": "وحدة",
+   "h": "ساعة",
+   "j": "يوم",
+   "forfait": "مقطوع",
+   "lot": "دفعة",
+   "ml": "م.ط"
+  },
+  "lines": {
+   "deposit": "دفعة مقدمة بنسبة {pct} % من عرض السعر {number}",
+   "deposit_vat": " — الضريبة {rate} %",
+   "deposits_section": "الدفعات المقدمة المفوترة سابقًا",
+   "deposit_deduction": "خصم الدفعة المقدمة رقم {number} بتاريخ {date}"
   }
  },
  "az": {
@@ -145,6 +159,20 @@
    "refused_body": "{number} nömrəli təklif ({client}) {date} tarixində onlayn rədd edildi.\nGöstərilən səbəb: {comment}",
    "confirm_subject": "{number} nömrəli təklif üçün razılığınız — {company}",
    "confirm_body": "Salam, {name},\n\n{number} nömrəli təklif ({total}, ƏDV daxil) üçün razılığınızı aldıq. İmzalanmış təklif və imza sertifikatı əlavədədir.\n\nEtimadınız üçün təşəkkür edirik.\n{company}"
+  },
+  "units": {
+   "u": "əd",
+   "h": "saat",
+   "j": "gün",
+   "forfait": "götürü",
+   "lot": "partiya",
+   "ml": "xətti m"
+  },
+  "lines": {
+   "deposit": "{number} təklifi üzrə {pct} % avans",
+   "deposit_vat": " — ƏDV {rate} %",
+   "deposits_section": "Artıq fakturalanmış avanslar",
+   "deposit_deduction": "{date} tarixli {number} nömrəli avansın çıxılması"
   }
  },
  "ba": {
@@ -219,6 +247,20 @@
    "refused_body": "{number} номерлы тәҡдим ({client}) {date} көндө онлайн кире ҡағылды.\nКүрһәтелгән сәбәп: {comment}",
    "confirm_subject": "{number} номерлы тәҡдим буйынса ризалығығыҙ — {company}",
    "confirm_body": "Һаумыһығыҙ, {name},\n\n{number} номерлы тәҡдим ({total}, НДС менән) буйынса ризалығығыҙҙы алдыҡ. Ҡул ҡуйылған тәҡдим һәм ҡултамға сертификаты ҡушымтала.\n\nЫшанысығыҙ өсөн рәхмәт.\n{company}"
+  },
+  "units": {
+   "u": "дана",
+   "h": "сәғ",
+   "j": "көн",
+   "forfait": "дөйөм",
+   "lot": "партия",
+   "ml": "оҙон. м"
+  },
+  "lines": {
+   "deposit": "{number} тәҡдиме буйынса {pct} % аванс",
+   "deposit_vat": " — НДС {rate} %",
+   "deposits_section": "Иҫәп-фактураға сығарылған аванстар",
+   "deposit_deduction": "{date} көнгө № {number} авансты алыу"
   }
  },
  "crh": {
@@ -293,6 +335,20 @@
    "refused_body": "{number} nomeralı teklif ({client}) {date} tarihında onlayn ret etildi.\nKösterilgen sebep: {comment}",
    "confirm_subject": "{number} nomeralı teklif içün razılığıñız — {company}",
    "confirm_body": "Selâm, {name},\n\n{number} nomeralı teklif ({total}, QDV ile) içün razılığıñıznı aldıq. İmzalanğan teklif ve imza şaadetnamesi qoşmada.\n\nİşançıñız içün sağ oluñız.\n{company}"
+  },
+  "units": {
+   "u": "dane",
+   "h": "saat",
+   "j": "kün",
+   "forfait": "umumiy",
+   "lot": "parti",
+   "ml": "uzun. m"
+  },
+  "lines": {
+   "deposit": "{number} teklifi boyunca {pct} % avans",
+   "deposit_vat": " — QDV {rate} %",
+   "deposits_section": "Faturağa çıqarılğan avanslar",
+   "deposit_deduction": "{date} tarihli № {number} avansnı çıqaruv"
   }
  },
  "cv": {
@@ -367,6 +423,20 @@
    "refused_body": "{number} номерлӑ сӗнӗве ({client}) {date} онлайн йышӑнмарӗҫ.\nКӑтартнӑ сӑлтав: {comment}",
    "confirm_subject": "{number} номерлӑ сӗнӳпе килӗшни — {company}",
    "confirm_body": "Ырӑ кун, {name},\n\n{number} номерлӑ сӗнӳпе ({total}, НДС-па) килӗшнине илтӗмӗр. Алӑ пуснӑ сӗнӳпе алӑ пусни ҫинчен сертификат ҫумра.\n\nШаннӑшӑн тав тӑватпӑр.\n{company}"
+  },
+  "units": {
+   "u": "шт",
+   "h": "сех",
+   "j": "кун",
+   "forfait": "пӗтӗмӗшле",
+   "lot": "партия",
+   "ml": "тӑрӑх м"
+  },
+  "lines": {
+   "deposit": "{number} сӗнӳ тӑрӑх {pct} % аванс",
+   "deposit_vat": " — НДС {rate} %",
+   "deposits_section": "Шут-фактурӑна кӑларнӑ авансем",
+   "deposit_deduction": "{date} кунхи № {number} авансне кӑларса пӑрахни"
   }
  },
  "en": {
@@ -441,6 +511,20 @@
    "refused_body": "Quote {number} ({client}) was declined online on {date}.\nReason given: {comment}",
    "confirm_subject": "Your approval of quote {number} — {company}",
    "confirm_body": "Hello {name},\n\nWe have received your approval of quote {number} ({total} incl. VAT). The signed quote and its signature certificate are attached.\n\nThank you for your trust.\n{company}"
+  },
+  "units": {
+   "u": "pc",
+   "h": "h",
+   "j": "day",
+   "forfait": "lump sum",
+   "lot": "lot",
+   "ml": "lin. m"
+  },
+  "lines": {
+   "deposit": "Deposit of {pct}% on quote {number}",
+   "deposit_vat": " — VAT {rate}%",
+   "deposits_section": "Deposits already invoiced",
+   "deposit_deduction": "Deduction of deposit no. {number} of {date}"
   }
  },
  "es": {
@@ -515,6 +599,20 @@
    "refused_body": "El presupuesto {number} ({client}) ha sido rechazado en línea el {date}.\nMotivo indicado: {comment}",
    "confirm_subject": "Su conformidad con el presupuesto {number} — {company}",
    "confirm_body": "Buenos días, {name}:\n\nHemos recibido su conformidad con el presupuesto {number} ({total} con IVA). Le adjuntamos el presupuesto firmado y su certificado de firma.\n\nGracias por su confianza.\n{company}"
+  },
+  "units": {
+   "u": "ud",
+   "h": "h",
+   "j": "día",
+   "forfait": "global",
+   "lot": "lote",
+   "ml": "m lin."
+  },
+  "lines": {
+   "deposit": "Anticipo del {pct} % sobre el presupuesto {number}",
+   "deposit_vat": " — IVA {rate} %",
+   "deposits_section": "Anticipos ya facturados",
+   "deposit_deduction": "Deducción del anticipo n.º {number} del {date}"
   }
  },
  "fr": {
@@ -589,6 +687,20 @@
    "refused_body": "Le devis {number} ({client}) a été refusé en ligne le {date}.\nMotif indiqué : {comment}",
    "confirm_subject": "Votre accord pour le devis {number} — {company}",
    "confirm_body": "Bonjour {name},\n\nNous avons bien reçu votre accord pour le devis {number} ({total} TTC). Vous trouverez en pièce jointe le devis signé et son certificat de signature.\n\nMerci de votre confiance.\n{company}"
+  },
+  "units": {
+   "u": "u",
+   "h": "h",
+   "j": "j",
+   "forfait": "forfait",
+   "lot": "lot",
+   "ml": "ml"
+  },
+  "lines": {
+   "deposit": "Acompte de {pct} % sur le devis {number}",
+   "deposit_vat": " — TVA {rate} %",
+   "deposits_section": "Acomptes déjà facturés",
+   "deposit_deduction": "Déduction de l'acompte n° {number} du {date}"
   }
  },
  "gag": {
@@ -663,6 +775,20 @@
    "refused_body": "{number} numaralı teklif ({client}) {date} tarihindä onlayn kabul olunmadı.\nGösterilän sebep: {comment}",
    "confirm_subject": "{number} numaralı teklif için razılıınız — {company}",
    "confirm_body": "Selam, {name},\n\n{number} numaralı teklif ({total}, TVA bilä) için razılıınızı aldık. İmzalanmış teklif hem imza sertifikatı ekindä.\n\nİnanınız için saa olun.\n{company}"
+  },
+  "units": {
+   "u": "tanä",
+   "h": "saat",
+   "j": "gün",
+   "forfait": "bütün",
+   "lot": "parti",
+   "ml": "uzun. m"
+  },
+  "lines": {
+   "deposit": "{number} teklifinä görä {pct} % avans",
+   "deposit_vat": " — TVA {rate} %",
+   "deposits_section": "Fakturaya çıkarılmış avanslar",
+   "deposit_deduction": "{date} tarihli № {number} avansın çıkarılması"
   }
  },
  "it": {
@@ -737,6 +863,20 @@
    "refused_body": "Il preventivo {number} ({client}) è stato rifiutato online il {date}.\nMotivo indicato: {comment}",
    "confirm_subject": "La sua accettazione del preventivo {number} — {company}",
    "confirm_body": "Buongiorno {name},\n\nabbiamo ricevuto la sua accettazione del preventivo {number} ({total} IVA inclusa). In allegato il preventivo firmato e il relativo certificato di firma.\n\nGrazie per la fiducia.\n{company}"
+  },
+  "units": {
+   "u": "pz",
+   "h": "h",
+   "j": "gg",
+   "forfait": "a corpo",
+   "lot": "lotto",
+   "ml": "m lin."
+  },
+  "lines": {
+   "deposit": "Acconto del {pct} % sul preventivo {number}",
+   "deposit_vat": " — IVA {rate} %",
+   "deposits_section": "Acconti già fatturati",
+   "deposit_deduction": "Deduzione dell'acconto n. {number} del {date}"
   }
  },
  "kaa": {
@@ -811,6 +951,20 @@
    "refused_body": "{number} nomerli usınıs ({client}) {date} sánesinde onlayn biykarlandı.\nKórsetilgen sebep: {comment}",
    "confirm_subject": "{number} nomerli usınıs boyınsha kelisimińiz — {company}",
    "confirm_body": "Assalawma áleykum, {name},\n\n{number} nomerli usınıs ({total}, QQS penen) boyınsha kelisimińizdi aldıq. Qol qoyılǵan usınıs hám qol sertifikatı qosımshada.\n\nIsenimińiz ushın raxmet.\n{company}"
+  },
+  "units": {
+   "u": "dana",
+   "h": "saat",
+   "j": "kún",
+   "forfait": "ulıwma",
+   "lot": "partiya",
+   "ml": "uzın. m"
+  },
+  "lines": {
+   "deposit": "{number} usınısı boyınsha {pct} % avans",
+   "deposit_vat": " — QQS {rate} %",
+   "deposits_section": "Esap-fakturaǵa shıǵarılǵan avanslar",
+   "deposit_deduction": "{date} sánedegi № {number} avanstı alıp taslaw"
   }
  },
  "kk": {
@@ -885,6 +1039,20 @@
    "refused_body": "{number} нөмірлі ұсыныс ({client}) {date} күні онлайн қабылданбады.\nКөрсетілген себеп: {comment}",
    "confirm_subject": "{number} нөмірлі ұсыныс бойынша келісіміңіз — {company}",
    "confirm_body": "Сәлеметсіз бе, {name},\n\n{number} нөмірлі ұсыныс ({total}, ҚҚС-пен) бойынша келісіміңізді алдық. Қол қойылған ұсыныс пен қолтаңба сертификаты тіркемеде.\n\nСеніміңіз үшін рахмет.\n{company}"
+  },
+  "units": {
+   "u": "дана",
+   "h": "сағ",
+   "j": "күн",
+   "forfait": "жалпы",
+   "lot": "партия",
+   "ml": "қума м"
+  },
+  "lines": {
+   "deposit": "{number} ұсынысы бойынша {pct} % аванс",
+   "deposit_vat": " — ҚҚС {rate} %",
+   "deposits_section": "Шот-фактураға шығарылған аванстар",
+   "deposit_deduction": "{date} күнгі № {number} авансты шегеру"
   }
  },
  "ky": {
@@ -959,6 +1127,20 @@
    "refused_body": "{number} номердүү сунуш ({client}) {date} күнү онлайн четке кагылды.\nКөрсөтүлгөн себеп: {comment}",
    "confirm_subject": "{number} номердүү сунуш боюнча макулдугуңуз — {company}",
    "confirm_body": "Саламатсызбы, {name},\n\n{number} номердүү сунуш ({total}, КНС менен) боюнча макулдугуңузду алдык. Кол коюлган сунуш жана кол тамга сертификаты тиркемеде.\n\nИшенимиңиз үчүн рахмат.\n{company}"
+  },
+  "units": {
+   "u": "даана",
+   "h": "саат",
+   "j": "күн",
+   "forfait": "жалпы",
+   "lot": "партия",
+   "ml": "узун. м"
+  },
+  "lines": {
+   "deposit": "{number} сунушу боюнча {pct} % аванс",
+   "deposit_vat": " — КНС {rate} %",
+   "deposits_section": "Эсеп-фактурага чыгарылган аванстар",
+   "deposit_deduction": "{date} күнкү № {number} авансты кемитүү"
   }
  },
  "pt": {
@@ -1033,6 +1215,20 @@
    "refused_body": "O orçamento {number} ({client}) foi recusado online em {date}.\nMotivo indicado: {comment}",
    "confirm_subject": "A sua aceitação do orçamento {number} — {company}",
    "confirm_body": "Bom dia, {name},\n\nRecebemos a sua aceitação do orçamento {number} ({total} com IVA). Segue em anexo o orçamento assinado e o respetivo certificado de assinatura.\n\nObrigado pela sua confiança.\n{company}"
+  },
+  "units": {
+   "u": "un",
+   "h": "h",
+   "j": "dia",
+   "forfait": "global",
+   "lot": "lote",
+   "ml": "m lin."
+  },
+  "lines": {
+   "deposit": "Adiantamento de {pct} % sobre o orçamento {number}",
+   "deposit_vat": " — IVA {rate} %",
+   "deposits_section": "Adiantamentos já faturados",
+   "deposit_deduction": "Dedução do adiantamento n.º {number} de {date}"
   }
  },
  "sah": {
@@ -1107,6 +1303,20 @@
    "refused_body": "{number} нүөмэрдээх этии ({client}) {date} онлайн аккаастанна.\nЫйыллыбыт төрүөтэ: {comment}",
    "confirm_subject": "{number} нүөмэрдээх этиигэ сөбүлэһиигит — {company}",
    "confirm_body": "Үтүө күнүнэн, {name},\n\n{number} нүөмэрдээх этиигэ ({total}, НДС-тээх) сөбүлэһиигитин ыллыбыт. Илии баттаммыт этии уонна илии баттааһын сертификата сыһыарыыга бааллар.\n\nЭрэлгит иһин махтанабыт.\n{company}"
+  },
+  "units": {
+   "u": "шт",
+   "h": "чаас",
+   "j": "күн",
+   "forfait": "барыта",
+   "lot": "партия",
+   "ml": "уһун. м"
+  },
+  "lines": {
+   "deposit": "{number} этиигэ {pct} % аванс",
+   "deposit_vat": " — НДС {rate} %",
+   "deposits_section": "Счет-фактураҕа таһаарыллыбыт аванстар",
+   "deposit_deduction": "{date} күннээх № {number} аванһы көҕүрэтии"
   }
  },
  "tk": {
@@ -1181,6 +1391,20 @@
    "refused_body": "{number} belgili teklip ({client}) {date} senesinde onlaýn ret edildi.\nGörkezilen sebäp: {comment}",
    "confirm_subject": "{number} belgili teklip üçin razylygyňyz — {company}",
    "confirm_body": "Salam, {name},\n\n{number} belgili teklip ({total}, GBS bilen) üçin razylygyňyzy aldyk. Gol çekilen teklip we gol şahadatnamasy goşundyda.\n\nYnamyňyz üçin sag boluň.\n{company}"
+  },
+  "units": {
+   "u": "sany",
+   "h": "sag",
+   "j": "gün",
+   "forfait": "umumy",
+   "lot": "partiýa",
+   "ml": "uzyn m"
+  },
+  "lines": {
+   "deposit": "{number} teklibi boýunça {pct} % awans",
+   "deposit_vat": " — GBS {rate} %",
+   "deposits_section": "Eýýäm faktura çykarylan awanslar",
+   "deposit_deduction": "{date} senesindäki {number} belgili awansy aýyrmak"
   }
  },
  "tr": {
@@ -1255,6 +1479,20 @@
    "refused_body": "{number} numaralı teklif ({client}) {date} tarihinde çevrim içi reddedildi.\nBelirtilen gerekçe: {comment}",
    "confirm_subject": "{number} numaralı teklif için onayınız — {company}",
    "confirm_body": "Merhaba {name},\n\n{number} numaralı teklif ({total}, KDV dahil) için onayınızı aldık. İmzalı teklif ve imza sertifikası ektedir.\n\nGüveniniz için teşekkür ederiz.\n{company}"
+  },
+  "units": {
+   "u": "adet",
+   "h": "sa",
+   "j": "gün",
+   "forfait": "götürü",
+   "lot": "parti",
+   "ml": "mtül"
+  },
+  "lines": {
+   "deposit": "{number} teklifi için %{pct} avans",
+   "deposit_vat": " — KDV %{rate}",
+   "deposits_section": "Faturalanmış avanslar",
+   "deposit_deduction": "{date} tarihli {number} numaralı avansın düşülmesi"
   }
  },
  "tt": {
@@ -1329,6 +1567,20 @@
    "refused_body": "{number} номерлы тәкъдим ({client}) {date} көнне онлайн кире кагылды.\nКүрсәтелгән сәбәп: {comment}",
    "confirm_subject": "{number} номерлы тәкъдим буенча ризалыгыгыз — {company}",
    "confirm_body": "Исәнмесез, {name},\n\n{number} номерлы тәкъдим ({total}, НДС белән) буенча ризалыгыгызны алдык. Имза куелган тәкъдим һәм имза сертификаты кушымтада.\n\nЫшанычыгыз өчен рәхмәт.\n{company}"
+  },
+  "units": {
+   "u": "дана",
+   "h": "сәг",
+   "j": "көн",
+   "forfait": "гомуми",
+   "lot": "партия",
+   "ml": "озын. м"
+  },
+  "lines": {
+   "deposit": "{number} тәкъдиме буенча {pct} % аванс",
+   "deposit_vat": " — НДС {rate} %",
+   "deposits_section": "Хисап-фактурага чыгарылган аванслар",
+   "deposit_deduction": "{date} көнге № {number} авансны алу"
   }
  },
  "ug": {
@@ -1403,6 +1655,20 @@
    "refused_body": "{number} نومۇرلۇق باھا تەكلىپى ({client}) {date} دا تور ئارقىلىق رەت قىلىندى.\nكۆرسىتىلگەن سەۋەب: {comment}",
    "confirm_subject": "{number} نومۇرلۇق باھا تەكلىپىگە قوشۇلغىنىڭىز — {company}",
    "confirm_body": "ياخشىمۇسىز {name}،\n\n{number} نومۇرلۇق باھا تەكلىپىگە ({total}، باج بىلەن) قوشۇلغانلىقىڭىزنى تاپشۇرۇۋالدۇق. ئىمزا قويۇلغان باھا تەكلىپى ۋە ئىمزا گۇۋاھنامىسى قوشۇمچە ھۆججەتتە.\n\nئىشەنچىڭىز ئۈچۈن رەھمەت.\n{company}"
+  },
+  "units": {
+   "u": "دانە",
+   "h": "سائەت",
+   "j": "كۈن",
+   "forfait": "ئومۇمىي",
+   "lot": "تۈركۈم",
+   "ml": "ئۇزۇنلۇق م"
+  },
+  "lines": {
+   "deposit": "{number} باھا تەكلىپى بويىچە {pct} % ئالدىن پۇل",
+   "deposit_vat": " — باج {rate} %",
+   "deposits_section": "تالونغا كىرگۈزۈلگەن ئالدىن پۇللار",
+   "deposit_deduction": "{date} چېسلالىق № {number} ئالدىن پۇلنى چىقىرىۋېتىش"
   }
  },
  "uz": {
@@ -1477,6 +1743,20 @@
    "refused_body": "{number} raqamli taklif ({client}) {date} sanasida onlayn rad etildi.\nKoʻrsatilgan sabab: {comment}",
    "confirm_subject": "{number} raqamli taklif boʻyicha roziligingiz — {company}",
    "confirm_body": "Assalomu alaykum, {name},\n\n{number} raqamli taklif ({total}, QQS bilan) boʻyicha roziligingizni oldik. Imzolangan taklif va imzo sertifikati ilovada.\n\nIshonchingiz uchun rahmat.\n{company}"
+  },
+  "units": {
+   "u": "dona",
+   "h": "soat",
+   "j": "kun",
+   "forfait": "umumiy",
+   "lot": "partiya",
+   "ml": "chiziqli m"
+  },
+  "lines": {
+   "deposit": "{number} taklifi boʻyicha {pct} % avans",
+   "deposit_vat": " — QQS {rate} %",
+   "deposits_section": "Hisob-fakturaga chiqarilgan avanslar",
+   "deposit_deduction": "{date} sanadagi {number} raqamli avansni ayirish"
   }
  }
 }

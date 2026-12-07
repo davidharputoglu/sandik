@@ -1,0 +1,14 @@
+{
+  "name": "Namuna modul",
+  "description": "Modul yozish uchun boshlangʻich nuqta: sahifa, API, maʼlumotlar, maxsus maydon, hodisa, PDF izohi va fon vazifasi.",
+  "ui": {
+    "title": "Namuna modul",
+    "add": "Qoʻshish",
+    "edition": "Nashr: {name}",
+    "err_refused": "Namuna modul bu hisob-faktura mavzusini qabul qilmaydi."
+  },
+  "server": {
+    "menu": "Namuna modul",
+    "field_note": "Namuna modul yozuvi"
+  }
+}

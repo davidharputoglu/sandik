@@ -1,0 +1,40 @@
+{
+  "name": "Vaxt uçotu",
+  "description": "Hər müştəriyə sərf olunan vaxtı qeyd edin və bir kliklə fakturalayın: xidmət göstərənlər, məsləhətçilər, frilanserlər, ustalar.",
+  "ui": {
+    "title": "Vaxt uçotu",
+    "subtitle": "Saatlarınızı müştəri üzrə qeyd edin, sonra bir kliklə fakturalayın.",
+    "to_bill": "Fakturalanacaq saatlar",
+    "to_bill_amount": "Fakturalanacaq məbləğ (ƏDV-siz)",
+    "this_month": "Bu ayın saatları",
+    "new_entry": "Yeni qeyd",
+    "date": "Tarix",
+    "client": "Müştəri",
+    "project": "Layihə (istəyə bağlı)",
+    "description": "Görülən iş",
+    "hours": "Saat",
+    "rate": "Saatlıq tarif (ƏDV-siz)",
+    "vat": "ƏDV %",
+    "add": "Əlavə et",
+    "all_clients": "Bütün müştərilər",
+    "only_unbilled": "Yalnız fakturalanmamışlar",
+    "group": "Layihə üzrə qruplaşdır",
+    "bill": "Seçilənləri fakturala",
+    "amount": "Məbləğ (ƏDV-siz)",
+    "status": "Status",
+    "billed": "Fakturalandı {n}",
+    "unbilled": "Fakturalanacaq",
+    "empty": "Qeyd yoxdur.",
+    "select": "Fakturalanacaq qeydləri işarələyin (bir müştəri).",
+    "created": "Qaralama faktura yaradıldı",
+    "added": "Vaxt əlavə edildi",
+    "confirm_delete": "Bu qeyd silinsin?",
+    "err_already_invoiced": "Bu vaxt artıq fakturalanıb.",
+    "err_some_invoiced": "Bəzi qeydlər artıq fakturalanıb.",
+    "err_one_client": "Yalnız bir müştərinin vaxtlarını seçin."
+  },
+  "server": {
+    "menu": "Vaxt uçotu",
+    "invoice_title": "{start} – {end} tarixli xidmətlər"
+  }
+}

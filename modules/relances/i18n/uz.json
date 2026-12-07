@@ -1,0 +1,68 @@
+{
+  "name": "Toʻlov eslatmalari",
+  "description": "Muddati oʻtgan hisob-fakturalar, uch bosqichli elektron eslatmalar (eslatma, qayta eslatma, rasmiy talab), avtomatik yoki qoʻlda, tarixi bilan.",
+  "ui": {
+    "title": "Toʻlov eslatmalari",
+    "subtitle": "Muddati oʻtgan hisob-fakturalar: mijozlaringizga elektron pochta orqali qoʻlda yoki avtomatik eslatma yuboring.",
+    "count": "Muddati oʻtgan hisob-fakturalar",
+    "total": "Toʻlanadigan summa (QQS bilan)",
+    "oldest": "Eng uzoq kechikish",
+    "t_list": "Muddati oʻtgan hisob-fakturalar",
+    "t_config": "Sozlamalar",
+    "invoice": "Hisob-faktura",
+    "client": "Mijoz",
+    "due": "Toʻlov muddati",
+    "late": "Kechikish",
+    "amount": "Summa (QQS bilan)",
+    "last": "Oxirgi eslatma",
+    "remind": "Eslatish",
+    "days": "{n} kun",
+    "none": "—",
+    "level_n": "{n}-bosqich",
+    "empty": "Muddati oʻtgan hisob-faktura yoʻq. 🎉",
+    "level": "Bosqich",
+    "l1": "1 — Xushmuomala eslatma",
+    "l2": "2 — Qayta eslatma",
+    "l3": "3 — Rasmiy toʻlov talabi",
+    "to": "Qabul qiluvchi",
+    "subject": "Mavzu",
+    "body": "Xabar",
+    "attach": "Hisob-fakturani ilova qilish (PDF)",
+    "send": "Eslatmani yuborish",
+    "cancel": "Bekor qilish",
+    "sent": "Eslatma yuborildi",
+    "history": "Tarix",
+    "auto": "Eslatmalarni quyidagi muddatlardan keyin (toʻlov muddatidan soʻng) avtomatik yuborish",
+    "delay1": "Eslatma (kundan keyin)",
+    "delay2": "Qayta eslatma (kundan keyin)",
+    "delay3": "Rasmiy talab (kundan keyin)",
+    "language": "Avtomatik eslatmalar tili",
+    "tpl": "Andoza — {n}-bosqich",
+    "save": "Saqlash",
+    "saved": "Saqlandi",
+    "placeholders": "Oʻzgaruvchilar: {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (yuridik shaxs mijozlarga 40 EUR tovon).",
+    "auto_badge": "avto",
+    "error": "xato",
+    "lang_name": "Oʻzbekcha",
+    "err_email_not_configured": "Avval xat yuborishni sozlang (Sozlamalar → Elektron pochta).",
+    "err_send_failed": "Yuborib boʻlmadi: {error}"
+  },
+  "server": {
+    "menu": "Eslatmalar",
+    "templates": {
+      "1": {
+        "subject": "Eslatma: {numero} hisob-fakturasining toʻlov muddati keldi",
+        "body": "Assalomu alaykum,\n\nAgar adashmasak, {date} sanali, {montant} (QQS bilan) summadagi, toʻlov muddati {echeance} boʻlgan {numero} raqamli hisob-faktura hali toʻlanmagan.\n\nAgar bu esdan chiqqan boʻlsa, toʻlovni imkon qadar tezroq amalga oshirishingizni soʻraymiz. Toʻlovingiz yoʻlda boʻlsa, bu xabarni eʼtiborsiz qoldiring.\n\nHurmat bilan,\n{entreprise}"
+      },
+      "2": {
+        "subject": "Qayta eslatma: {numero} hisob-fakturasi toʻlanmagan",
+        "body": "Assalomu alaykum,\n\nBirinchi eslatmamizga qaramay, {echeance} dan beri muddati oʻtgan ({jours} kun kechikish), {montant} (QQS bilan) summadagi {numero} raqamli hisob-faktura hali toʻlanmagan.\n\nUni sakkiz kun ichida toʻlashingizni soʻraymiz.\n\nHurmat bilan,\n{entreprise}"
+      },
+      "3": {
+        "subject": "Rasmiy toʻlov talabi — {numero} hisob-fakturasi",
+        "body": "Hurmatli xonim, hurmatli janob,\n\nEslatmalarimizga qaramay, {date} sanali, {montant} (QQS bilan) summadagi, toʻlov muddati {echeance} boʻlgan {numero} raqamli hisob-faktura bugungi kungacha toʻlanmagan ({jours} kun kechikish).\n\nUshbu xat bilan sizdan bu summani oʻn besh kun ichida toʻlashingizni rasman talab qilamiz. Sotish shartlarimizga koʻra kechiktirish penyasi toʻlanishi lozim{indemnite}.\n\nShu muddatda toʻlov boʻlmasa, qarzni undirish jarayonini boshlaymiz.\n\n{entreprise}"
+      }
+    },
+    "indemnity": ", shuningdek undirish xarajatlari uchun 40 EUR qatʼiy tovon (Fransiya Savdo kodeksi, L441-10-modda)"
+  }
+}

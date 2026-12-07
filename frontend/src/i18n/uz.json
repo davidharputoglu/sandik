@@ -948,5 +948,19 @@
     "subdomain": "korxonam",
     "email": "mijoz@namuna.uz",
     "smtp": "smtp.namuna.uz"
+  },
+  "units": {
+    "u": "dona",
+    "h": "soat",
+    "j": "kun",
+    "forfait": "umumiy",
+    "lot": "partiya",
+    "ml": "chiziqli m"
+  },
+  "lines": {
+    "deposit": "{number} taklifi boʻyicha {pct} % avans",
+    "deposit_vat": " — QQS {rate} %",
+    "deposits_section": "Hisob-fakturaga chiqarilgan avanslar",
+    "deposit_deduction": "{date} sanadagi {number} raqamli avansni ayirish"
   }
 }

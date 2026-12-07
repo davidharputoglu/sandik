@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte'
   import { api } from '../lib/api.js'
-  import { t, i18n, errorText, errorDetails } from '../lib/i18n.svelte.js'
+  import { t, i18n, errorText, errorDetails, unitLabel, unitCode } from '../lib/i18n.svelte.js'
   import { money, percent, date, today, toNumber } from '../lib/format.js'
   import { go, route } from '../lib/router.svelte.js'
   import { app, vatRates, units, vatExempt } from '../lib/session.svelte.js'
@@ -166,7 +166,7 @@
   async function run(action, params = {}) {
     error = null
     try {
-      const res = await api.post(`/api/documents/${doc.id}/actions/${action}`, params)
+      const res = await api.post(`/api/documents/${doc.id}/actions/${action}`, { ...params, lang: i18n.lang })
       issuing = false; depositing = false
       if (res.id !== doc.id) { toast(t(`doc.done.${action}`)); go(`/documents/${res.id}`) }
       else { doc = res; toast(t(`doc.done.${action}`)) }
@@ -302,7 +302,7 @@
                       {/if}
                     </td>
                     <td><input class="input num" inputmode="decimal" bind:value={line.quantity} oninput={touch} readonly={ro} /></td>
-                    <td><input class="input" list="units-list" bind:value={line.unit} oninput={touch} readonly={ro} /></td>
+                    <td><input class="input" list="units-list" value={unitLabel(line.unit)} oninput={touch} onchange={(e) => (line.unit = unitCode(e.currentTarget.value))} readonly={ro} /></td>
                     <td><input class="input num" inputmode="decimal" bind:value={line.unit_price} oninput={touch} readonly={ro} /></td>
                     <td><input class="input num" inputmode="decimal" bind:value={line.discount_percent} oninput={touch} readonly={ro} /></td>
                     <td><select class="input num" bind:value={line.vat_rate} onchange={touch} disabled={ro || vatExempt()}>
@@ -326,7 +326,7 @@
               {/each}
             </tbody>
           </table>
-          <datalist id="units-list">{#each units() as u}<option value={u}></option>{/each}</datalist>
+          <datalist id="units-list">{#each units() as u}<option value={unitLabel(u)}></option>{/each}</datalist>
         </div>
         {#if !ro}
           <div class="add row wrap">
@@ -375,7 +375,7 @@
       {#each filtered as a (a.id)}
         <button class="pick-row" onclick={() => addArticle(a)}>
           <span class="grow"><strong>{a.label}</strong> <span class="muted small">{a.reference}</span></span>
-          <span class="num">{money(a.unit_price)} / {a.unit}</span>
+          <span class="num">{money(a.unit_price)} / {unitLabel(a.unit)}</span>
         </button>
       {:else}
         <div class="empty">{t('articles.empty_title')} — <a href="#/articles">{t('articles.new')}</a></div>
@@ -448,7 +448,7 @@
   .lines th:first-child, .lines td:first-child { padding-inline-start: var(--pad); }
   .lines td { padding: 6px; vertical-align: top; border-bottom: 1px solid var(--border); }
   .lines th.num { text-align: end; }
-  .w-qty { width: 88px; } .w-unit { width: 92px; } .w-price { width: 120px; } .w-disc { width: 76px; }
+  .w-qty { width: 88px; } .w-unit { width: 104px; } .w-price { width: 120px; } .w-disc { width: 76px; }
   .w-vat { width: 116px; } .w-total { width: 120px; } .w-tools { width: 92px; }
   .lines .input { height: 34px; }
   .lines .strong { font-weight: 550; }

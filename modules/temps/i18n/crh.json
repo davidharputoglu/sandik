@@ -1,0 +1,40 @@
+{
+  "name": "Vaqıt esabı",
+  "description": "Er müşterige sarf etilgen vaqıtnı qayd etiñiz ve bir basuvda faturağa çıqarıñız: hızmetçiler, meslehatçılar, serbest çalışıcılar, ustalar.",
+  "ui": {
+    "title": "Vaqıt esabı",
+    "subtitle": "Saatlarıñıznı müşteri boyunca qayd etiñiz ve bir basuvda faturağa çıqarıñız.",
+    "to_bill": "Faturağa çıqarılacaq saatlar",
+    "to_bill_amount": "Faturağa çıqarılacaq meblâğ (QDV-siz)",
+    "this_month": "Bu aydaki saatlar",
+    "new_entry": "Yañı qayd",
+    "date": "Tarih",
+    "client": "Müşteri",
+    "project": "Proyekt (mecburiy degil)",
+    "description": "Yapılğan iş",
+    "hours": "Saat",
+    "rate": "Saatlıq fiat (QDV-siz)",
+    "vat": "QDV %",
+    "add": "Qoş",
+    "all_clients": "Bütün müşteriler",
+    "only_unbilled": "Tek çıqarılmağanlar",
+    "group": "Proyekt boyunca grupla",
+    "bill": "Saylanğanlarnı faturağa çıqar",
+    "amount": "Meblâğ (QDV-siz)",
+    "status": "Alı",
+    "billed": "Çıqarıldı {n}",
+    "unbilled": "Çıqarılmalı",
+    "empty": "Qayd yoq.",
+    "select": "Faturağa çıqarılacaq qaydlarnı işaretleñiz (bir müşteri).",
+    "created": "Qaralama fatura yaratıldı",
+    "added": "Vaqıt qoşuldı",
+    "confirm_delete": "Bu qayd silinsinmi?",
+    "err_already_invoiced": "Bu vaqıt endi faturağa çıqarıldı.",
+    "err_some_invoiced": "Bazı qaydlar endi faturağa çıqarıldı.",
+    "err_one_client": "Tek bir müşteriniñ vaqıtını saylañız."
+  },
+  "server": {
+    "menu": "Vaqıt esabı",
+    "invoice_title": "{start} – {end} arasındaki hızmetler"
+  }
+}

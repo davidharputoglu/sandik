@@ -3,7 +3,7 @@
   import { onMount } from 'svelte'
   import Logo from '../components/Logo.svelte'
   import { api } from '../lib/api.js'
-  import { themeName, t, has, errorText, errorDetails, label, local } from '../lib/i18n.svelte.js'
+  import { themeName, t, has, errorText, errorDetails, label, local, unitLabel, unitCode } from '../lib/i18n.svelte.js'
   import { app, loadSettings } from '../lib/session.svelte.js'
   import { themes, selectTheme, setCustomThemes, complete, applyTheme } from '../lib/theme.svelte.js'
   import { toast } from '../lib/toast.svelte.js'
@@ -239,7 +239,7 @@
         <section class="card card-body stack">
           {@render formGrid('documents', FORMS.documents)}
           <label class="field"><span>{t('settings.documents.units')}</span>
-            <input class="input" value={form.units.list.join(', ')} onchange={(e) => (form.units.list = e.currentTarget.value.split(',').map((s) => s.trim()).filter(Boolean))} /></label>
+            <input class="input" value={form.units.list.map(unitLabel).join(', ')} onchange={(e) => (form.units.list = e.currentTarget.value.split(',').map((s) => unitCode(s.trim())).filter(Boolean))} /></label>
           <div class="row"><span class="grow"></span><button class="btn primary" disabled={busy} onclick={() => save(['documents', 'units'])}>{t('common.save')}</button></div>
         </section>
 

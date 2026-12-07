@@ -948,5 +948,19 @@
     "subdomain": "kompaniyam",
     "email": "client@example.kz",
     "smtp": "smtp.example.kz"
+  },
+  "units": {
+    "u": "дана",
+    "h": "сағ",
+    "j": "күн",
+    "forfait": "жалпы",
+    "lot": "партия",
+    "ml": "қума м"
+  },
+  "lines": {
+    "deposit": "{number} ұсынысы бойынша {pct} % аванс",
+    "deposit_vat": " — ҚҚС {rate} %",
+    "deposits_section": "Шот-фактураға шығарылған аванстар",
+    "deposit_deduction": "{date} күнгі № {number} авансты шегеру"
   }
 }

@@ -948,5 +948,19 @@
     "subdomain": "terilte",
     "email": "client@example.ru",
     "smtp": "smtp.example.ru"
+  },
+  "units": {
+    "u": "шт",
+    "h": "чаас",
+    "j": "күн",
+    "forfait": "барыта",
+    "lot": "партия",
+    "ml": "уһун. м"
+  },
+  "lines": {
+    "deposit": "{number} этиигэ {pct} % аванс",
+    "deposit_vat": " — НДС {rate} %",
+    "deposits_section": "Счет-фактураҕа таһаарыллыбыт аванстар",
+    "deposit_deduction": "{date} күннээх № {number} аванһы көҕүрэтии"
   }
 }

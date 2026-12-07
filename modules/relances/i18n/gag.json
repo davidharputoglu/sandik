@@ -1,0 +1,68 @@
+{
+  "name": "Ödemäk hatırlatmaları",
+  "description": "Vadesi geçmiş fakturalar, üç basamaklı e-poçta hatırlatmaları (hatırlatma, ikinci hatırlatma, resmi istek), avtomat osa elyan, istoriyaylan.",
+  "ui": {
+    "title": "Ödemäk hatırlatmaları",
+    "subtitle": "Vadesi geçmiş fakturalar: müşterilerä e-poçtaylan elyan osa avtomat hatırladın.",
+    "count": "Vadesi geçmiş fakturalar",
+    "total": "Ödenecek suma (TVA bilä)",
+    "oldest": "En uzun geçikmäk",
+    "t_list": "Vadesi geçmiş fakturalar",
+    "t_config": "Ayarlar",
+    "invoice": "Faktura",
+    "client": "Müşteri",
+    "due": "Ödemäk vadesi",
+    "late": "Geçikmäk",
+    "amount": "Suma (TVA bilä)",
+    "last": "Sonuncu hatırlatma",
+    "remind": "Hatırlat",
+    "days": "{n} g.",
+    "none": "—",
+    "level_n": "{n}. basamak",
+    "empty": "Vadesi geçmiş faktura yok. 🎉",
+    "level": "Basamak",
+    "l1": "1 — Kibar hatırlatma",
+    "l2": "2 — İkinci hatırlatma",
+    "l3": "3 — Resmi ödemäk isteyi",
+    "to": "Alıcı",
+    "subject": "Konu",
+    "body": "Haber",
+    "attach": "Fakturayı ekle (PDF)",
+    "send": "Hatırlatmayı yolla",
+    "cancel": "Vazgeç",
+    "sent": "Hatırlatma yollandı",
+    "history": "İstoriya",
+    "auto": "Hatırlatmaları aşaadakı vadelerdän sora (ödemäk vadesindän sora) avtomat yolla",
+    "delay1": "Hatırlatma (gündän sora)",
+    "delay2": "İkinci hatırlatma (gündän sora)",
+    "delay3": "Resmi istek (gündän sora)",
+    "language": "Avtomat hatırlatmaların dili",
+    "tpl": "Şablon — {n}. basamak",
+    "save": "Sakla",
+    "saved": "Saklandı",
+    "placeholders": "Diişkennär: {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (firma müşterilerä 40 EUR kompensaţiya).",
+    "auto_badge": "avto",
+    "error": "yannışlık",
+    "lang_name": "Gagauzça",
+    "err_email_not_configured": "İlkin mektup yollamasını ayarlayın (Ayarlar → E-poçta).",
+    "err_send_failed": "Yollanamadı: {error}"
+  },
+  "server": {
+    "menu": "Hatırlatmalar",
+    "templates": {
+      "1": {
+        "subject": "Hatırlatma: {numero} fakturasının ödemäk vadesi geldi",
+        "body": "Selemet,\n\nYannılmarsak, {date} tarihli, {montant} (TVA bilä) sumasındakı, ödemäk vadesi {echeance} olan {numero} numaralı faktura taa ödenmedi.\n\nEer bu unudulduysa, ödemeyi nekadar tez yapmanızı rica ederiz. Ödemeniz yoldaysa, bu habarı sayın etmeyin.\n\nSaygılan,\n{entreprise}"
+      },
+      "2": {
+        "subject": "İkinci hatırlatma: {numero} faktura ödenmedi",
+        "body": "Selemet,\n\nBirinci hatırlatmamıza bakmayarak, {echeance} tarihindän beeri vadesi geçmiş ({jours} gün geçikmäk), {montant} (TVA bilä) sumasındakı {numero} numaralı faktura taa ödenmedi.\n\nOnu sekiz gün içindä ödemenizi rica ederiz.\n\nSaygılan,\n{entreprise}"
+      },
+      "3": {
+        "subject": "Resmi ödemäk isteyi — {numero} faktura",
+        "body": "Saygılı kadın, saygılı efendi,\n\nHatırlatmalarımıza bakmayarak, {date} tarihli, {montant} (TVA bilä) sumasındakı, ödemäk vadesi {echeance} olan {numero} numaralı faktura bugünädän ödenmedi ({jours} gün geçikmäk).\n\nBu mektuplan sizdän bu sumayı on beş gün içindä ödemenizi resmi isteeriz. Satış koşullarımıza görä geçikmäk cezası ödenmeli{indemnite}.\n\nBu vadedä ödemäk olmazsa, borcu toplamak proţedurasını başlayacez.\n\n{entreprise}"
+      }
+    },
+    "indemnity": ", hem dä toplamak masrafları için 40 EUR sabit kompensaţiya (Franţiyanın Alış-veriş kodeksi, L441-10 madde)"
+  }
+}

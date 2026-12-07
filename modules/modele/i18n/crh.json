@@ -1,0 +1,14 @@
+{
+  "name": "Nümüne modul",
+  "description": "Modul yazmaq içün başlanğıç noqtası: saife, API, malümat, mahsus saa, vaqia, PDF qaydı ve fon vazifesi.",
+  "ui": {
+    "title": "Nümüne modul",
+    "add": "Qoş",
+    "edition": "Neşir: {name}",
+    "err_refused": "Nümüne modul bu faturanıñ mevzusını qabul etmey."
+  },
+  "server": {
+    "menu": "Nümüne modul",
+    "field_note": "Nümüne modul qaydı"
+  }
+}

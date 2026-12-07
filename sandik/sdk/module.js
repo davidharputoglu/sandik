@@ -117,6 +117,15 @@
       return new Intl.DateTimeFormat(locale()).format(d)
     },
     today () { return new Date().toISOString().slice(0, 10) },
+    /** Unité dans la langue de l'utilisateur (« forfait » → « lump sum »…) ; unitCode fait l'inverse. */
+    unit (code) {
+      const a = app()
+      return a && a.unitLabel ? a.unitLabel(code) : String(code ?? '')
+    },
+    unitCode (text) {
+      const a = app()
+      return a && a.unitCode ? a.unitCode(text) : String(text ?? '').trim()
+    },
     // messages et navigation dans l'application
     toast (message, kind = 'success') {
       const a = app()

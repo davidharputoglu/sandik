@@ -948,5 +948,19 @@
     "subdomain": "karxanam",
     "email": "klient@misal.uz",
     "smtp": "smtp.misal.uz"
+  },
+  "units": {
+    "u": "dana",
+    "h": "saat",
+    "j": "kún",
+    "forfait": "ulıwma",
+    "lot": "partiya",
+    "ml": "uzın. m"
+  },
+  "lines": {
+    "deposit": "{number} usınısı boyınsha {pct} % avans",
+    "deposit_vat": " — QQS {rate} %",
+    "deposits_section": "Esap-fakturaǵa shıǵarılǵan avanslar",
+    "deposit_deduction": "{date} sánedegi № {number} avanstı alıp taslaw"
   }
 }

@@ -135,6 +135,33 @@ def test_document_labels_in_sync():
     assert saved == mod.build(), "Relancer : python scripts/sync_i18n.py"
 
 
+def test_interface_languages_complete():
+    """Les 20 langues de l'interface ont toutes les clés du français, avec les mêmes variables {x}."""
+    import re
+
+    front = Path(__file__).resolve().parent.parent / "frontend" / "src" / "i18n"
+    if not front.is_dir():
+        return
+
+    def flat(d, prefix=""):
+        for k, v in d.items():
+            if isinstance(v, dict):
+                yield from flat(v, f"{prefix}{k}.")
+            else:
+                yield f"{prefix}{k}", v
+
+    ref = dict(flat(json.loads((front / "fr.json").read_text(encoding="utf-8"))))
+    files = sorted(front.glob("*.json"))
+    assert len(files) == 20
+    var = re.compile(r"\{(\w+)\}")
+    for f in files:
+        cur = dict(flat(json.loads(f.read_text(encoding="utf-8"))))
+        assert set(cur) == set(ref), f"{f.stem} : clés différentes {sorted(set(ref) ^ set(cur))[:5]}"
+        for key, value in ref.items():
+            if isinstance(value, str):
+                assert sorted(var.findall(value)) == sorted(var.findall(cur[key])), f"{f.stem} : variables de {key}"
+
+
 def test_right_to_left_pdf(client):
     """Arabe et ouïghour : police à lettres arabes intégrée, mise en page en miroir, Factur-X valide."""
     from sandik.services.pdf import RtlParagraph, make_table, visual

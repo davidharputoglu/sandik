@@ -948,5 +948,19 @@
     "subdomain": "sharikati",
     "email": "client@example.com",
     "smtp": "smtp.example.com"
+  },
+  "units": {
+    "u": "وحدة",
+    "h": "ساعة",
+    "j": "يوم",
+    "forfait": "مقطوع",
+    "lot": "دفعة",
+    "ml": "م.ط"
+  },
+  "lines": {
+    "deposit": "دفعة مقدمة بنسبة {pct} % من عرض السعر {number}",
+    "deposit_vat": " — الضريبة {rate} %",
+    "deposits_section": "الدفعات المقدمة المفوترة سابقًا",
+    "deposit_deduction": "خصم الدفعة المقدمة رقم {number} بتاريخ {date}"
   }
 }

@@ -1,0 +1,42 @@
+{
+  "name": "Sklad",
+  "description": "Mal kalıntıları, giriş hem çıkış, sayım, sınır haberleri; faktura çıkarılınca avtomat çıkış.",
+  "ui": {
+    "title": "Sklad",
+    "subtitle": "Skladtakı sayı, giriş, çıkış hem sayım. Çıkarılmış fakturalar satılmış sayıyı azaldêr; geeri verim fakturaları geeri koyêr.",
+    "tracked": "Bakılan mallar",
+    "value": "Sklad paası (satış fiatı, TVA-sız)",
+    "alerts": "Sınırdan aşaa",
+    "t_articles": "Mallar",
+    "t_moves": "Hareketlär",
+    "search": "Ara…",
+    "only_tracked": "Salt bakılan mallar",
+    "article": "Mal",
+    "location": "Eri",
+    "quantity": "Sayı",
+    "min": "Haber sınırı",
+    "manage": "Yönet",
+    "start": "Skladta bak",
+    "date": "Tarih",
+    "delta": "Hareket",
+    "after": "Sonraki kalıntı",
+    "reason": "Sebep",
+    "operation": "İşlem",
+    "in": "Giriş (getirmäk, satın almak)",
+    "out": "Çıkış (kırık, iç kullanmak)",
+    "count": "Sayım (sayılmış sayı)",
+    "save": "Sakla",
+    "cancel": "Vazgeç",
+    "saved": "Sklad enilendi",
+    "empty": "Mal yok. Mallarınızı Katalogda yaradın.",
+    "low": "doldurmaa lääzım",
+    "reason_in": "Giriş",
+    "reason_out": "Çıkış",
+    "reason_count": "Sayım",
+    "reason_invoice": "Faktura {number}",
+    "reason_credit_note": "Geeri verim fakturası {number}"
+  },
+  "server": {
+    "menu": "Sklad"
+  }
+}

@@ -186,6 +186,15 @@ class Labels:
                 return v
         return path
 
+    def unit(self, code: Any) -> str:
+        """Unité dans la langue du document (« forfait » → « lump sum »…) ; une unité libre reste telle quelle."""
+        code = str(code or "")
+        for d in self._chain:
+            units = d.get("units") or {}
+            if code in units:
+                return units[code]
+        return code
+
 
 # ---------------------------------------------------------------- formats (nombres, montants, dates)
 def _dec(value: Any) -> Decimal:
@@ -439,7 +448,7 @@ def render_pdf(doc: dict[str, Any], company: dict[str, Any], settings: dict[str,
     lines = doc.get("lines") or []
     has_disc = any(ln["kind"] == "item" and _dec(ln.get("discount_percent")) > 0 for ln in lines)
     cols = [t("print.description"), t("print.qty"), t("print.unit"), t("print.unit_price")]
-    widths = [None, 16 * mm, 16 * mm, 24 * mm]
+    widths = [None, 16 * mm, 18 * mm, 24 * mm]
     if has_disc:
         cols.append(t("print.discount"))
         widths.append(16 * mm)
@@ -464,7 +473,7 @@ def render_pdf(doc: dict[str, Any], company: dict[str, Any], settings: dict[str,
             desc = [P(escape(ln.get("label") or ""), bold)]
             if ln.get("description"):
                 desc.append(p(ln["description"], small))
-            row = [desc, P(f.qty(ln.get("quantity")), num), p(ln.get("unit"), base),
+            row = [desc, P(f.qty(ln.get("quantity")), num), p(t.unit(ln.get("unit")), base),
                    P(f.money(ln.get("unit_price")), num)]
             if has_disc:
                 d = _dec(ln.get("discount_percent"))

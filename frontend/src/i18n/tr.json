@@ -948,5 +948,19 @@
     "subdomain": "sirketim",
     "email": "musteri@ornek.com.tr",
     "smtp": "smtp.ornek.com.tr"
+  },
+  "units": {
+    "u": "adet",
+    "h": "sa",
+    "j": "gün",
+    "forfait": "götürü",
+    "lot": "parti",
+    "ml": "mtül"
+  },
+  "lines": {
+    "deposit": "{number} teklifi için %{pct} avans",
+    "deposit_vat": " — KDV %{rate}",
+    "deposits_section": "Faturalanmış avanslar",
+    "deposit_deduction": "{date} tarihli {number} numaralı avansın düşülmesi"
   }
 }

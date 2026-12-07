@@ -948,5 +948,19 @@
     "subdomain": "firmam",
     "email": "musteri@ornek.md",
     "smtp": "smtp.ornek.md"
+  },
+  "units": {
+    "u": "tanä",
+    "h": "saat",
+    "j": "gün",
+    "forfait": "bütün",
+    "lot": "parti",
+    "ml": "uzun. m"
+  },
+  "lines": {
+    "deposit": "{number} teklifinä görä {pct} % avans",
+    "deposit_vat": " — TVA {rate} %",
+    "deposits_section": "Fakturaya çıkarılmış avanslar",
+    "deposit_deduction": "{date} tarihli № {number} avansın çıkarılması"
   }
 }

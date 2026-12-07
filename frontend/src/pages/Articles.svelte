@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte'
   import { api } from '../lib/api.js'
-  import { t, errorText } from '../lib/i18n.svelte.js'
+  import { t, errorText, unitLabel, unitCode } from '../lib/i18n.svelte.js'
   import { money, percent } from '../lib/format.js'
   import { toast } from '../lib/toast.svelte.js'
   import { vatRates, units, vatExempt } from '../lib/session.svelte.js'
@@ -57,7 +57,7 @@
         <tbody>
           {#each items as a (a.id)}
             <tr class="click" onclick={() => open(a)}>
-              <td class="muted">{a.reference}</td><td><strong>{a.label}</strong></td><td>{a.unit}</td>
+              <td class="muted">{a.reference}</td><td><strong>{a.label}</strong></td><td>{unitLabel(a.unit)}</td>
               <td class="num">{money(a.unit_price)}</td><td class="num">{percent(a.vat_rate)}</td>
             </tr>
           {/each}
@@ -77,8 +77,8 @@
         <label class="field span-2"><span>{t('articles.label')} *</span><input class="input" bind:value={editing.label} required /></label>
         <label class="field span-3"><span>{t('articles.description')}</span><textarea class="input" bind:value={editing.description}></textarea></label>
         <label class="field"><span>{t('articles.unit')}</span>
-          <input class="input" list="units" bind:value={editing.unit} />
-          <datalist id="units">{#each units() as u}<option value={u}></option>{/each}</datalist></label>
+          <input class="input" list="units" value={unitLabel(editing.unit)} onchange={(e) => (editing.unit = unitCode(e.currentTarget.value))} />
+          <datalist id="units">{#each units() as u}<option value={unitLabel(u)}></option>{/each}</datalist></label>
         <label class="field"><span>{t('articles.unit_price')}</span><input class="input num" inputmode="decimal" bind:value={editing.unit_price} /></label>
         <label class="field"><span>{t('articles.vat_rate')}</span>
           <select class="input" bind:value={editing.vat_rate} disabled={vatExempt()}>

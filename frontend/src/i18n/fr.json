@@ -948,5 +948,19 @@
     "subdomain": "monentreprise",
     "email": "client@exemple.fr",
     "smtp": "smtp.exemple.fr"
+  },
+  "units": {
+    "u": "u",
+    "h": "h",
+    "j": "j",
+    "forfait": "forfait",
+    "lot": "lot",
+    "ml": "ml"
+  },
+  "lines": {
+    "deposit": "Acompte de {pct} % sur le devis {number}",
+    "deposit_vat": " — TVA {rate} %",
+    "deposits_section": "Acomptes déjà facturés",
+    "deposit_deduction": "Déduction de l'acompte n° {number} du {date}"
   }
 }

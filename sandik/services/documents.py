@@ -286,7 +286,14 @@ def deposits_of(db: Session, quote: Document, issued_only: bool = True) -> list[
     return [d for d in found if d.status in {"issued", "paid"}] if issued_only else found
 
 
-def create_deposit(db: Session, edition: Edition, quote: Document, percent: Any) -> Document:
+def _line_labels(lang: str | None):
+    """Libellés des lignes produites par l'application, dans la langue de l'utilisateur."""
+    from .pdf import Fmt, Labels
+
+    return Labels(lang or "fr"), Fmt(lang or "fr")
+
+
+def create_deposit(db: Session, edition: Edition, quote: Document, percent: Any, lang: str | None = None) -> Document:
     """Facture d'acompte : un pourcentage du devis, ventilé par taux de TVA."""
     try:
         pct = Decimal(str(percent))
@@ -297,9 +304,10 @@ def create_deposit(db: Session, edition: Edition, quote: Document, percent: Any)
     rates = [b for b in (quote.vat_breakdown or []) if Decimal(b["base"]) != 0]
     if not rates:
         raise BusinessError("doc.deposit_empty", "Le devis n'a aucun montant.")
-    label = f"Acompte de {format(pct.normalize(), 'f')} % sur le devis {quote.number}"
+    t, f = _line_labels(lang)
+    label = t("lines.deposit", pct=f.number(pct, 2, trim=True), number=quote.number)
     lines = [{
-        "kind": "item", "label": label + (f" — TVA {b['rate']} %" if len(rates) > 1 else ""),
+        "kind": "item", "label": label + (t("lines.deposit_vat", rate=f.number(b["rate"], 2, trim=True)) if len(rates) > 1 else ""),
         "quantity": Decimal("1"), "unit": "forfait",
         "unit_price": (Decimal(b["base"]) * pct / Decimal(100)).quantize(Decimal("0.01")),
         "vat_rate": Decimal(b["rate"]),
@@ -314,20 +322,21 @@ def create_deposit(db: Session, edition: Edition, quote: Document, percent: Any)
     return doc
 
 
-def create_final_invoice(db: Session, edition: Edition, quote: Document) -> Document:
+def create_final_invoice(db: Session, edition: Edition, quote: Document, lang: str | None = None) -> Document:
     """Facture de solde : lignes du devis, moins les acomptes déjà facturés (par taux de TVA)."""
     doc = copy_document(db, edition, quote, "invoice", link=True)
     deposits = deposits_of(db, quote)
     if deposits:
         lines = [{f: getattr(line, f) for f in LINE_FIELDS} for line in doc.lines]
-        lines.append({"kind": "section", "label": "Acomptes déjà facturés"})
+        t, f = _line_labels(lang)
+        lines.append({"kind": "section", "label": t("lines.deposits_section")})
         for dep in deposits:
-            when = dep.issue_date.strftime("%d/%m/%Y") if dep.issue_date else ""
+            when = f.date(dep.issue_date) if dep.issue_date else ""
             for line in dep.lines:
                 if line.kind != "item":
                     continue
                 lines.append({
-                    "kind": "item", "label": f"Déduction de l'acompte n° {dep.number} du {when}",
+                    "kind": "item", "label": t("lines.deposit_deduction", number=dep.number, date=when),
                     "quantity": Decimal("1"), "unit": "forfait", "unit_price": -line.total_ht,
                     "vat_rate": line.vat_rate,
                 })
@@ -349,10 +358,10 @@ def run_action(db: Session, edition: Edition, doc: Document, action: str, params
     elif action == "reopen":
         doc.status, doc.decided_at = "draft", None
     elif action == "to_invoice":
-        return create_final_invoice(db, edition, doc)
+        return create_final_invoice(db, edition, doc, params.get("lang"))
     elif action == "deposit":
         percent = params.get("percent") or get_setting(db, edition, "documents").get("deposit_percent", 30)
-        return create_deposit(db, edition, doc, percent)
+        return create_deposit(db, edition, doc, percent, params.get("lang"))
     elif action == "credit_note":
         return copy_document(db, edition, doc, "credit_note", link=True)
     elif action == "duplicate":

@@ -1,0 +1,42 @@
+{
+  "name": "Anbar",
+  "description": "Malların qalığı, mədaxil və məxaric, inventarizasiya, hədd xəbərdarlıqları; faktura buraxılanda avtomatik məxaric.",
+  "ui": {
+    "title": "Anbar",
+    "subtitle": "Anbar qalıqları, mədaxil, məxaric və inventarizasiya. Buraxılmış fakturalar satılan miqdarı silir; qaytarma fakturaları geri qaytarır.",
+    "tracked": "İzlənən mallar",
+    "value": "Anbarın dəyəri (satış qiyməti, ƏDV-siz)",
+    "alerts": "Həddən aşağı",
+    "t_articles": "Mallar",
+    "t_moves": "Hərəkətlər",
+    "search": "Axtar…",
+    "only_tracked": "Yalnız izlənən mallar",
+    "article": "Mal",
+    "location": "Yer",
+    "quantity": "Miqdar",
+    "min": "Xəbərdarlıq həddi",
+    "manage": "İdarə et",
+    "start": "Anbarda izlə",
+    "date": "Tarix",
+    "delta": "Hərəkət",
+    "after": "Sonrakı qalıq",
+    "reason": "Səbəb",
+    "operation": "Əməliyyat",
+    "in": "Mədaxil (çatdırılma, alış)",
+    "out": "Məxaric (sınma, daxili istifadə)",
+    "count": "İnventarizasiya (sayılmış miqdar)",
+    "save": "Yadda saxla",
+    "cancel": "Ləğv et",
+    "saved": "Anbar yeniləndi",
+    "empty": "Mal yoxdur. Mallarınızı Kataloqda yaradın.",
+    "low": "yenidən sifariş",
+    "reason_in": "Mədaxil",
+    "reason_out": "Məxaric",
+    "reason_count": "İnventarizasiya",
+    "reason_invoice": "Faktura {number}",
+    "reason_credit_note": "Qaytarma fakturası {number}"
+  },
+  "server": {
+    "menu": "Anbar"
+  }
+}

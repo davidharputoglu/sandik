@@ -1,0 +1,40 @@
+{
+  "name": "Vakıt hesabı",
+  "description": "Her müşteriyä harcanmış vakıdı yazın hem bir basmaklan fakturaya çıkarın: hızmetçilär, danışmannar, serbest çalışannar, ustalar.",
+  "ui": {
+    "title": "Vakıt hesabı",
+    "subtitle": "Saatlarınızı müşteriyä görä yazın hem bir basmaklan fakturaya çıkarın.",
+    "to_bill": "Fakturaya çıkarılacak saatlar",
+    "to_bill_amount": "Fakturaya çıkarılacak suma (TVA-sız)",
+    "this_month": "Bu aydakı saatlar",
+    "new_entry": "Yeni yazı",
+    "date": "Tarih",
+    "client": "Müşteri",
+    "project": "Proekt (mecburi diil)",
+    "description": "Yapılmış iş",
+    "hours": "Saat",
+    "rate": "Saatlık fiat (TVA-sız)",
+    "vat": "TVA %",
+    "add": "Koy",
+    "all_clients": "Bütün müşterilär",
+    "only_unbilled": "Salt çıkarılmayannar",
+    "group": "Proektä görä grupla",
+    "bill": "Seçilmişleri fakturaya çıkar",
+    "amount": "Suma (TVA-sız)",
+    "status": "Durum",
+    "billed": "Çıkarıldı {n}",
+    "unbilled": "Çıkarılmalı",
+    "empty": "Yazı yok.",
+    "select": "Fakturaya çıkarılacak yazıları işaretläyin (bir müşteri).",
+    "created": "Taslak faktura yaradıldı",
+    "added": "Vakıt koyuldu",
+    "confirm_delete": "Bu yazı silinsin mi?",
+    "err_already_invoiced": "Bu vakıt artık fakturaya çıkarıldı.",
+    "err_some_invoiced": "Kimi yazılar artık fakturaya çıkarıldı.",
+    "err_one_client": "Salt bir müşterinin vakıdını seçin."
+  },
+  "server": {
+    "menu": "Vakıt hesabı",
+    "invoice_title": "{start} – {end} arasındakı hızmetlär"
+  }
+}

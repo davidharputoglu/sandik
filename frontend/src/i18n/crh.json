@@ -948,5 +948,19 @@
     "subdomain": "sirketim",
     "email": "musteri@misal.com",
     "smtp": "smtp.misal.com"
+  },
+  "units": {
+    "u": "dane",
+    "h": "saat",
+    "j": "kün",
+    "forfait": "umumiy",
+    "lot": "parti",
+    "ml": "uzun. m"
+  },
+  "lines": {
+    "deposit": "{number} teklifi boyunca {pct} % avans",
+    "deposit_vat": " — QDV {rate} %",
+    "deposits_section": "Faturağa çıqarılğan avanslar",
+    "deposit_deduction": "{date} tarihli № {number} avansnı çıqaruv"
   }
 }

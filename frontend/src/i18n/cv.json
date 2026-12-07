@@ -948,5 +948,19 @@
     "subdomain": "kompani",
     "email": "client@example.ru",
     "smtp": "smtp.example.ru"
+  },
+  "units": {
+    "u": "шт",
+    "h": "сех",
+    "j": "кун",
+    "forfait": "пӗтӗмӗшле",
+    "lot": "партия",
+    "ml": "тӑрӑх м"
+  },
+  "lines": {
+    "deposit": "{number} сӗнӳ тӑрӑх {pct} % аванс",
+    "deposit_vat": " — НДС {rate} %",
+    "deposits_section": "Шут-фактурӑна кӑларнӑ авансем",
+    "deposit_deduction": "{date} кунхи № {number} авансне кӑларса пӑрахни"
   }
 }

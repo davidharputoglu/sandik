@@ -1,0 +1,68 @@
+{
+  "name": "Ödeme hatırlatmaları",
+  "description": "Müddeti keçken faturalar, üç basamaqlı e-poçta hatırlatmaları (hatırlatma, kene hatırlatma, resmiy talap), avtomatik ya da qolda, tarihi ile.",
+  "ui": {
+    "title": "Ödeme hatırlatmaları",
+    "subtitle": "Müddeti keçken faturalar: müşterilerge e-poçta vastasınen qolda ya da avtomatik hatırlatıñız.",
+    "count": "Müddeti keçken faturalar",
+    "total": "Ödenecek meblâğ (QDV ile)",
+    "oldest": "Eñ uzun keçikme",
+    "t_list": "Müddeti keçken faturalar",
+    "t_config": "Sazlamalar",
+    "invoice": "Fatura",
+    "client": "Müşteri",
+    "due": "Ödeme müddeti",
+    "late": "Keçikme",
+    "amount": "Meblâğ (QDV ile)",
+    "last": "Soñki hatırlatma",
+    "remind": "Hatırlat",
+    "days": "{n} k.",
+    "none": "—",
+    "level_n": "{n}. basamaq",
+    "empty": "Müddeti keçken fatura yoq. 🎉",
+    "level": "Basamaq",
+    "l1": "1 — Nezaketli hatırlatma",
+    "l2": "2 — Kene hatırlatma",
+    "l3": "3 — Resmiy ödeme talabı",
+    "to": "Alıcı",
+    "subject": "Mevzu",
+    "body": "Haber",
+    "attach": "Faturanı ilâve et (PDF)",
+    "send": "Hatırlatmanı yiber",
+    "cancel": "Vazgeç",
+    "sent": "Hatırlatma yiberildi",
+    "history": "Tarih",
+    "auto": "Hatırlatmalarnı aşağıdaki müddetlerden soñ (ödeme müddetinden soñ) avtomatik yiber",
+    "delay1": "Hatırlatma (künden soñ)",
+    "delay2": "Kene hatırlatma (künden soñ)",
+    "delay3": "Resmiy talap (künden soñ)",
+    "language": "Avtomatik hatırlatmalarnıñ tili",
+    "tpl": "Şablon — {n}. basamaq",
+    "save": "Saqla",
+    "saved": "Saqlandı",
+    "placeholders": "Deñişkenler: {numero}, {client}, {montant}, {date}, {echeance}, {jours}, {entreprise}, {indemnite} (firma müşterilerge 40 EUR tazminat).",
+    "auto_badge": "avto",
+    "error": "hata",
+    "lang_name": "Qırımtatarca",
+    "err_email_not_configured": "Evelâ mektüp yiberüvni sazlañız (Sazlamalar → E-poçta).",
+    "err_send_failed": "Yiberilip olamadı: {error}"
+  },
+  "server": {
+    "menu": "Hatırlatmalar",
+    "templates": {
+      "1": {
+        "subject": "Hatırlatma: {numero} faturasınıñ ödeme müddeti keldi",
+        "body": "Selâm,\n\nYañılmasaq, {date} tarihli, {montant} (QDV ile) meblâğındaki, ödeme müddeti {echeance} olğan {numero} nomeralı fatura daa ödenmedi.\n\nEger bu unutılğan olsa, ödemeni mümkün olğance tez yapmañıznı rica etemiz. Ödemeñiz yolda olsa, bu haberge itibar etmeñiz.\n\nHürmetnen,\n{entreprise}"
+      },
+      "2": {
+        "subject": "Kene hatırlatma: {numero} faturası ödenmedi",
+        "body": "Selâm,\n\nBirinci hatırlatmamızğa baqmadan, {echeance} tarihından berli müddeti keçken ({jours} kün keçikme), {montant} (QDV ile) meblâğındaki {numero} nomeralı fatura daa ödenmedi.\n\nOnı sekiz kün içinde ödemeñizni rica etemiz.\n\nHürmetnen,\n{entreprise}"
+      },
+      "3": {
+        "subject": "Resmiy ödeme talabı — {numero} faturası",
+        "body": "Hürmetli hanım, hürmetli efendi,\n\nHatırlatmalarımızğa baqmadan, {date} tarihli, {montant} (QDV ile) meblâğındaki, ödeme müddeti {echeance} olğan {numero} nomeralı fatura bugünge qadar ödenmedi ({jours} kün keçikme).\n\nBu mektüp ile sizden bu meblâğnı on beş kün içinde ödemeñizni resmiy olaraq talap etemiz. Satış şartlarımızğa köre keçikme cezası ödenmeli{indemnite}.\n\nBu müddet içinde ödeme olmasa, borçnı tahsil etüv usulini başlarmız.\n\n{entreprise}"
+      }
+    },
+    "indemnity": ", ayrıca tahsil masrafları içün 40 EUR sabit tazminat (Frenkistan Ticaret kodeksi, L441-10 madde)"
+  }
+}

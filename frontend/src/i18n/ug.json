@@ -948,5 +948,19 @@
     "subdomain": "shirkitim",
     "email": "xeridar@misal.com",
     "smtp": "smtp.misal.com"
+  },
+  "units": {
+    "u": "دانە",
+    "h": "سائەت",
+    "j": "كۈن",
+    "forfait": "ئومۇمىي",
+    "lot": "تۈركۈم",
+    "ml": "ئۇزۇنلۇق م"
+  },
+  "lines": {
+    "deposit": "{number} باھا تەكلىپى بويىچە {pct} % ئالدىن پۇل",
+    "deposit_vat": " — باج {rate} %",
+    "deposits_section": "تالونغا كىرگۈزۈلگەن ئالدىن پۇللار",
+    "deposit_deduction": "{date} چېسلالىق № {number} ئالدىن پۇلنى چىقىرىۋېتىش"
   }
 }

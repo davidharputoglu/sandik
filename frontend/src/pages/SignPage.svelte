@@ -3,7 +3,7 @@
 <script>
   import { onMount } from 'svelte'
   import { api } from '../lib/api.js'
-  import { t, i18n, LANGS, setLang, errorText, locale } from '../lib/i18n.svelte.js'
+  import { t, i18n, LANGS, setLang, errorText, locale, unitLabel } from '../lib/i18n.svelte.js'
   import { money, number, percent, date } from '../lib/format.js'
   import Icon from '../components/Icon.svelte'
 
@@ -121,7 +121,7 @@
                 {:else if l.kind === 'text'}<tr><td colspan="5" class="muted pre">{l.label}</td></tr>
                 {:else}
                   <tr><td><strong>{l.label}</strong>{#if l.description}<div class="muted small pre">{l.description}</div>{/if}</td>
-                    <td class="num">{number(l.quantity)} {l.unit}</td><td class="num">{money(l.unit_price)}</td>
+                    <td class="num">{number(l.quantity)} {unitLabel(l.unit)}</td><td class="num">{money(l.unit_price)}</td>
                     <td class="num">{percent(l.vat_rate)}</td><td class="num">{money(l.total_ht)}</td></tr>
                 {/if}
               {/each}

@@ -948,5 +948,19 @@
     "subdomain": "mycompany",
     "email": "client@example.com",
     "smtp": "smtp.example.com"
+  },
+  "units": {
+    "u": "pc",
+    "h": "h",
+    "j": "day",
+    "forfait": "lump sum",
+    "lot": "lot",
+    "ml": "lin. m"
+  },
+  "lines": {
+    "deposit": "Deposit of {pct}% on quote {number}",
+    "deposit_vat": " — VAT {rate}%",
+    "deposits_section": "Deposits already invoiced",
+    "deposit_deduction": "Deduction of deposit no. {number} of {date}"
   }
 }

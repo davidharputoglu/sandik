@@ -1,0 +1,42 @@
+{
+  "name": "Ombor",
+  "description": "Tovar qoldiqlari, kirim va chiqim, inventarizatsiya, chegara ogohlantirishlari; hisob-faktura chiqarilganda avtomatik chiqim.",
+  "ui": {
+    "title": "Ombor",
+    "subtitle": "Ombordagi miqdor, kirim, chiqim va inventarizatsiya. Chiqarilgan hisob-fakturalar sotilgan miqdorni ayiradi; qaytarish hisob-fakturalari qayta qoʻshadi.",
+    "tracked": "Kuzatiladigan tovarlar",
+    "value": "Ombor qiymati (sotish narxi, QQSsiz)",
+    "alerts": "Chegaradan past",
+    "t_articles": "Tovarlar",
+    "t_moves": "Harakatlar",
+    "search": "Qidirish…",
+    "only_tracked": "Faqat kuzatiladigan tovarlar",
+    "article": "Tovar",
+    "location": "Joyi",
+    "quantity": "Miqdor",
+    "min": "Ogohlantirish chegarasi",
+    "manage": "Boshqarish",
+    "start": "Omborda kuzatish",
+    "date": "Sana",
+    "delta": "Harakat",
+    "after": "Keyingi qoldiq",
+    "reason": "Sabab",
+    "operation": "Amal",
+    "in": "Kirim (yetkazib berish, xarid)",
+    "out": "Chiqim (singan, ichki foydalanish)",
+    "count": "Inventarizatsiya (sanalgan miqdor)",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "saved": "Ombor yangilandi",
+    "empty": "Tovar yoʻq. Tovarlaringizni Katalogda yarating.",
+    "low": "toʻldirish kerak",
+    "reason_in": "Kirim",
+    "reason_out": "Chiqim",
+    "reason_count": "Inventarizatsiya",
+    "reason_invoice": "Hisob-faktura {number}",
+    "reason_credit_note": "Qaytarish hisob-fakturasi {number}"
+  },
+  "server": {
+    "menu": "Ombor"
+  }
+}

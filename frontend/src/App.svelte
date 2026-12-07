@@ -20,7 +20,7 @@
   import Wizard from './pages/Wizard.svelte'
   import SignPage from './pages/SignPage.svelte'
   import { toast } from './lib/toast.svelte.js'
-  import { errorText } from './lib/i18n.svelte.js'
+  import { errorText, unitLabel, unitCode } from './lib/i18n.svelte.js'
 
   let menuOpen = $state(false)
   let failed = $state(false)
@@ -47,7 +47,7 @@
 
   setUnauthorizedHandler(() => { if (app.auth) app.auth.user = null })
   // outils offerts aux pages des modules (/sdk/module.js)
-  window.sandikApp = { toast, errorText, go: (path) => (location.hash = path) }
+  window.sandikApp = { toast, errorText, unitLabel, unitCode, go: (path) => (location.hash = path) }
   const signing = match('/signer/:token')
   onMount(start)
 

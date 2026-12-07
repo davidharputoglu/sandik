@@ -948,5 +948,19 @@
     "subdomain": "kompaniyam",
     "email": "musderi@mysal.tm",
     "smtp": "smtp.mysal.tm"
+  },
+  "units": {
+    "u": "sany",
+    "h": "sag",
+    "j": "gün",
+    "forfait": "umumy",
+    "lot": "partiýa",
+    "ml": "uzyn m"
+  },
+  "lines": {
+    "deposit": "{number} teklibi boýunça {pct} % awans",
+    "deposit_vat": " — GBS {rate} %",
+    "deposits_section": "Eýýäm faktura çykarylan awanslar",
+    "deposit_deduction": "{date} senesindäki {number} belgili awansy aýyrmak"
   }
 }

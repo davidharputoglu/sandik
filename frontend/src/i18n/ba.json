@@ -948,5 +948,19 @@
     "subdomain": "oyoshmam",
     "email": "client@example.ru",
     "smtp": "smtp.example.ru"
+  },
+  "units": {
+    "u": "дана",
+    "h": "сәғ",
+    "j": "көн",
+    "forfait": "дөйөм",
+    "lot": "партия",
+    "ml": "оҙон. м"
+  },
+  "lines": {
+    "deposit": "{number} тәҡдиме буйынса {pct} % аванс",
+    "deposit_vat": " — НДС {rate} %",
+    "deposits_section": "Иҫәп-фактураға сығарылған аванстар",
+    "deposit_deduction": "{date} көнгө № {number} авансты алыу"
   }
 }

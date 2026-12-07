@@ -1,0 +1,42 @@
+{
+  "name": "Qoyma",
+  "description": "Tovar qaldıqları, kiris hám shıǵıs, inventarizaciya, shek eskertiwleri; esap-faktura shıǵarılǵanda avtomat shıǵıs.",
+  "ui": {
+    "title": "Qoyma",
+    "subtitle": "Qoymadaǵı san, kiris, shıǵıs hám inventarizaciya. Shıǵarılǵan esap-fakturalar satılǵan sandı kemeytedi; qaytarıw esap-fakturaları qaytadan qosadı.",
+    "tracked": "Baqlanatuǵın tovarlar",
+    "value": "Qoyma bahası (satıw bahası, QQS-sız)",
+    "alerts": "Shekten tómen",
+    "t_articles": "Tovarlar",
+    "t_moves": "Háreketler",
+    "search": "Izlew…",
+    "only_tracked": "Tek baqlanatuǵın tovarlar",
+    "article": "Tovar",
+    "location": "Ornı",
+    "quantity": "Sanı",
+    "min": "Eskertiw shegi",
+    "manage": "Basqarıw",
+    "start": "Qoymada baqlaw",
+    "date": "Sáne",
+    "delta": "Háreket",
+    "after": "Keyingi qaldıq",
+    "reason": "Sebebi",
+    "operation": "Operaciya",
+    "in": "Kiris (jetkerip beriw, satıp alıw)",
+    "out": "Shıǵıs (sınıq, ishki paydalanıw)",
+    "count": "Inventarizaciya (sanalǵan san)",
+    "save": "Saqlaw",
+    "cancel": "Biykarlaw",
+    "saved": "Qoyma jańalandı",
+    "empty": "Tovar joq. Tovarlarıńızdı Katalogta dúziń.",
+    "low": "tolıqtırıw kerek",
+    "reason_in": "Kiris",
+    "reason_out": "Shıǵıs",
+    "reason_count": "Inventarizaciya",
+    "reason_invoice": "Esap-faktura {number}",
+    "reason_credit_note": "Qaytarıw esap-fakturası {number}"
+  },
+  "server": {
+    "menu": "Qoyma"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Örnek modul",
+  "description": "Modul yazmaa için başlangıç noktası: sayfa, API, bilgilär, özel alan, olay, PDF notu hem fon işi.",
+  "ui": {
+    "title": "Örnek modul",
+    "add": "Koy",
+    "edition": "Versiya: {name}",
+    "err_refused": "Örnek modul bu fakturanın konusunu kabul etmeer."
+  },
+  "server": {
+    "menu": "Örnek modul",
+    "field_note": "Örnek modul notu"
+  }
+}

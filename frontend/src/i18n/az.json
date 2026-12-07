@@ -948,5 +948,19 @@
     "subdomain": "sirketim",
     "email": "musteri@numune.az",
     "smtp": "smtp.numune.az"
+  },
+  "units": {
+    "u": "əd",
+    "h": "saat",
+    "j": "gün",
+    "forfait": "götürü",
+    "lot": "partiya",
+    "ml": "xətti m"
+  },
+  "lines": {
+    "deposit": "{number} təklifi üzrə {pct} % avans",
+    "deposit_vat": " — ƏDV {rate} %",
+    "deposits_section": "Artıq fakturalanmış avanslar",
+    "deposit_deduction": "{date} tarixli {number} nömrəli avansın çıxılması"
   }
 }

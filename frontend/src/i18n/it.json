@@ -948,5 +948,19 @@
     "subdomain": "miaazienda",
     "email": "cliente@esempio.it",
     "smtp": "smtp.esempio.it"
+  },
+  "units": {
+    "u": "pz",
+    "h": "h",
+    "j": "gg",
+    "forfait": "a corpo",
+    "lot": "lotto",
+    "ml": "m lin."
+  },
+  "lines": {
+    "deposit": "Acconto del {pct} % sul preventivo {number}",
+    "deposit_vat": " — IVA {rate} %",
+    "deposits_section": "Acconti già fatturati",
+    "deposit_deduction": "Deduzione dell'acconto n. {number} del {date}"
   }
 }

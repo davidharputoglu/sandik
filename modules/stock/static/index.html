@@ -74,7 +74,7 @@ function render () {
   const rows = items.filter((a) => (!$('#only').checked || a.tracked) && (!q || (a.label + ' ' + a.reference).toLowerCase().includes(q)))
   $('#list').innerHTML = rows.length ? rows.map((a) => `<tr class="${a.low ? 'low' : ''}">
     <td><strong>${esc(a.label)}</strong> <span class="muted small">${esc(a.reference)}</span>${a.low ? ` <span class="badge warning">${T('low')}</span>` : ''}</td>
-    <td>${esc(a.location)}</td><td class="num">${a.tracked ? sandik.number(a.quantity, 3) + ' ' + esc(a.unit) : '—'}</td>
+    <td>${esc(a.location)}</td><td class="num">${a.tracked ? sandik.number(a.quantity, 3) + ' ' + esc(sandik.unit(a.unit)) : '—'}</td>
     <td class="num">${a.tracked ? sandik.number(a.min_qty, 3) : ''}</td><td class="num">${a.tracked ? sandik.money(a.value) : ''}</td>
     <td class="num"><button class="btn sm ${a.tracked ? '' : 'primary'}" data-id="${a.id}">${a.tracked ? T('manage') : T('start')}</button></td></tr>`).join('')
     : `<tr><td colspan="6" class="empty">${T('empty')}</td></tr>`

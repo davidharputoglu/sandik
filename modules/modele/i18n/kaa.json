@@ -1,0 +1,14 @@
+{
+  "name": "Úlgi modul",
+  "description": "Modul jazıw ushın baslanǵısh noqat: bet, API, maǵlıwmatlar, arnawlı maydan, waqıya, PDF eskertpesi hám fon wazıypası.",
+  "ui": {
+    "title": "Úlgi modul",
+    "add": "Qosıw",
+    "edition": "Basılım: {name}",
+    "err_refused": "Úlgi modul bul esap-fakturanıń temasın qabıl etpeydi."
+  },
+  "server": {
+    "menu": "Úlgi modul",
+    "field_note": "Úlgi modul jazıwı"
+  }
+}

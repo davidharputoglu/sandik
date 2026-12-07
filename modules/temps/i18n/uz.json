@@ -1,0 +1,40 @@
+{
+  "name": "Vaqt hisobi",
+  "description": "Har bir mijozga sarflangan vaqtni qayd eting va bir bosishda hisob-fakturaga chiqaring: xizmat koʻrsatuvchilar, maslahatchilar, frilanserlar, ustalar.",
+  "ui": {
+    "title": "Vaqt hisobi",
+    "subtitle": "Soatlaringizni mijoz boʻyicha qayd eting va bir bosishda hisob-fakturaga chiqaring.",
+    "to_bill": "Hisob-fakturaga chiqariladigan soatlar",
+    "to_bill_amount": "Hisob-fakturaga chiqariladigan summa (QQSsiz)",
+    "this_month": "Shu oydagi soatlar",
+    "new_entry": "Yangi yozuv",
+    "date": "Sana",
+    "client": "Mijoz",
+    "project": "Loyiha (ixtiyoriy)",
+    "description": "Bajarilgan ish",
+    "hours": "Soat",
+    "rate": "Soatbay stavka (QQSsiz)",
+    "vat": "QQS %",
+    "add": "Qoʻshish",
+    "all_clients": "Barcha mijozlar",
+    "only_unbilled": "Faqat chiqarilmaganlar",
+    "group": "Loyiha boʻyicha guruhlash",
+    "bill": "Tanlanganlarni hisob-fakturaga chiqarish",
+    "amount": "Summa (QQSsiz)",
+    "status": "Holat",
+    "billed": "Chiqarildi {n}",
+    "unbilled": "Chiqarilishi kerak",
+    "empty": "Yozuv yoʻq.",
+    "select": "Hisob-fakturaga chiqariladigan yozuvlarni belgilang (bitta mijoz).",
+    "created": "Qoralama hisob-faktura yaratildi",
+    "added": "Vaqt qoʻshildi",
+    "confirm_delete": "Bu yozuv oʻchirilsinmi?",
+    "err_already_invoiced": "Bu vaqt allaqachon hisob-fakturaga chiqarilgan.",
+    "err_some_invoiced": "Baʼzi yozuvlar allaqachon hisob-fakturaga chiqarilgan.",
+    "err_one_client": "Faqat bitta mijozning vaqtini tanlang."
+  },
+  "server": {
+    "menu": "Vaqt hisobi",
+    "invoice_title": "{start} – {end} oraligʻidagi xizmatlar"
+  }
+}
