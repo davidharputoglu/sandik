@@ -22,6 +22,8 @@ import urllib.request
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):  # console Windows (cp1252) : ✔ et lettres accentuées
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("url")
     ap.add_argument("--mailpit", help="adresse de l'interface Mailpit (contrôle de l'e-mail envoyé)")
